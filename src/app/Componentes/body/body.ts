@@ -37,17 +37,47 @@ export class Body {
   activeBelowButton: number = -1;
   activeRightButton: number = -1;
 
-
+  /*
   constructor(private http: HttpClient, private cd: ChangeDetectorRef) {
+  }*/
+
+  constructor() {
+    this.dataList = [
+      { idmod: '001', op: 'A01', maq: '930', desc: 'Prenda Azul' },
+      { idmod: '002', op: 'B02', maq: '502', desc: 'Prenda Roja' },
+      { idmod: '003', op: 'C03', maq: '933HP', desc: 'Prenda Verde' },
+      { idmod: '004', op: 'D04', maq: '930', desc: 'Prenda Amarilla' },
+      { idmod: '005', op: 'E05', maq: '502', desc: 'Prenda Negra' },
+      { idmod: '006', op: 'F06', maq: '933HP', desc: 'Prenda Blanca' },
+      { idmod: '007', op: 'G07', maq: '930', desc: 'Prenda Celeste' },
+      { idmod: '008', op: 'H08', maq: '502', desc: 'Prenda Rosa' },
+      { idmod: '009', op: 'I09', maq: '933HP', desc: 'Prenda Naranja' },
+      { idmod: '010', op: 'J10', maq: '930', desc: 'Prenda Lila' },
+      { idmod: '011', op: 'K11', maq: '502', desc: 'Prenda Marrón' },
+      { idmod: '012', op: 'L12', maq: '933HP', desc: 'Prenda Gris' }
+    ];
+
+    this.despachosList = [
+      { idmod: '001', op: 'A01', t1: 10, t2: 5, t3: 0 },
+      { idmod: '002', op: 'B02', t1: 0, t2: 8, t3: 3 },
+      { idmod: '003', op: 'C03', t1: 2, t2: 0, t3: 6 },
+    ];
+
+    if (this.maquina) {
+      this.filtrarPorMaquina(this.maquina);
+    } else {
+      this.filteredPrendas = this.dataList;
+    }
   }
 
   ngOnChanges(changes: SimpleChanges) {
     if (changes['maquina'] && this.maquina) {
-      this.ObtenerMaquina(this.maquina);
+      /*this.ObtenerMaquina(this.maquina);*/
     }
   }
 
   // ===== APIS ==============================================================================================
+  /*
   ObtenerMaquina(maq: string) {
     this.http.get<any[]>(`https://192.168.2.119:8080/api/trproduction/gantt?maq=${maq}`)
       .subscribe({
@@ -81,7 +111,7 @@ export class Body {
       },
       error: (err) => console.error('Error al obtener piezas:', err),
     });
-  }
+  }*/
 
   // ===== FUNCIONES =======================================================================================================
   seleccionarDespacho(despacho: any, index: number) {
@@ -141,9 +171,10 @@ export class Body {
     this.selectedPrenda = prenda;
     this.mostrarBotonesExtra = false;
     this.mostrarBotones16 = false;
+    this.despachosList = this.despachosList.filter(d => d.idmod === prenda.idmod); //datos falsos
     if (prenda.idmod && prenda.op) {
       if (prenda.idmod && prenda.op) {
-        this.ObtenerDespachos(prenda.idmod, prenda.op);
+        /*this.ObtenerDespachos(prenda.idmod, prenda.op);*/
       }
     } else {
       console.warn("La prenda seleccionada no contiene idmod u op:", prenda);

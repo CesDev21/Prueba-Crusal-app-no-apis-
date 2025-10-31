@@ -11,7 +11,7 @@ mat-sidenav {
   bottom: 0;
   height: 100vh;
   width: 25vw; 
-  max-width: 750px; 
+  max-width: 330px; 
   min-width: 250px; 
   box-shadow: 2px 0 12px rgb(167, 165, 165);
   background-color: #ffffff;
@@ -98,3 +98,24 @@ mat-sidenav-content {
 
 /* ========================================================================================================= */
 
+@media (max-width: 1300px) {
+  mat-sidenav {
+    width: 22vw;          /* se reduce proporcionalmente */
+    max-width: 350px;     /* límite máximo */
+    min-width: 200px;     /* opcional: evita que quede muy pequeño */
+  }
+}
+
+@media (max-width: 900px) {
+  mat-sidenav {
+    width: 28vw;
+    max-width: 300px;
+  }
+}
+
+@media (max-width: 600px) {
+  mat-sidenav {
+    width: 35vw;
+    max-width: 280px;
+  }
+}

@@ -20,8 +20,7 @@
 
 .card {
   max-width: 430px;
-  width: 100%;
-  height: 530px;
+  height: 524px; 
   margin: 5px;
   background: #F8F8F8;
   border-radius: 0.75rem;
@@ -87,6 +86,48 @@
 @media (max-width: 480px) {
   .cards-container {
     grid-template-columns: 1fr;
+  }
+}
+
+/* =================================== Auto-Size de las Cards =========================================== */
+
+/* Laptops grandes o zoom 125% */
+@media (max-width: 1600px) {
+  .card {
+    max-width: 380px;
+    height: 480px;
+  }
+}
+
+/* Laptops medianas o zoom 150% */
+@media (max-width: 1300px) {
+  .card {
+    max-width: 340px;
+    height: 440px;
+  }
+}
+
+/* Tablets */
+@media (max-width: 900px) {
+  .card {
+    max-width: 300px;
+    height: 400px;
+  }
+}
+
+/* Móviles horizontales */
+@media (max-width: 600px) {
+  .card {
+    max-width: 260px;
+    height: 360px;
+  }
+}
+
+/* Móviles pequeños */
+@media (max-width: 400px) {
+  .card {
+    max-width: 220px;
+    height: 320px;
   }
 }
 
