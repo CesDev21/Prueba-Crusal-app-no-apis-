@@ -119,3 +119,30 @@ mat-sidenav-content {
     max-width: 280px;
   }
 }
+
+
+/* ======= Breakpoints Globales ======= */
+@media (max-width: 1400px) {
+  .cards-container {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 1200px) {
+  mat-sidenav {
+    max-width: 350px;
+  }
+}
+
+@media (max-width: 900px) {
+  .sidenav-list {
+    width: 60px;
+  }
+}
+
+@media (max-width: 768px) {
+  .cards-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
