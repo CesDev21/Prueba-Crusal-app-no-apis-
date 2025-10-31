@@ -94,9 +94,7 @@ export class Body {
       this.activeExtraButton = -1;
       return;
     }
-
-    const tempTallas: { cantidad: number, columnas: string }[] = [];
-
+    const tempTallas: { cantidad: number; columnas: string }[] = [];
     for (let i = 1; i <= 11; i++) {
       const col = `t${i}`;
       const cantidad = despacho[col];
@@ -111,9 +109,6 @@ export class Body {
     this.botonSeleccionado = index;
     this.mostrarBotonesExtra = tempTallas.length > 0;
     this.activeExtraButton = -1;
-    console.log('estado de buttons: ', this.mostrarBotonesExtra)
-    console.log('tallasList para renderizar:', this.tallasList);
-    this.cd.detectChanges();
   }
 
 
