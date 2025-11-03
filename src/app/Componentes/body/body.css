@@ -274,7 +274,7 @@
   text-align: center;
   width: 500px;
   height: auto;
-  
+
 }
 
 /* Imagen ajustada automáticamente */
@@ -428,6 +428,7 @@
   background-color: #26c92c !important;
   color: white !important;
   width: 250px;
+  height: auto;
   padding: 2rem;
   font-weight: 600;
   transition: all 0.2s ease;
@@ -713,8 +714,8 @@
 
   .detalle-button {
     width: 8rem;
-    height: 0.2rem;
-    font-size: 0.9rem;
+    padding: 0.6rem 0;
+    font-size: 0.8rem;
   }
 
   .boton-abajo {
@@ -787,6 +788,7 @@
 
   .detalle-button {
     width: 180px;
+    height: 20px;
     font-size: 0.5rem;
   }
 
