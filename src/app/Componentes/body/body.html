@@ -60,8 +60,8 @@
       </button>
     </div>
     <!-- BOTONES DE PIEZAS (ABAJO) -->
+    <h3 class="below-buttons-title">Piezas por prenda:</h3>
     <div class="botones-abajo" [class.show]="mostrarBotones16" *ngIf="piezasList.length > 0">
-    <!-- <h3 class="below-buttons-title">Piezas</h3> -->
       <button *ngFor="let pieza of piezasList; let k = index" class="boton-abajo"
         [class.active]="k === activePiezaButton" (click)="activePiezaButton = k">
         {{ pieza.nombre }} ({{ pieza.cantidad }})
