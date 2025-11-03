@@ -517,11 +517,11 @@
 
 .below-buttons-title {
   font-size: 1.5rem;
-  font-weight: 600;
+  font-weight: 550;
   color: #222;
   text-align: left;
   margin-top: 0rem;
-  margin-bottom: 0px;
+  margin-bottom: -5rem;
   width: 100%;
   font-family: 'Roboto', sans-serif;
   letter-spacing: 0.5px;
@@ -598,7 +598,7 @@
 }
 
 /* ================================== Responsive de titulo de piezas ======================================================== */
-/* === 🖥️ Pantallas grandes (más de 2600px) ================= */
+/* === 🖥️ Pantallas grandes (más de 2600px) 100% ================= */
 @media (max-width: 2600px) {
   .detalle-left {
     width: 500px;
@@ -626,7 +626,7 @@
   }
 
   .boton-abajo {
-    width: 22rem;
+    width: 10rem;
     height: 8.5rem;
     font-size: 1.3rem;
   }
@@ -676,12 +676,18 @@
   }
 
   .detalle-imagen img.card-image-large {
-    width: 300px;
-    height: 300px;
+    width: 250px;
+    height: 250px;
   }
 
   .detalle-info {
     font-size: 1rem;
+  }
+
+  .detalle-button {
+    width: 8rem;
+    padding: 0.4rem 0;
+    font-size: 0.9rem;
   }
 
   .extra-buttons {
@@ -695,19 +701,13 @@
   }
 
   .extra-button {
-    width: 7rem;
-    height: 5.8rem;
+    width: 6.6rem;
+    height: 5rem;
     font-size: 1rem;
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 0;
-  }
-
-  .detalle-button {
-    width: 8rem;
-    padding: 0.6rem 0;
-    font-size: 0.8rem;
   }
 
   .boton-abajo {
@@ -723,7 +723,7 @@
     justify-items: center;
     align-items: center;
     padding: 1rem;
-    margin-top: 0.5rem;
+    margin-top: -2.5rem;
     transition: all 0.3s ease-in-out;
   }
 }
@@ -756,9 +756,20 @@
   }
 
   .boton-abajo {
-    width: 16rem;
+    width: 4rem;
     height: 6.5rem;
     font-size: 0.95rem;
+  }
+
+  .botones-abajo {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr); /* 4 columnas → 8 botones = 2 filas */
+    gap: 0.5rem 0.5rem;
+    justify-items: center;
+    align-items: center;
+    padding: 1rem;
+    margin-top: 0.5rem;
+    transition: all 0.3s ease-in-out;
   }
 }
 
@@ -796,8 +807,19 @@
   }
 
   .boton-abajo {
-    width: 15rem;
+    width: 6rem;
     height: 6rem;
+  }
+
+  .botones-abajo {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr); /* 4 columnas → 8 botones = 2 filas */
+    gap: 0.5rem 0.5rem;
+    justify-items: center;
+    align-items: center;
+    padding: 1rem;
+    margin-top: 0.5rem;
+    transition: all 0.3s ease-in-out;
   }
 }
 
@@ -835,8 +857,19 @@
   }
 
   .boton-abajo {
-    width: 13rem;
+    width: 6rem;
     height: 5.5rem;
     font-size: 0.9rem;
+  }
+
+  .botones-abajo {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr); /* 4 columnas → 8 botones = 2 filas */
+    gap: 0.5rem 0.5rem;
+    justify-items: center;
+    align-items: center;
+    padding: 1rem;
+    margin-top: 0.5rem;
+    transition: all 0.3s ease-in-out;
   }
 }
