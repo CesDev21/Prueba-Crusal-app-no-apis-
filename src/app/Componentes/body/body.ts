@@ -209,6 +209,9 @@ export class Body {
     this.botonSeleccionado = index;
     this.mostrarBotonesExtra = tempTallas.length > 0;
     this.activeExtraButton = -1;
+    this.mostrarBotones16 = false;
+    this.piezasList = [];
+    this.activePiezaButton = -1;
   }
 
 
