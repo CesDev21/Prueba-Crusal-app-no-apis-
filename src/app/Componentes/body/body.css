@@ -261,7 +261,7 @@
   justify-content: flex-start;
   gap: 3rem;
   padding: 1rem;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
 }
 
 @media (min-width: 1900px) and (min-height: 1200px) {}
@@ -269,6 +269,7 @@
 /* ======== Columna izquierda (imagen + info) ======== */
 .detalle-left {
   display: flex;
+  grid-area: left;
   flex-direction: column;
   align-items: center;
   text-align: left;
@@ -364,6 +365,7 @@
   align-items: center;
   text-align: center;
   flex-wrap: wrap;
+
 }
 
 .extra-buttons {
@@ -396,8 +398,6 @@
   transform: scale(1.05);
 }
 
-
-
 .detalle-info h3 {
   font-size: 1.6rem;
   margin-bottom: 0rem;
@@ -419,6 +419,7 @@
 .detalle-right {
   display: flex;
   flex-direction: column;
+  grid-area: right;
   align-items: flex-start;
   gap: 1rem;
 }
@@ -483,7 +484,6 @@
   align-items: center;
 
   /* transición inicial */
-  opacity: 0;
   transform: translateY(-20px);
   transition: all 0.3s ease-in-out;
 }
@@ -500,6 +500,7 @@
   border-radius: 2rem;
   width: 20rem;
   height: 8rem;
+  gap: rem;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -529,14 +530,12 @@
 /* Extra Buttons */
 .extra-button.active {
   background-color: #1e7e1e !important;
-  /* verde más oscuro */
   transform: scale(1.08);
 }
 
 /* Botones Abajo */
 .boton-abajo.active {
   background-color: #e69c00 !important;
-  /* naranja más oscuro */
   transform: scale(1.05);
 }
 
@@ -712,7 +711,7 @@
   }
 
   .boton-abajo {
-    width: 17rem;
+    width: 10rem;
     height: 7rem;
     font-size: 1rem;
   }

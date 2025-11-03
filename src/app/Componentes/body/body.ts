@@ -27,6 +27,10 @@ export class Body {
   despachosList: any[] = [];
   dataList: any[] = [];
 
+  piezasListAll: any[] = [];
+  piezasList: { nombre: string; cantidad: number }[] = [];
+  activePiezaButton: number = -1;
+
   filteredPrendas: any[] = [];
   selectedPrenda: any = null;
   mostrarBotonesExtra: boolean = false;
@@ -61,8 +65,8 @@ export class Body {
     this.despachosList = [
       { idmod: '001', op: '741', t1: 3, t2: 17, t3: 28, t4: 9, t5: 2, t6: 12 },
       { idmod: '001', op: '147', t1: 12, t2: 8, t3: 24, t4: 5 },
-      { idmod: '001', op: '852', t1: 6, t2: 21, t3: 2, t4: 19, t5: 30, t6: 11, t7: 7, t8: 26, t9: 10, t10: 23, t11:8 },
-      { idmod: '001', op: '258', t1: 26, t2: 9, t3: 4},
+      { idmod: '001', op: '852', t1: 6, t2: 21, t3: 2, t4: 19, t5: 30, t6: 11, t7: 7, t8: 26, t9: 10, t10: 23, t11: 8 },
+      { idmod: '001', op: '258', t1: 26, t2: 9, t3: 4 },
       { idmod: '001', op: '963', t1: 18, t2: 1, t3: 29, t4: 22, t5: 10 },
       { idmod: '001', op: '369', t1: 13, t2: 25, t3: 7, t4: 16, t5: 3, t6: 20 },
       { idmod: '001', op: '951', t1: 16, t2: 11, t3: 30, t4: 2, t5: 28, t6: 5, t7: 9, t8: 14 },
@@ -71,6 +75,63 @@ export class Body {
 
       { idmod: '002', op: 'B02', t1: 0, t2: 8, t3: 3 },
       { idmod: '003', op: 'C03', t1: 2, t2: 0, t3: 6 },
+    ];
+
+    this.piezasListAll = [
+      // 🔹 Piezas del despacho A01, talla T1
+      {
+        idmod: '001', op: '741', tval: 't1', piezas: [
+          { nombre: 'P1', cantidad: 10 },
+          { nombre: 'P2', cantidad: 5 },
+          { nombre: 'P3', cantidad: 2 },
+          { nombre: 'P4', cantidad: 12 },
+          { nombre: 'P5', cantidad: 7 },
+          { nombre: 'P6', cantidad: 9 },
+          { nombre: 'P7', cantidad: 15 },
+          { nombre: 'P8', cantidad: 3 },
+          { nombre: 'P9', cantidad: 11 },
+          { nombre: 'P10', cantidad: 8 },
+          { nombre: 'P11', cantidad: 6 },
+          { nombre: 'P12', cantidad: 13 },
+          { nombre: 'P13', cantidad: 4 },
+          { nombre: 'P14', cantidad: 16 },
+          { nombre: 'P15', cantidad: 14 },
+          { nombre: 'P16', cantidad: 1 },
+        ]
+      },
+      {
+        idmod: '001', op: '741', tval: 't2', piezas: [
+          { nombre: 'P1', cantidad: 4 },
+          { nombre: 'P2', cantidad: 9 },
+          { nombre: 'P3', cantidad: 11 },
+          { nombre: 'P4', cantidad: 6 },
+          { nombre: 'P5', cantidad: 15 },
+          { nombre: 'P6', cantidad: 3 },
+        ]
+      },
+      {
+        idmod: '001', op: '852', tval: 't6', piezas: [
+          { nombre: 'P1', cantidad: 8 },
+          { nombre: 'P2', cantidad: 14 },
+          { nombre: 'P3', cantidad: 6 },
+          { nombre: 'P4', cantidad: 2 },
+          { nombre: 'P5', cantidad: 10 },
+          { nombre: 'P6', cantidad: 12 },
+          { nombre: 'P7', cantidad: 9 },
+        ]
+      },
+      {
+        idmod: '001', op: '369', tval: 't3', piezas: [
+          { nombre: 'P1', cantidad: 7 },
+          { nombre: 'P2', cantidad: 8 },
+          { nombre: 'P3', cantidad: 4 },
+          { nombre: 'P4', cantidad: 9 },
+          { nombre: 'P5', cantidad: 5 },
+          { nombre: 'P6', cantidad: 3 },
+          { nombre: 'P7', cantidad: 11 },
+          { nombre: 'P8', cantidad: 6 },
+        ]
+      },
     ];
 
     this.botonesExtra = Array.from({ length: 11 }, (_, i) => i + 1);
@@ -161,7 +222,25 @@ export class Body {
   seleccionarTalla(talla: any, index: number) {
     this.activeExtraButton = index;
     console.log('Talla seleccionada:', talla);
+
+    // ✅ Verificar que haya un despacho seleccionado
+    const despacho = this.botonSeleccionado !== null ? this.despachosList[this.botonSeleccionado] : null;
+    if (!despacho) return;
+
+    // Buscar las piezas según idmod, op y tval
+    const piezasData = this.piezasListAll.find(p =>
+      p.idmod === despacho.idmod && p.op === despacho.op && p.tval === talla.columnas
+    );
+
+    if (piezasData) {
+      this.piezasList = piezasData.piezas;
+      this.mostrarBotones16 = true;
+    } else {
+      this.piezasList = [];
+      this.mostrarBotones16 = false;
+    }
   }
+
 
   extraerTallas(despacho: any) {
     const tempTallas: Array<{ cantidad: number, talla: string }> = [];
