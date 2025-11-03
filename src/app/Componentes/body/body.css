@@ -270,11 +270,10 @@
 .detalle-left {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  text-align: center;
+  align-items: center;
+  text-align: left;
   width: 500px;
   height: auto;
-
 }
 
 /* Imagen ajustada automáticamente */
@@ -284,6 +283,7 @@
   border-radius: 1rem;
   box-shadow: 0 4px 10px rgba(194, 193, 193, 0.2);
   margin-bottom: 1rem;
+  justify-content: center;
   background-color: #FAFAFA;
 }
 
@@ -294,8 +294,8 @@
   color: #333;
   line-height: 1.5;
   text-align: left;
-  align-items: flex-start;
   font-size: clamp(0.8rem, 1vw, 0.2rem);
+  align-self: flex-start;
 }
 
 /* ============================================= Botones extras ================================================= */
