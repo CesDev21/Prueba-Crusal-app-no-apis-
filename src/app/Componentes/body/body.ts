@@ -59,6 +59,15 @@ export class Body {
 
     this.despachosList = [
       { idmod: '001', op: 'A01', t1: 10, t2: 5, t3: 0 },
+      { idmod: '001', op: 'A01', t1: 10, t2: 5, t3: 0 },
+      { idmod: '001', op: 'A01', t1: 10, t2: 5, t3: 0 },
+      { idmod: '001', op: 'A01', t1: 10, t2: 5, t3: 0 },
+      { idmod: '001', op: 'A01', t1: 10, t2: 5, t3: 0 },
+      { idmod: '001', op: 'A01', t1: 10, t2: 5, t3: 0 },
+      { idmod: '001', op: 'A01', t1: 10, t2: 5, t3: 0 },
+      { idmod: '001', op: 'A01', t1: 10, t2: 5, t3: 0 },
+
+      
       { idmod: '002', op: 'B02', t1: 0, t2: 8, t3: 3 },
       { idmod: '003', op: 'C03', t1: 2, t2: 0, t3: 6 },
     ];

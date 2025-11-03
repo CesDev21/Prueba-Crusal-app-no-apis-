@@ -26,7 +26,7 @@
 
 /* ===== Logo ===== */
 .logo {
-  height: 60px; /* ajusta el tamaño del logo */
+  height: 52px; /* ajusta el tamaño del logo */
   width: auto;
   object-fit: contain;
   margin: 10px 20px; /* agrega espacio arriba/abajo y separa del texto */
@@ -45,7 +45,7 @@
 .welcome-text {
   font-family: 'Roboto', sans-serif;
   font-weight: 600;
-  font-size: 30px;
+  font-size: 25px;
   color: #4b4b4b;
   margin-right: 1rem;
 }
