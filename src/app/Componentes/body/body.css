@@ -711,9 +711,20 @@
   }
 
   .boton-abajo {
-    width: 10rem;
+    width: 6.9rem;
     height: 7rem;
     font-size: 1rem;
+  }
+
+  .botones-abajo {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr); /* 4 columnas → 8 botones = 2 filas */
+    gap: 0.5rem 0.5rem;
+    justify-items: center;
+    align-items: center;
+    padding: 1rem;
+    margin-top: 0.5rem;
+    transition: all 0.3s ease-in-out;
   }
 }
 
