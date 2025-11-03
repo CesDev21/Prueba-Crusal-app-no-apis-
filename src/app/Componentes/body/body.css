@@ -688,12 +688,11 @@
   .extra-buttons {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr));
-    /* ancho mínimo de botón 5rem y auto ajuste */
     gap: 1rem 1.5rem;
-    /* gap más pequeño entre filas y columnas */
     justify-items: center;
     align-items: center;
-    padding: 0.5rem;
+    padding: 0.8rem;
+    margin-top: -0.8rem;
   }
 
   .extra-button {
