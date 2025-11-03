@@ -10,11 +10,13 @@ mat-sidenav {
   top: 0;
   bottom: 0;
   height: 100vh;
-  width: 25vw; 
-  max-width: 330px; 
-  min-width: 250px; 
+  width: 25vw;
+  max-width: 330px;
+  min-width: 250px;
   box-shadow: 2px 0 12px rgb(167, 165, 165);
   background-color: #ffffff;
+  justify-content: center;
+  align-items: center;
   border-radius: 0;
   transition: width 0.3s ease;
 }
@@ -27,6 +29,7 @@ mat-sidenav-content {
 }
 
 mat-sidenav-container {
+
   background-color: #ffffff;
 }
 
@@ -34,6 +37,7 @@ mat-sidenav-container {
   display: flex;
   flex-direction: column;
   height: 100%;
+
 }
 
 mat-sidenav-content {
@@ -42,9 +46,10 @@ mat-sidenav-content {
 }
 
 mat-sidenav-container {
-  height: 100vh; 
+  height: 100vh;
   display: flex;
-  flex-direction: row; /* el sidenav y el contenido van lado a lado */
+  flex-direction: row;
+  /* el sidenav y el contenido van lado a lado */
 }
 
 mat-sidenav {
@@ -88,61 +93,56 @@ mat-sidenav-content {
   overflow-y: auto;
   padding-left: 0 !important;
   margin-left: 0 !important;
+
 }
 
 /* Asegura que el body se pegue al sidenav */
 .body-wrapper {
   margin-left: 0 !important;
-  padding: 65px 0px 0px 0px; /* espacio solo arriba para el header */
+  padding: 65px 0px 0px 0px;
+  /* espacio solo arriba para el header */
 }
 
 /* ========================================================================================================= */
 
-@media (max-width: 1300px) {
-  mat-sidenav {
-    width: 22vw;          /* se reduce proporcionalmente */
-    max-width: 350px;     /* límite máximo */
-    min-width: 200px;     /* opcional: evita que quede muy pequeño */
-  }
-}
 
+
+/* ============================================= */
+/* 📱 Pantallas pequeñas (hasta 900px) */
 @media (max-width: 900px) {
   mat-sidenav {
-    width: 28vw;
-    max-width: 300px;
+    width: 18vw;
+    max-width: 180px;
+    min-width: 140px;
   }
 }
 
-@media (max-width: 600px) {
-  mat-sidenav {
-    width: 35vw;
-    max-width: 280px;
-  }
-}
-
-
-/* ======= Breakpoints Globales ======= */
-@media (max-width: 1400px) {
-  .cards-container {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
+/* ============================================= */
+/* 💻 Pantallas medianas (hasta 1200px) */
 @media (max-width: 1200px) {
   mat-sidenav {
-    max-width: 350px;
+    width: 20vw;
+    max-width: 220px;
+    min-width: 160px;
   }
 }
 
-@media (max-width: 900px) {
-  .sidenav-list {
-    width: 60px;
+/* ============================================= */
+/* 💻 Pantallas intermedias (hasta 1320px) */
+@media (max-width: 1320px) {
+  mat-sidenav {
+    width: 22vw;
+    max-width: 260px;
+    min-width: 180px;
   }
 }
 
-@media (max-width: 768px) {
-  .cards-container {
-    grid-template-columns: repeat(2, 1fr);
+/* ============================================= */
+/* 🖥️ Pantallas grandes (más de 1400px) */
+@media (min-width: 1400px) {
+  mat-sidenav {
+    width: 24vw;
+    max-width: 320px;
+    min-width: 250px;
   }
 }
-

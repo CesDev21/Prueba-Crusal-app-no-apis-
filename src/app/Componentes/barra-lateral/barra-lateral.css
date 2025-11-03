@@ -2,20 +2,22 @@
 .sidenav-list {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
+  align-items: center;
   height: 100vh;
+  width: 100%;
+  /* Para que los elementos se mantengan en proporción al sidenav */
   padding: 1rem 0.5rem;
   gap: 1rem;
   background-color: #ffffff;
   box-sizing: border-box;
   overflow-y: hidden;
-  /* Evitar scroll */
-  width: calc(15vw + 50px);
   /* Ancho base escalable */
   min-width: 70px;
   /* mínimo para móviles */
   max-width: 350px;
   /* máximo para pantallas grandes */
+  overflow: hidden;
 }
 
 /* ======= Botones principales ======= */
@@ -66,7 +68,7 @@
   padding-top: 7rem;
   overflow: visible;
   background: transparent;
-  margin-top: -3rem;
+  margin-top: 1.4rem;
   margin-bottom: 0;
 }
 
@@ -112,111 +114,184 @@
 }
 
 /* ======================== MEDIA QUERIES ======================== */
+/* =============================================================== */
 
-/* Tablets y laptops pequeños */
-@media (max-width: 1024px) {
+/* === 🖥️ Pantallas grandes (más de 2600px)================= */
+@media (max-width: 2600px) {
+
   .sidenav-list {
-    width: calc(12vw + 40px);
-    overflow: hidden;
+    gap: 1rem;
     flex-direction: column;
-  }
-
-  .nav-button {
-    height: calc(2rem + 0.8vw);
-    font-size: calc(0.8rem + 0.3vw);
-  }
-
-  .user-icon-container {
-    height: calc(10rem + 8vw);
-    padding-top: 2rem;
+    justify-content: center;
   }
 
   .user-icon {
-    font-size: calc(2rem + 3vw);
-  }
-
-  .logo-imagen {
-    width: 50%;
-    max-width: 200px;
-  }
-
-  .user-message {
-    font-size: 0rem;
-    padding: 0rem;
-  }
-}
-
-/* Mobile: contenido ajustado y sin scroll */
-@media (max-width: 768px) {
-  .sidenav-list {
-    width: 70px;
-    padding: 0;
-    flex-direction: column;
-    overflow: hidden;
-    height: 100vh;
-    gap: 0.3rem;
+    font-size: 15rem;
+    margin-top: 0rem;
+    margin: 0 auto 0rem;
   }
 
   .nav-button {
-    width: 90%;
-    height: 1.5rem;
-    font-size: 0.2rem;
-    padding: 0.2rem 0.3rem;
-    margin: 0.15rem 0;
+    width: 15rem;
+    height: 4.5rem;
+    font-size: 1.2rem;
+    padding: 0rem 0rem;
+  }
+
+  .logo-imagen {
+    width: 260px;
+    margin: 5rem auto 0.1rem;
+  }
+
+  .user-message {
+    font-size: 1.4rem;
+  }
+}
+
+
+/* === 🖥️ Pantallas grandes (más de 2000px)================= */
+@media (max-width: 2000px) {
+
+  .sidenav-list {
+    gap: 1rem;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .user-icon {
+    font-size: 15rem;
+    margin-top: -4rem;
+  }
+
+  .nav-button {
+    width: 15rem;
+    height: 4rem;
+    font-size: 1.2rem;
+    padding: 0.3rem 0.6rem;
+  }
+
+  .logo-imagen {
+    width: 240px;
+    margin: 0 auto 0.1rem;
+  }
+
+  .user-message {
+    font-size: 1.4rem;
+  }
+}
+
+/* === 🖥️ Pantallas grandes (más de 1400px) 110% MODO TABLET HORIZONTAL ================= */
+@media (max-width: 1400px) {
+  .sidenav-list {
+    gap: 0.8rem;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .nav-button {
+    font-size: 1rem;
+    width: 12rem;
+    height: 3rem;
+  }
+
+  .user-icon {
+    font-size: 8rem;
+    margin: 0 auto 0rem;
+    margin-top: -3rem;
+  }
+
+  .logo-imagen {
+    width: 140px;
+  }
+
+  .user-message {
+    font-size: 1rem;
+  }
+}
+
+/* ========================================================= */
+/* === 💻 Pantallas medianas (máx. 1200px) 150% === */
+@media (max-width: 1200px) {
+  .sidenav-list {
+    gap: 1.2rem;
+  }
+
+  .user-icon {
+    font-size: 18rem;
+    margin: 0 auto 0rem;
+    margin-top: -5rem;
+  }
+
+  .nav-button {
+    margin-top: 0rem;
+    width: 13rem;
+    gap: 0rem;
+    height: 4rem;
+    font-size: 1.3rem;
+  }
+
+  .logo-imagen {
+    width: 3rem;
+  }
+
+  .user-message {
+    font-size: 3rem;
+  }
+}
+
+/* ========================================================= */
+/* === 📱 Pantallas pequeñas (máx. 900px): 175% TABLET VERTICAL === */
+@media (max-width: 900px) {
+  .sidenav-list {
+    gap: 0.8rem;
+  }
+
+  .user-icon {
+    font-size: 15rem;
+
+  }
+
+  .nav-button {
+    width: 13rem;
+    height: 4rem;
+    font-size: 1rem;
+  }
+
+  .logo-imagen {
+    width: 210px;
+  }
+
+  .user-message {
+    font-size: 1rem;
+  }
+}
+
+/* ========================================================= */
+/* === 📱 Pantallas muy pequeñas (máx. 600px): ultra compacto === */
+@media (max-width: 600px) {
+  .sidenav-list {
+    gap: 0.5rem;
+  }
+
+  .user-icon {
+    font-size: 8rem;
+    margin: 0 auto 0rem;
+    margin-top: -3rem;
+  }
+
+  .nav-button {
+    width: 12rem;
+    height: 3.4rem;
+    font-size: 1rem;
     border-width: 2px;
   }
 
-  .nav-button span {
-    display: none;
-  }
-
-  .user-icon-container {
-    height: 180px;
-    padding-top: 1.5rem;
-  }
-
-  .user-icon {
-    font-size: 5rem;
-  }
-
   .logo-imagen {
-    width: 40%;
+    width: 150px;
   }
 
   .user-message {
-    font-size: 0.4rem;
-    padding: 0;
-  }
-
-  .Img-message-container {
-    padding: 0;
-  }
-}
-
-/* Móviles pequeños (menos de 400px) */
-@media (max-width: 400px) {
-  .nav-button {
-    width: 60%;
-    height: 2rem;
-    font-size: 0.75rem;
-    border-width: 1.5px;
-  }
-
-  .user-icon-container {
-    height: 150px;
-    padding-top: 1rem;
-  }
-
-  .user-icon {
-    font-size: 4rem;
-  }
-
-  .logo-imagen {
-    width: 35%;
-  }
-
-  .user-message {
-    font-size: 0.4rem;
-    padding: 0.2rem 0;
+    font-size: 1rem;
   }
 }
