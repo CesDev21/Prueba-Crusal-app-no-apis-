@@ -722,12 +722,12 @@
     justify-items: center;
     align-items: center;
     padding: 1rem;
-    margin-top: -4rem;
+    margin-top: -2.5rem;
     transition: all 0.3s ease-in-out;
   }
 
   .below-buttons-title {
-    margin-top: -2rem;
+    margin-top: 0rem;
   }
 
 }
