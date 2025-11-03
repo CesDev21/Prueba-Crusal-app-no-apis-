@@ -26,7 +26,7 @@
 
 /* ===== Logo ===== */
 .logo {
-  height: 52px; /* ajusta el tamaño del logo */
+  height: 50px; /* ajusta el tamaño del logo */
   width: auto;
   object-fit: contain;
   margin: 10px 20px; /* agrega espacio arriba/abajo y separa del texto */
@@ -36,7 +36,7 @@
 .toolbar-title {
   font-family: 'Roboto', sans-serif;
   font-weight: 500;
-  font-size: 16px;
+  font-size: 15px;
   color: #3c3c3c;
   margin-left: 10px; /* espacio entre logo y texto */
 }
