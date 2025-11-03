@@ -41,20 +41,22 @@
       </div>
     </div>
 
-    <!-- DESPACHOS -->
+    <!-- DESPACHOS + TALLAS -->
     <div class="detalle-right" *ngIf="despachosList.length > 0">
-      <button mat-raised-button *ngFor="let despacho of despachosList; let i = index" class="detalle-button"
-        [class.active]="botonSeleccionado === i" (click)="seleccionarDespacho(despacho, i)">
-        {{ despacho.op }}
-        <span class="arrow" *ngIf="botonSeleccionado === i">➔</span>
-      </button>
+      <div *ngFor="let despacho of despachosList; let i = index" class="despacho-item">
+        <!-- Botón principal -->
+        <button mat-raised-button class="detalle-button" [class.active]="botonSeleccionado === i"
+          (click)="seleccionarDespacho(despacho, i)">
+          {{ despacho.op }}
+          <span class="arrow" *ngIf="botonSeleccionado === i">➔</span>
+        </button>
+      </div>
     </div>
-
-    <!-- TALLAS -->
+    <!-- EXTRA BUTTONS (TALLAS) -->
     <div class="extra-buttons" *ngIf="mostrarBotonesExtra">
-      <button *ngFor="let item of tallasList; let i = index" [class.active]="i === activeExtraButton"
-        (click)="seleccionarTalla(item, i)">
-        {{item.columnas}} ({{item.cantidad}})
+      <button *ngFor="let talla of tallasList; let j = index" [class.active]="j === activeExtraButton"
+        (click)="seleccionarTalla(talla, j)" class="extra-button">
+        {{ talla.columnas | uppercase }} ({{ talla.cantidad }})
       </button>
     </div>
   </div>

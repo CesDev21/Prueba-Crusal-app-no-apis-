@@ -30,6 +30,7 @@ export class Body {
   filteredPrendas: any[] = [];
   selectedPrenda: any = null;
   mostrarBotonesExtra: boolean = false;
+  botonesExtra: number[] = [];
   mostrarBotones16: boolean = false;
   selectedMachine: string = '';
   botonSeleccionado: number | null = null;
@@ -58,19 +59,21 @@ export class Body {
     ];
 
     this.despachosList = [
-      { idmod: '001', op: 'A01', t1: 10, t2: 5, t3: 0 },
-      { idmod: '001', op: 'A01', t1: 10, t2: 5, t3: 0 },
-      { idmod: '001', op: 'A01', t1: 10, t2: 5, t3: 0 },
-      { idmod: '001', op: 'A01', t1: 10, t2: 5, t3: 0 },
-      { idmod: '001', op: 'A01', t1: 10, t2: 5, t3: 0 },
-      { idmod: '001', op: 'A01', t1: 10, t2: 5, t3: 0 },
-      { idmod: '001', op: 'A01', t1: 10, t2: 5, t3: 0 },
-      { idmod: '001', op: 'A01', t1: 10, t2: 5, t3: 0 },
+      { idmod: '001', op: '741', t1: 3, t2: 17, t3: 28, t4: 9, t5: 2, t6: 12 },
+      { idmod: '001', op: '147', t1: 12, t2: 8, t3: 24, t4: 5 },
+      { idmod: '001', op: '852', t1: 6, t2: 21, t3: 2, t4: 19, t5: 30, t6: 11, t7: 7 },
+      { idmod: '001', op: '258', t1: 26, t2: 9, t3: 4},
+      { idmod: '001', op: '963', t1: 18, t2: 1, t3: 29, t4: 22, t5: 10 },
+      { idmod: '001', op: '369', t1: 13, t2: 25, t3: 7, t4: 16, t5: 3, t6: 20 },
+      { idmod: '001', op: '951', t1: 16, t2: 11, t3: 30, t4: 2, t5: 28, t6: 5, t7: 9, t8: 14 },
+      { idmod: '001', op: '159', t1: 15, t2: 20, t3: 5, t4: 1, t5: 24, t6: 8 },
 
-      
+
       { idmod: '002', op: 'B02', t1: 0, t2: 8, t3: 3 },
       { idmod: '003', op: 'C03', t1: 2, t2: 0, t3: 6 },
     ];
+
+    this.botonesExtra = Array.from({ length: 11 }, (_, i) => i + 1);
 
     if (this.maquina) {
       this.filtrarPorMaquina(this.maquina);
@@ -124,8 +127,6 @@ export class Body {
 
   // ===== FUNCIONES =======================================================================================================
   seleccionarDespacho(despacho: any, index: number) {
-    console.log('Despacho clickeado:', despacho);
-
     if (this.botonSeleccionado === index) {
       this.botonSeleccionado = null;
       this.mostrarBotonesExtra = false;
@@ -133,6 +134,7 @@ export class Body {
       this.activeExtraButton = -1;
       return;
     }
+
     const tempTallas: { cantidad: number; columnas: string }[] = [];
     for (let i = 1; i <= 11; i++) {
       const col = `t${i}`;
@@ -141,8 +143,6 @@ export class Body {
         tempTallas.push({ cantidad, columnas: col });
       }
     }
-
-    console.log('Tallas extraídas:', tempTallas);
 
     this.tallasList = tempTallas;
     this.botonSeleccionado = index;
@@ -219,6 +219,10 @@ export class Body {
     } else {
       this.mostrarBotones16 = true;
     }
+  }
+
+  seleccionarExtra(numero: number) {
+    console.log('Botón extra seleccionado:', numero);
   }
 
 }

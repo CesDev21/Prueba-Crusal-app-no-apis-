@@ -261,7 +261,7 @@
   justify-content: flex-start;
   gap: 3rem;
   padding: 1rem;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
 }
 
 @media (min-width: 1900px) and (min-height: 1200px) {}
@@ -299,21 +299,21 @@
 }
 
 /* ============================================= Botones extras ================================================= */
+
 .extra-buttons {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(clamp(8rem, 12vw, 13rem), 1fr));
   /* Mantienes 3 columnas iguales */
-  gap: 1rem;
+  gap: clamp(0.8rem, 1.5vw, 1.5rem);
+  flex: 1 1 40%;
   background: transparent;
   padding: 1rem;
   justify-items: center;
-  align-items: center;
+  align-items: start;
   text-align: center;
   margin-top: -1rem;
   margin-left: 0;
   width: 100%;
-
-  opacity: 0;
   transform: translateX(-30px);
   transition: all 0.3s ease-in-out;
 }
@@ -366,7 +366,6 @@
   flex-wrap: wrap;
 }
 
-/*
 .extra-buttons {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(clamp(8rem, 12vw, 13rem), 1fr));
@@ -378,7 +377,7 @@
 
 .extra-button {
   background-color: #26c92c !important;
-  color: white !important;
+  color: rgb(255, 255, 255)!important;
   font-weight: 600;
   border-radius: 1rem;
   width: clamp(8rem, 12vw, 13rem);
@@ -390,13 +389,14 @@
 .extra-button:hover {
   transform: scale(1.05);
   background-color: #43a047 !important;
-}*/
-
+}
 
 .extra-button:hover {
   background-color: #43a047 !important;
   transform: scale(1.05);
 }
+
+
 
 .detalle-info h3 {
   font-size: 1.6rem;
@@ -464,28 +464,6 @@
 
 .detalle-button:hover {
   background-color: #43a047 !important;
-  transform: scale(1.03);
-}
-
-/* Botón cerrar con ícono logout */
-.detalle-cerrar {
-  background-color: #e53935 !important;
-  color: white !important;
-  width: 120px;
-  padding: 1.5rem;
-  margin-top: 0.6rem;
-  font-weight: 600;
-  border-radius: 25px;
-  display: flex;
-  font-size: 14px;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  transition: all 0.2s ease;
-}
-
-.detalle-cerrar:hover {
-  background-color: #c62828 !important;
   transform: scale(1.03);
 }
 
@@ -643,9 +621,9 @@
   }
 
   .detalle-button {
-    width: 280px;
+    width: 160px;
     font-size: 1.1rem;
-    padding: 2rem;
+    padding: 1.1rem 0;
   }
 
   .boton-abajo {
@@ -655,7 +633,7 @@
   }
 }
 
-/* === 🖥️ Pantallas grandes (más de 2000px) ================= */
+/* === 🖥️ Pantallas grandes (más de 2000px) 150% ================= */
 @media (max-width: 2000px) {
   .detalle-left {
     width: 450px;
@@ -677,8 +655,9 @@
   }
 
   .detalle-button {
-    width: 250px;
-    font-size: 1rem;
+    width: 170px;
+    padding: 0.8rem 0;
+    font-size: 0.8rem;
   }
 
   .boton-abajo {
@@ -687,7 +666,7 @@
   }
 }
 
-/* === 💻 Pantallas medianas (más de 1400px): 110% MODO TALBET HORIZONTAL ======= */
+/* === 💻 Pantallas medianas (más de 1400px): 200% MODO TALBET HORIZONTAL ======= */
 @media (max-width: 1400px) {
   .detalle-left {
     width: 360px;
@@ -759,7 +738,7 @@
   }
 }
 
-/* === 📱 Pantallas pequeñas (máx. 900px): 175% tablet vertical === */
+/* === 📱 Pantallas pequeñas (máx. 900px): === */
 @media (max-width: 900px) {
   .detalle-container {
     flex-direction: column;
