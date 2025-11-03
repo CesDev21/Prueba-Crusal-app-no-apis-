@@ -7,7 +7,7 @@ import { Inicio } from './Componentes/inicio/inicio';
 
 export const routes: Routes = [
   { path: '', component: Inicio },      
-  { path: ':maquina', component: Body } 
+  { path: '', component: Body } /* { path: ':maquina', component: Body }  */
 ];
 
 
