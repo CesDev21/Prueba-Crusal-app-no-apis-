@@ -727,7 +727,7 @@
   }
 }
 
-/* === Pantallas medianas (más de 1400px): 200% MODO TALBET HORIZONTAL ======================================================= */
+/* === Pantallas medianas (más de 1400px): 200% MODO TALBET HORIZONTAL ====================================================== */
 @media (max-width: 1400px) {
   .detalle-left {
     width: 360px;
