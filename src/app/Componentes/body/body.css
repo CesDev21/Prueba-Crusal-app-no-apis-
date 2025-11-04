@@ -747,6 +747,7 @@
 
   .detalle-info {
     font-size: 1rem;
+    margin-top: 0rem;
   }
 
   .detalle-button {
@@ -873,19 +874,6 @@
     align-self: center;
   }
 
-   .detalle-info {
-    font-size: 1.1rem;
-    margin-top: 0rem;
-  }
-
-  .detalle-info h2 {
-    font-size: 1.2rem;
-  }
-
-  .detalle-info p {
-    font-size: 1.1rem;
-  }
-
   /* === Botones de detalle === */
   .detalle-button {
     width: 9rem;
@@ -927,6 +915,8 @@
     font-size: 0.95rem;
   }
 }
+
+
 
 /* === Pantallas muy pequeñas (máx. 600px): ultra compacto === */
 @media (max-width: 600px) {
