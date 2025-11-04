@@ -396,7 +396,7 @@
   background-color: #26c92c !important;
   color: rgb(255, 255, 255) !important;
   font-weight: 600;
-  border-radius: 1.5rem;
+  border-radius: 1rem;
   width: clamp(8rem, 12vw, 13rem);
   height: clamp(6rem, 9vw, 8rem);
   font-size: clamp(1rem, 1.2vw, 1.4rem);
