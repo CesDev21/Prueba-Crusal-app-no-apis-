@@ -734,7 +734,8 @@
 @media (max-width: 1400px) {
   .detalle-left {
     width: 360px;
-    box-shadow: 0 4px 8px rgba(223, 223, 223, 0.2);
+    height: 410px;
+    box-shadow: 0 4px 8px rgba(145, 145, 145, 0.2);
     border-radius: 0;
     display: flex;
     flex-direction: column;
@@ -747,7 +748,7 @@
   }
 
   .detalle-imagen img.card-image-large {
-    width: 250px;
+    width: 265px;
     height: 250px;
   }
 
@@ -871,7 +872,7 @@
     flex-direction: column;
     justify-content: flex-start;
     align-items: center;
-    box-shadow: 0 4px 8px rgba(223, 223, 223, 0.2);
+    box-shadow: 0 4px 8px rgba(145, 145, 145, 0.2);
     border-radius: 0;
     padding: 1rem;
 
