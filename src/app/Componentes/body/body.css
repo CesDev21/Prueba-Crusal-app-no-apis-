@@ -91,7 +91,7 @@
   margin: 0 auto;
   border: 3px solid #F8F8F8;
   max-height: clamp(150px, 20vw, 230px);
-  object-fit: cover;
+  object-fit: contain;
 }
 
 
@@ -500,9 +500,9 @@
 }
 
 .botones-abajo.show {
-    /* transición inicial */
-  transform: translateY(-20px);
-  transition: all 0.3s ease-in-out;
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .boton-abajo {
@@ -774,8 +774,8 @@
     gap: 1rem 1.3rem;
     justify-items: center;
     align-items: center;
-    padding: 0.8rem;
-    margin-top: -0.8rem;
+    padding: 2.5rem;
+    margin-top: -2.5rem;
   }
 
   .extra-button {
