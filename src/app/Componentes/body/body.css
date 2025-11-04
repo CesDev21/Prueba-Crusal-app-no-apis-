@@ -655,7 +655,7 @@
 }
 
 
-/* === 🖥️ Pantallas grandes (más de 2600px) 100% ================= */
+/* === Pantallas grandes (más de 2600px) 100% ================= */
 @media (max-width: 2600px) {
   .detalle-left {
     width: 500px;
@@ -689,7 +689,7 @@
   }
 }
 
-/* === 🖥️ Pantallas grandes (más de 2000px) 150% ================= */
+/* === Pantallas grandes (más de 2000px) 150% ================= */
 @media (max-width: 2000px) {
   .detalle-left {
     width: 500px;
@@ -730,7 +730,7 @@
   }
 }
 
-/* === 💻 Pantallas medianas (más de 1400px): 200% MODO TALBET HORIZONTAL ======================================================= */
+/* === Pantallas medianas (más de 1400px): 200% MODO TALBET HORIZONTAL ======================================================= */
 @media (max-width: 1400px) {
   .detalle-left {
     width: 360px;
@@ -753,6 +753,14 @@
     width: 8rem;
     padding: 0.8rem 0;
     font-size: 0.9rem;
+  }
+
+  .detalle-info h2 {
+    font-size: 1.2rem;
+  }
+
+  .detalle-info p {
+    font-size: 1.1rem;
   }
 
   .extra-buttons {
@@ -831,7 +839,6 @@
   .botones-abajo {
     display: grid;
     grid-template-columns: repeat(8, 1fr);
-    /* 4 columnas → 8 botones = 2 filas */
     gap: 0.5rem 0.5rem;
     justify-items: center;
     align-items: center;
@@ -841,7 +848,7 @@
   }
 }
 
-/* === 📱 Pantallas pequeñas (máx. 900px): 175% DETALLES EN VERTICAL === */
+/* === Pantallas pequeñas (máx. 900px): 175% DETALLES EN VERTICAL === */
 @media (max-width: 900px) {
   .detalle-container {
     flex-direction: row !important;
@@ -867,19 +874,25 @@
     align-self: center;
   }
 
-  /* === 🔸 Botones de detalle === */
+  .detalle-info h2 {
+    font-size: 1.2rem;
+  }
+
+  .detalle-info p {
+    font-size: 1.1rem;
+  }
+
+  /* === Botones de detalle === */
   .detalle-button {
     width: 9rem;
     font-size: 1rem;
     padding: 1rem;
   }
 
-  /* === 🔸 Botones extras (más pequeños) === */
+  /* === Botones extras (más pequeños) === */
   .extra-button {
     width: 7rem;
-    /* 🔹 Reducido */
     height: 5rem;
-    /* 🔹 Reducido */
     font-size: 0.9rem;
     display: flex;
     justify-content: center;
@@ -887,23 +900,19 @@
     padding: 0;
   }
 
-  /* === 🔸 Botones naranjas (última sección) === */
+  /* === Botones naranjas (última sección) === */
   .botones-abajo {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    /* 🔹 4 por fila */
     gap: 0.5rem;
     justify-items: start;
-    /* 🔹 Alinea el contenido de cada celda a la izquierda */
     align-items: center;
     justify-content: flex-start;
-    /* 🔹 Alinea todo el grid hacia la izquierda */
     width: 100%;
     max-width: 600px;
     padding: 0;
     margin-top: -1.2rem;
     margin-left: 0rem;
-    /* 🔹 Le da un pequeño margen de respiración visual */
     transition: all 0.3s ease-in-out;
   }
 
@@ -914,7 +923,7 @@
   }
 }
 
-/* === 📱 Pantallas muy pequeñas (máx. 600px): ultra compacto === */
+/* === Pantallas muy pequeñas (máx. 600px): ultra compacto === */
 @media (max-width: 600px) {
   .detalle-container {
     flex-direction: column;
@@ -956,7 +965,6 @@
   .botones-abajo {
     display: grid;
     grid-template-columns: repeat(8, 1fr);
-    /* 4 columnas → 8 botones = 2 filas */
     gap: 0.5rem 0.5rem;
     justify-items: center;
     align-items: center;
