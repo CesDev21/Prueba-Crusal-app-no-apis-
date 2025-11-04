@@ -299,6 +299,22 @@
   align-self: flex-start;
 }
 
+/* Subtítulos o color */
+.detalle-info h2 {
+  font-size: clamp(1rem, 1.8vw, 1.4rem);
+  font-weight: 500;
+  color: #131212;
+  margin-top: 0.8rem;
+  margin-bottom: 0;
+}
+
+/* Párrafos */
+.detalle-info p {
+  font-size: clamp(0.9rem, 1.3vw, 1.1rem);
+  color: #131212;
+  margin: 0.2rem 0;
+}
+
 /* ============================================= Botones extras ================================================= */
 
 .extra-buttons {
@@ -596,6 +612,49 @@
 }
 
 /* ================================== Responsive de titulo de piezas ======================================================== */
+/* === Pantallas grandes (más de 2600px) 90% ================= */
+@media (max-width: 2900px) {
+  .detalle-left {
+    width: 500px;
+  }
+
+  .detalle-imagen img.card-image-large {
+    width: 420px;
+    height: 420px;
+  }
+
+  .detalle-info {
+    font-size: 2rem;
+  }
+
+  .detalle-info h2 {
+    font-size: 1.6rem;
+  }
+
+  .detalle-info p {
+    font-size: 1.4rem;
+  }
+
+  .extra-button {
+    width: 13rem;
+    height: 7rem;
+    font-size: 1.3rem;
+  }
+
+  .detalle-button {
+    width: 160px;
+    font-size: 1.1rem;
+    padding: 1.1rem 0;
+  }
+
+  .boton-abajo {
+    width: 10rem;
+    height: 8.5rem;
+    font-size: 1.3rem;
+  }
+}
+
+
 /* === 🖥️ Pantallas grandes (más de 2600px) 100% ================= */
 @media (max-width: 2600px) {
   .detalle-left {
@@ -633,33 +692,41 @@
 /* === 🖥️ Pantallas grandes (más de 2000px) 150% ================= */
 @media (max-width: 2000px) {
   .detalle-left {
-    width: 450px;
+    width: 500px;
   }
 
   .detalle-imagen img.card-image-large {
-    width: 380px;
-    height: 380px;
+    width: 420px;
+    height: 420px;
   }
 
   .detalle-info {
-    font-size: 1.2rem;
+    font-size: 1.3rem;
   }
 
   .extra-button {
     width: 12rem;
-    height: 6.5rem;
-    font-size: 1.2rem;
+    height: 7rem;
+    font-size: 1.3rem;
+  }
+
+  .extra-buttons {
+    gap: 1rem 1.3rem;
+    justify-items: center;
+    align-items: center;
+    padding: 0.8rem;
   }
 
   .detalle-button {
-    width: 170px;
-    padding: 0.8rem 0;
-    font-size: 0.8rem;
+    width: 160px;
+    font-size: 1.1rem;
+    padding: 1.1rem 0;
   }
 
   .boton-abajo {
-    width: 20rem;
-    height: 8rem;
+    width: 10rem;
+    height: 8.5rem;
+    font-size: 1.3rem;
   }
 }
 
