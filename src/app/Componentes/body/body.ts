@@ -8,6 +8,8 @@ import { Input } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { ChangeDetectorRef } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
+import { DialogPieza } from '../dialog-pieza/dialog-pieza';
 
 
 @Component({
@@ -41,12 +43,13 @@ export class Body {
   activeExtraButton: number = -1;
   activeBelowButton: number = -1;
   activeRightButton: number = -1;
-
+  abrirModal: Boolean = false;
+  
   /*
   constructor(private http: HttpClient, private cd: ChangeDetectorRef) {
   }*/
 
-  constructor() {
+  constructor( private dialog: MatDialog) {
     this.dataList = [
       { idmod: '001', op: 'A01', maq: '930', desc: 'Prenda Azul' },
       { idmod: '002', op: 'B02', maq: '502', desc: 'Prenda Roja' },
@@ -69,8 +72,6 @@ export class Body {
       { idmod: '001', op: '258', t1: 26, t2: 9, t3: 4 },
       { idmod: '001', op: '963', t1: 18, t2: 1, t3: 29, t4: 22, t5: 10 },
       { idmod: '001', op: '369', t1: 13, t2: 25, t3: 7, t4: 16, t5: 3, t6: 20 },
-      { idmod: '001', op: '951', t1: 16, t2: 11, t3: 30, t4: 2, t5: 28, t6: 5, t7: 9, t8: 14 },
-      { idmod: '001', op: '159', t1: 15, t2: 20, t3: 5, t4: 1, t5: 24, t6: 8 },
 
 
       { idmod: '002', op: 'B02', t1: 0, t2: 8, t3: 3 },
@@ -78,7 +79,6 @@ export class Body {
     ];
 
     this.piezasListAll = [
-      // 🔹 Piezas del despacho A01, talla T1
       {
         idmod: '001', op: '741', tval: 't1', piezas: [
           { nombre: 'P1', cantidad: 10 },
@@ -118,6 +118,15 @@ export class Body {
           { nombre: 'P5', cantidad: 10 },
           { nombre: 'P6', cantidad: 12 },
           { nombre: 'P7', cantidad: 9 },
+          { nombre: 'P8', cantidad: 3 },
+          { nombre: 'P9', cantidad: 11 },
+          { nombre: 'P10', cantidad: 8 },
+          { nombre: 'P11', cantidad: 6 },
+          { nombre: 'P12', cantidad: 13 },
+          { nombre: 'P13', cantidad: 4 },
+          { nombre: 'P14', cantidad: 16 },
+          { nombre: 'P15', cantidad: 14 },
+          { nombre: 'P16', cantidad: 1 },
         ]
       },
       {
@@ -188,14 +197,19 @@ export class Body {
 
   // ===== FUNCIONES =======================================================================================================
   seleccionarDespacho(despacho: any, index: number) {
+    // 🔹 Si se vuelve a hacer clic en el mismo despacho seleccionado
     if (this.botonSeleccionado === index) {
       this.botonSeleccionado = null;
       this.mostrarBotonesExtra = false;
+      this.mostrarBotones16 = false; // 👈 también cierra los botones 16
       this.tallasList = [];
+      this.piezasList = [];
       this.activeExtraButton = -1;
+      this.activePiezaButton = -1;
       return;
     }
 
+    // 🔹 Si es un despacho nuevo, procede normalmente
     const tempTallas: { cantidad: number; columnas: string }[] = [];
     for (let i = 1; i <= 11; i++) {
       const col = `t${i}`;
@@ -208,8 +222,8 @@ export class Body {
     this.tallasList = tempTallas;
     this.botonSeleccionado = index;
     this.mostrarBotonesExtra = tempTallas.length > 0;
+    this.mostrarBotones16 = false; // 👈 resetea botones 16
     this.activeExtraButton = -1;
-    this.mostrarBotones16 = false;
     this.piezasList = [];
     this.activePiezaButton = -1;
   }
@@ -303,9 +317,17 @@ export class Body {
     }
   }
 
+  abrirDialog(pieza: any) {
+    this.dialog.open(DialogPieza, {
+      width: '400px',
+      data: pieza
+    });
+  }
+
   seleccionarExtra(numero: number) {
     console.log('Botón extra seleccionado:', numero);
   }
+
 
 }
 

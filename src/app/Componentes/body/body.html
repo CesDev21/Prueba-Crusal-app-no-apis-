@@ -62,21 +62,12 @@
     <!-- BOTONES DE PIEZAS (ABAJO) -->
     <div class="botones-abajo" [class.show]="mostrarBotones16" *ngIf="piezasList.length > 0">
       <button *ngFor="let pieza of piezasList; let k = index" class="boton-abajo"
-        [class.active]="k === activePiezaButton" (click)="activePiezaButton = k">
+        [class.active]="k === activePiezaButton" (click)="abrirDialog(pieza)">
         {{ pieza.nombre }} ({{ pieza.cantidad }})
       </button>
     </div>
   </div>
 </div>
-
-
-
-
-
-
-
-
-
 
 
 

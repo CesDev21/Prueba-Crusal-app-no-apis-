@@ -1,0 +1,20 @@
+<h2 mat-dialog-title>Agregar / Editar pieza</h2>
+
+<mat-dialog-content>
+  <form class="form-pieza">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Nombre de la pieza</mat-label>
+      <input matInput placeholder="Ej. Manga derecha" name="nombre">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Cantidad</mat-label>
+      <input matInput type="number" placeholder="Ej. 10" name="cantidad">
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-stroked-button color="warn" mat-dialog-close>Cancelar</button>
+  <button mat-flat-button color="primary" (click)="guardar()">Guardar</button>
+</mat-dialog-actions>
