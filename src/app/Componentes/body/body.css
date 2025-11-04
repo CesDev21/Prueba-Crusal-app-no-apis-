@@ -498,14 +498,13 @@
   justify-items: left;
   align-items: center;
 
-  /* transición inicial */
-  transform: translateY(-20px);
-  transition: all 0.3s ease-in-out;
+
 }
 
 .botones-abajo.show {
-  opacity: 1;
-  transform: translateY(0);
+    /* transición inicial */
+  transform: translateY(-20px);
+  transition: all 0.3s ease-in-out;
 }
 
 .boton-abajo {
@@ -804,7 +803,7 @@
     justify-items: center;
     align-items: center;
     padding: 1rem;
-    margin-top: -2.8rem;
+    margin-top: -2.4rem;
     transition: all 0.3s ease-in-out;
   }
 
