@@ -757,11 +757,11 @@
   }
 
   .detalle-info h2 {
-    font-size: 1.2rem;
+    font-size: 1rem;
   }
 
   .detalle-info p {
-    font-size: 1.1rem;
+    font-size: 0.8rem;
   }
 
   .extra-buttons {
@@ -797,7 +797,7 @@
     justify-items: center;
     align-items: center;
     padding: 1rem;
-    margin-top: -2.5rem;
+    margin-top: -2rem;
     transition: all 0.3s ease-in-out;
   }
 
