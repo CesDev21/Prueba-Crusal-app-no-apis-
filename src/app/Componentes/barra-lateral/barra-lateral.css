@@ -272,7 +272,7 @@
   }
 }
 
-/* === 🖥️ Pantallas grandes (más de 1400px) 110%(hogar) - 200%(crusal-monitor) MODo TABLET HORIZONTAL X ================= */
+/* === 🖥️ Pantallas grandes (más de 1400px) 110%(hogar) - 200%(crusal-monitor) MODO TABLET HORIZONTAL X ================= */
 @media (max-width: 1400px) {
   .sidenav-list {
     gap: 0.8rem;
@@ -284,7 +284,7 @@
   .nav-button {
     font-size: 1rem;
     width: 12rem;
-    height: 3rem;
+    height: 3.3rem;
   }
 
   .user-icon {

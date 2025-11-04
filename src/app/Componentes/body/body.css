@@ -810,7 +810,7 @@
 
 }
 
-/* === 💻 Pantallas medianas (máx. 1200px): 150% === */
+/* === 💻 Pantallas medianas (máx. 1200px): === */
 @media (max-width: 1200px) {
   .detalle-left {
     width: 320px;
