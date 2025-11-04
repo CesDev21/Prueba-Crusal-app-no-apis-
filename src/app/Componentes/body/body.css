@@ -920,7 +920,7 @@
 
 
 /* === Pantallas muy pequeñas (máx. 600px): ultra compacto === */
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   .detalle-container {
     flex-direction: column;
     align-items: center;
