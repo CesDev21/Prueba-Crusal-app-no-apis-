@@ -362,8 +362,10 @@
   text-align: left;
   width: 500px;
   height: auto;
-  position: relative; /* necesario para el pseudo-elemento */
-  border: 2px solid rgba(180, 180, 180, 0.4); /* si quieres borde similar a otras cards */
+  position: relative;
+  /* necesario para el pseudo-elemento */
+  border: 2px solid rgba(180, 180, 180, 0.4);
+  /* si quieres borde similar a otras cards */
   border-radius: 1rem;
   padding: 1rem;
   background-color: #ffffff;
@@ -373,7 +375,8 @@
 .detalle-left::before {
   content: "Información";
   position: absolute;
-  top: -0.7rem; /* ajusta según grosor del borde */
+  top: -0.7rem;
+  /* ajusta según grosor del borde */
   left: 50%;
   transform: translateX(-50%);
   background-color: #ffffff;
@@ -383,7 +386,8 @@
   color: #868686;
   letter-spacing: 0.5px;
   text-transform: none;
-  z-index: 10; /* se asegura que quede encima del borde */
+  z-index: 10;
+  /* se asegura que quede encima del borde */
 }
 
 .detalle-imagen img.card-image-large {
@@ -420,8 +424,6 @@
   color: #131212;
   margin: 0.2rem 0;
 }
-
-/* ============================================= Botones extras ================================================= */
 
 /* ================================================================================================================================================================================================================== */
 /* BOTONES DE DETALLES */
@@ -610,11 +612,11 @@
 .botones-abajo::after {
   content: "Piezas por prenda";
   position: absolute;
-  top: -0.7rem;
+  top: -0.9rem;
   left: 47%;
   transform: translateX(-50%);
   background-color: #ffffff;
-  padding: 0 0.8rem;
+  padding: 0 0.9rem;
   font-size: 1rem;
   font-weight: 500;
   color: #868686;
@@ -624,8 +626,8 @@
 }
 
 .botones-abajo.show {
-  transform: translateY(0);
   opacity: 1;
+  transform: scale(1);
   pointer-events: auto;
 }
 
@@ -642,7 +644,6 @@
   align-items: center;
   text-align: center;
   box-shadow: 0 0.2rem 0.4rem rgba(0, 0, 0, 0.2);
-  transition: all 0.2s ease;
   flex-shrink: 0;
 }
 
@@ -878,7 +879,7 @@
     gap: 0.5rem;
     justify-items: center;
     align-items: center;
-    padding: 1rem 1rem 1rem 1rem;
+    padding: 0.8rem 1rem 0.8rem 1rem;
     box-shadow: 0 0 8px rgba(0, 0, 0, 0.08);
     border: 2px solid rgba(180, 180, 180, 0.4);
     border-radius: 1rem;
@@ -945,7 +946,7 @@
 
   .detalle-left {
     flex: 1 1 60%;
-    max-width: 65%;
+    max-width: 62%;
     height: 400px;
     display: flex;
     flex-direction: column;
@@ -954,6 +955,7 @@
     box-shadow: 0 4px 8px rgba(145, 145, 145, 0.2);
     border-radius: 1rem;
     padding: 1rem;
+    margin-right: 2rem;
   }
 
   .detalle-right {
@@ -983,14 +985,26 @@
 
   /* === Botones extras (más pequeños) === */
   .extra-button {
-    width: 7rem;
+    width: 6.5rem;
     height: 5rem;
     font-size: 0.9rem;
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 0;
+  }
 
+  .extra-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr));
+    border: 2px solid rgba(180, 180, 180, 0.4);
+    border-radius: 1rem;
+    gap: 1rem 2rem;
+    justify-items: center;
+    align-items: center;
+    padding: 1rem;
+    margin-top: 0rem;
+    margin-left: 0rem;
   }
 
   /* === Botones naranjas (última sección) === */
@@ -1011,9 +1025,10 @@
   }
 
   .boton-abajo {
-    width: 7rem;
+    width: 6.5rem;
     height: 5.8rem;
     font-size: 0.95rem;
+    padding: 1rem;
   }
 }
 
