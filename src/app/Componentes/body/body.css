@@ -859,7 +859,8 @@
     justify-items: center;
     align-items: center;
     padding: 1rem;
-    margin-top: -0.8rem;
+    margin-top: 0rem;
+    margin-left: -0.6rem;
   }
 
   .extra-button {
@@ -877,6 +878,7 @@
     content: "Tallas";
     /* o "Despacho", según lo que necesites */
     position: absolute;
+    padding: 0rem;
     bottom: -0.9rem;
     left: 85%;
     transform: translateX(-50%);
