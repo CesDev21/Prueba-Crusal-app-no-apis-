@@ -11,14 +11,14 @@
       <mat-card-content class="card-content">
         <img mat-card-image src="AAPW22-09B.png" alt="{{ prenda.mod }}" class="card-image" /> <!-- NGRW25-01P -->
 
-        <h3 class="card-title" style="font-weight: 700; font-size: 20px;">{{ prenda.op }}</h3>
-        <p style="font-size: 15px; padding: 5px; line-height: 1;"><strong>Programador:</strong> {{ prenda.prog }}</p>
-        <p style="font-size: 15px; padding: 5px; "><strong>Tejido:</strong> {{ prenda.maq }}</p>
-        <p style="font-size: 15px; padding: 5px; line-height: 1;"><strong>Titulo:</strong> {{ prenda.desc }}</p>
+        <h3 class="card-title">{{ prenda.op }}</h3>
+        <p><strong>Programador:</strong> {{ prenda.prog }}</p>
+        <p><strong>Tejido:</strong> {{ prenda.maq }}</p>
+        <p><strong>Titulo:</strong> {{ prenda.desc }}</p>
       </mat-card-content>
 
       <mat-card-actions align="end">
-        <button mat-raised-button color="primary" class="card-button" (click)="verDetalles(prenda)"> 
+        <button mat-raised-button color="primary" class="card-button" (click)="verDetalles(prenda)">
           Ver Detalles
         </button>
       </mat-card-actions>
