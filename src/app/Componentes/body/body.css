@@ -428,7 +428,7 @@
   font-size: 16px
 }
 
-/* Etiqueta "Despacho" debajo */
+/* Etiqueta "Despacho" arriba */
 .detalle-right::after {
   content: "Despachos";
   position: absolute;
@@ -543,7 +543,7 @@
   transform: scale(1.05);
 }
 
-/* Etiqueta debajo del contenedor */
+/* Etiqueta arriba del contenedor */
 .extra-buttons::after {
   content: "Tallas";
   position: absolute;
@@ -570,6 +570,7 @@
 /* ================================================================================================================================================================================================================== */
 
 .botones-abajo {
+  position: relative;
   flex-wrap: wrap;
   gap: 1rem;
   padding: 1rem;
@@ -581,6 +582,21 @@
   display: grid;
   justify-items: left;
   align-items: center;
+}
+
+.botones-abajo::after {
+  content: "Piezas por prenda";
+  position: absolute;
+  top: -0.7rem;
+  left: 47%;
+  transform: translateX(-50%);
+  background-color: #ffffff;
+  padding: 0 0.8rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #868686;
+  letter-spacing: 0.5px;
+  text-transform: none;
 }
 
 .botones-abajo.show {
@@ -802,7 +818,7 @@
     align-items: center;
     padding: 1rem;
     margin-top: 0rem;
-    margin-left: -1rem;
+    margin-left: -1.6rem;
   }
 
   .extra-button {
@@ -820,8 +836,8 @@
     border: 2px solid rgba(180, 180, 180, 0.4);
     border-radius: 1rem;
     padding: 0.5rem;
-    margin-top: 0.5rem;
-    margin-left: -1.5rem;
+    margin-top: 1rem;
+    margin-left: -1.6rem;
     box-shadow: 0 0 8px rgba(0, 0, 0, 0.08);
     background-color: #ffffff;
   }
@@ -838,27 +854,12 @@
     gap: 0.5rem;
     justify-items: center;
     align-items: center;
-    padding: 1rem 1rem 0.6rem 1rem;
+    padding: 1rem 1rem 1rem 1rem;
     box-shadow: 0 0 8px rgba(0, 0, 0, 0.08);
     border: 2px solid rgba(180, 180, 180, 0.4);
     border-radius: 1rem;
     margin-top: -1.4rem;
     position: relative;
-  }
-
-  .botones-abajo::after {
-    content: "Piezas por prenda";
-    position: absolute;
-    top: -0.7rem;
-    left: 20%;
-    transform: translateX(-50%);
-    background-color: #ffffff;
-    padding: 0 0.8rem;
-    font-size: 1rem;
-    font-weight: 500;
-    color: #868686;
-    letter-spacing: 0.5px;
-    text-transform: none;
   }
 
 }
