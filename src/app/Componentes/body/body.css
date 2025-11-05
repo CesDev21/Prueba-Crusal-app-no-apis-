@@ -124,7 +124,7 @@
 /* */
 @media (min-width: 2400px) {
 
-  /* 100% */
+  /* 90% */
   .cards-container {
     grid-template-columns: repeat(5, 1fr);
     column-gap: 1.2rem !important;
@@ -140,7 +140,7 @@
   }
 
   .card-button {
-    height: 2rem;
+    height: 4rem;
     width: 14rem;
     padding: 0px 0px 0px 0px;
     font-size: 1rem;
@@ -154,6 +154,7 @@
 
   .card-content p {
     font-size: 1.4rem;
+    line-height: 1.5;
   }
 
   .card-content {
@@ -174,11 +175,13 @@
   /* 200% */
   .cards-container {
     grid-template-columns: repeat(5, 1fr);
+    /* más columnas si hay espacio */
     column-gap: 1.2rem !important;
     row-gap: 1.5rem !important;
     justify-items: center;
   }
 
+  /* Imagen más grande y limpia */
   .card-image {
     width: 100%;
     height: 240px;
@@ -204,16 +207,20 @@
     padding: 0.5rem 1rem;
   }
 
+  .card-content p {
+    font-size: 1.4rem;
+    line-height: 1.5;
+  }
+
   .card-footer {
     font-size: clamp(0.9rem, 1vw, 1.1rem);
     padding: 0.8rem 1rem;
   }
 }
 
-@media (max-width: 1400px) {
+@media (max-width: 1400px) { /* MODO TABLET ================================================================================= */
   .body-container {
     padding: 0 !important;
-    /* 🔹 elimina cualquier relleno externo */
   }
 
   .cards-container {
@@ -235,9 +242,20 @@
     transform-origin: center top;
   }
 
+  .card-title {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-top: 0.6rem;
+  }
+
   .card-content {
     font-size: clamp(0.7rem, 0.9vw, 0.9rem);
-    line-height: 1;
+    line-height: 1.2;
+  }
+
+  .card-content p {
+    font-size: 0.9rem;
+    line-height: 1.5;
   }
 
   .card-title {
