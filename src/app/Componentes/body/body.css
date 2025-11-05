@@ -416,13 +416,13 @@
   margin-top: -1rem;
   margin-left: 0;
   width: 100%;
-  transform: translateX(-30px);
-  transition: all 0.3s ease-in-out;
+  transform: scale(0.95);
+  transition: opacity 0.4s ease, transform 0.4s ease;
 }
 
 .extra-buttons.show {
   opacity: 1;
-  transform: translateX(0);
+  transform: scale(1);
 }
 
 .extra-button .arrow {
