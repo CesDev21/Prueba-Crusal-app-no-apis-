@@ -1011,7 +1011,7 @@
   .botones-abajo {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 0.5rem;
+    gap: 0rem 0rem;
     justify-items: start;
     align-items: center;
     justify-content: flex-start;
@@ -1019,16 +1019,20 @@
     height: 100%;
     max-width: 600px;
     padding: 0;
-    margin-top: -0.8rem;
+    margin-top: 0rem;
     margin-left: 0rem;
     transition: all 0.3s ease-in-out;
   }
 
   .boton-abajo {
     width: 6.5rem;
-    height: 5.8rem;
-    font-size: 0.95rem;
-    padding: 1rem;
+    height: 5rem;
+    font-size: 0.9rem;
+    padding: 0rem;
+    margin-left: 1rem;
+    margin-top: 0.6rem;
+    justify-content: center;
+    align-items: center;
   }
 }
 
