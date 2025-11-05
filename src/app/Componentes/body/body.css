@@ -362,6 +362,28 @@
   text-align: left;
   width: 500px;
   height: auto;
+  position: relative; /* necesario para el pseudo-elemento */
+  border: 2px solid rgba(180, 180, 180, 0.4); /* si quieres borde similar a otras cards */
+  border-radius: 1rem;
+  padding: 1rem;
+  background-color: #ffffff;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.08);
+}
+
+.detalle-left::before {
+  content: "Información";
+  position: absolute;
+  top: -0.7rem; /* ajusta según grosor del borde */
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #ffffff;
+  padding: 0 0.8rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #868686;
+  letter-spacing: 0.5px;
+  text-transform: none;
+  z-index: 10; /* se asegura que quede encima del borde */
 }
 
 .detalle-imagen img.card-image-large {
