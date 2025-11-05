@@ -860,7 +860,7 @@
     align-items: center;
     padding: 1rem;
     margin-top: 0rem;
-    margin-left: -0.6rem;
+    margin-left: -1rem;
   }
 
   .extra-button {
@@ -927,12 +927,30 @@
   .botones-abajo {
     display: grid;
     grid-template-columns: repeat(8, 1fr);
-    gap: 0.5rem 0.5rem;
+    gap: 0.5rem;
     justify-items: center;
     align-items: center;
-    padding: 1rem;
+    padding: 1rem 1rem 0.6rem 1rem;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.08);
+    border: 2px solid rgba(180, 180, 180, 0.4);
+    border-radius: 1rem;
     margin-top: -1.4rem;
-    transition: all 0.3s ease-in-out;
+    position: relative;
+  }
+
+  .botones-abajo::after {
+    content: "Piezas por prenda";
+    position: absolute;
+    top: -0.7rem;
+    left: 20%;
+    transform: translateX(-50%);
+    background-color: #ffffff;
+    padding: 0 0.8rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #868686;
+    letter-spacing: 0.5px;
+    text-transform: none;
   }
 
 }
