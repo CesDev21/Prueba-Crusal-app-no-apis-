@@ -218,7 +218,9 @@
   }
 }
 
-@media (max-width: 1400px) { /* MODO TABLET ================================================================================= */
+@media (max-width: 1400px) {
+
+  /* MODO TABLET ================================================================================= */
   .body-container {
     padding: 0 !important;
   }
@@ -238,8 +240,14 @@
     width: 95% !important;
     height: auto !important;
     zoom: 0.9;
-    /* ✅ reduce tamaño real */
     transform-origin: center top;
+  }
+
+  .card-button {
+    height: 2.6rem;
+    width: 10rem;
+    font-size: 0.8rem;
+    padding: 0px 0px 0px 0px;
   }
 
   .card-title {
@@ -255,6 +263,11 @@
 
   .card-content p {
     font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .card-content h3 {
+    font-size: 1.2rem;
     line-height: 1.5;
   }
 
