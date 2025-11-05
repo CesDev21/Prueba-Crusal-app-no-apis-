@@ -1012,7 +1012,7 @@
   }
 
   .extra-buttons::after {
-    left: 50%;
+    left: 60%;
   }
 
   /* === Botones naranjas (última sección) === */
@@ -1042,7 +1042,7 @@
   }
 
   .extra-buttons::after {
-    left: 45%;
+    left: 49%;
   }
 
   .botones-abajo::after {
