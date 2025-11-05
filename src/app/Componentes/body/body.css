@@ -848,7 +848,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 0;
+    padding: 0rem;
   }
 
   .detalle-right {
@@ -987,7 +987,6 @@
     object-fit: contain;
   }
 
-
   .extra-button {
     width: 6.5rem;
     height: 5rem;
@@ -996,6 +995,7 @@
     justify-content: center;
     align-items: center;
     padding: 0;
+    white-space: pre-line;
   }
 
   .extra-buttons {
