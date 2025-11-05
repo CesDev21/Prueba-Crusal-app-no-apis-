@@ -171,11 +171,8 @@
 
 /* === Pantallas grandes (más de 1400px) ==================================================================== */
 @media (min-width: 1400px) {
-
-  /* 200% */
   .cards-container {
     grid-template-columns: repeat(5, 1fr);
-    /* más columnas si hay espacio */
     column-gap: 1.2rem !important;
     row-gap: 1.5rem !important;
     justify-items: center;
@@ -752,6 +749,10 @@
     height: 8.5rem;
     font-size: 1.3rem;
   }
+
+  .botones-abajo {
+    overflow: visible;
+  }
 }
 
 /* === Pantallas grandes (más de 2000px) 150% ================= */
@@ -819,12 +820,6 @@
     margin-top: 0rem;
   }
 
-  .detalle-button {
-    width: 8.2rem;
-    padding: 0.8rem 0;
-    font-size: 0.9rem;
-  }
-
   .detalle-info h2 {
     font-size: 1.1rem;
   }
@@ -861,10 +856,18 @@
     border: 2px solid rgba(180, 180, 180, 0.4);
     border-radius: 1rem;
     padding: 0.5rem;
-    margin-top: 1rem;
+    height: 25.2rem;
+    margin-top: 0rem;
     margin-left: -1.6rem;
     box-shadow: 0 0 8px rgba(0, 0, 0, 0.08);
     background-color: #ffffff;
+  }
+
+  .detalle-button {
+    margin-top: 0.3rem;
+    width: 8.2rem;
+    padding: 0.8rem 0;
+    font-size: 0.9rem;
   }
 
   .boton-abajo {
@@ -959,15 +962,24 @@
   }
 
   .detalle-right {
-    flex: 1 1 35;
-    max-width: 35%;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: center;
+    position: relative;
+    border: 2px solid rgba(180, 180, 180, 0.4);
+    border-radius: 1rem;
+    padding: 0.5rem;
+    height: 25.2rem;
+    margin-top: 0rem;
+    margin-left: -1.6rem;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.08);
+    background-color: #ffffff;
   }
 
-  /* Para evitar que se desborde */
+  .detalle-button {
+    margin-top: 0.3rem;
+    width: 8.2rem;
+    padding: 0.8rem 0;
+    font-size: 0.9rem;
+  }
+
   .detalle-imagen img.card-image-large {
     width: 290px;
     height: 260px;
@@ -975,15 +987,7 @@
     object-fit: contain;
   }
 
-  /* === Botones de detalle === */
-  .detalle-button {
-    width: 9rem;
-    height: 2.9rem;
-    font-size: 1rem;
-    padding: 1rem;
-  }
 
-  /* === Botones extras (más pequeños) === */
   .extra-button {
     width: 6.5rem;
     height: 5rem;
@@ -1005,6 +1009,10 @@
     padding: 1rem;
     margin-top: -0.4rem;
     margin-left: 0rem;
+  }
+
+  .extra-buttons::after {
+    left: 50%;
   }
 
   /* === Botones naranjas (última sección) === */
@@ -1031,6 +1039,14 @@
     padding: 1rem;
     justify-content: center;
     align-items: center;
+  }
+
+  .extra-buttons::after {
+    left: 45%;
+  }
+
+  .botones-abajo::after {
+    left: 50%;
   }
 }
 
