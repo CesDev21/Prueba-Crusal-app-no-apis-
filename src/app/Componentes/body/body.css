@@ -853,11 +853,14 @@
   .extra-buttons {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr));
+    border: 2px solid rgba(180, 180, 180, 0.4);
+    border-radius: 1rem;
     gap: 1rem 1.3rem;
     justify-items: center;
     align-items: center;
-    padding: 1rem;
-    margin-top: -1rem;
+    padding: 0.5rem;
+    margin-top: -0.5rem;
+    margin-left: -0.3rem;
   }
 
   .extra-button {
@@ -868,6 +871,50 @@
     justify-content: center;
     align-items: center;
     padding: 0;
+  }
+
+  /* 🔽 Etiqueta debajo del contenedor */
+  .extra-buttons::after {
+    content: "Tallas";
+    /* o "Despacho", según lo que necesites */
+    position: absolute;
+    bottom: -0.9rem;
+    left: 85%;
+    transform: translateX(-50%);
+    background-color: #fff;
+    padding: 0 0.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #868686;
+    letter-spacing: 0.5px;
+    text-transform: none;
+  }
+
+  .detalle-right {
+    position: relative;
+    border: 2px solid rgba(180, 180, 180, 0.4);
+    border-radius: 1rem;
+    padding: 0.5rem;
+    margin-top: 0rem;
+    margin-left: -1.5rem;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.08);
+    background-color: #ffffff;
+  }
+
+  /* 🔽 Etiqueta "Despacho" debajo */
+  .detalle-right::after {
+    content: "Despachos";
+    position: absolute;
+    bottom: -1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #ffffff;
+    padding: 0 0.8rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #868686;
+    letter-spacing: 0.5px;
+    text-transform: none;
   }
 
   .boton-abajo {
@@ -889,7 +936,7 @@
 
 }
 
-/* === 💻 Pantallas medianas (máx. 1200px): === */
+/* === 💻 Pantallas medianas (máx. 1200px): ====================================================================== */
 @media (max-width: 1200px) {
   .detalle-left {
     width: 320px;
