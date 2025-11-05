@@ -582,6 +582,7 @@
   display: grid;
   justify-items: left;
   align-items: center;
+  overflow: visible;
 }
 
 .botones-abajo::after {
@@ -597,6 +598,7 @@
   color: #868686;
   letter-spacing: 0.5px;
   text-transform: none;
+  z-index: 10;
 }
 
 .botones-abajo.show {
@@ -774,8 +776,8 @@
 @media (max-width: 1400px) {
   .detalle-left {
     width: 360px;
-    height: 385px;
-    box-shadow: 0 4px 8px rgba(145, 145, 145, 0.2);
+    height: 403px;
+    border: 2px solid rgba(180, 180, 180, 0.4);
     border-radius: 1rem;
     display: flex;
     flex-direction: column;
@@ -858,7 +860,7 @@
     box-shadow: 0 0 8px rgba(0, 0, 0, 0.08);
     border: 2px solid rgba(180, 180, 180, 0.4);
     border-radius: 1rem;
-    margin-top: -1.4rem;
+    margin-top: -1.7rem;
     position: relative;
   }
 
