@@ -938,6 +938,7 @@
   .detalle-left {
     flex: 1 1 60%;
     max-width: 65%;
+    height: 400px;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
