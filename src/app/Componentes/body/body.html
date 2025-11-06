@@ -6,7 +6,7 @@
     <div *ngIf="filteredPrendas.length === 0" class="placeholder">
       <div class="loader"></div>
     </div>
-    <mat-card *ngFor="let prenda of filteredPrendas" class="example-card" appearance="outlined">
+    <mat-card *ngFor="let prenda of filteredPrendas" class="card" appearance="outlined">
       <img mat-card-image src="AAPW22-09B.png" alt="{{ prenda.desc }}" class="card-image">
       <mat-card-content>
         <h3 class="card-title">{{ prenda.op }}</h3>
