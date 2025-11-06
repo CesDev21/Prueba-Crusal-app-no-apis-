@@ -73,11 +73,11 @@
 }
 
 .card-button {
-  background-color: #3ABCED !important;
+  background-color: #1B414E !important; /* #3ABCED  */
   color: white !important;
   border-radius: 2rem !important;
   font-weight: 500;
-  border: 2px solid #27aedf !important;
+  border: 2px solid #1B414E !important;
   transition: all 0.2s ease-in-out;
   width: clamp(60%, 12vw, 80%);
   font-size: clamp(1rem, 1vw, 1rem);
@@ -246,7 +246,7 @@
     zoom: 0.9;
     transform-origin: center top;
     overflow: hidden;
-    background-color: #ededf0;
+    background-color: #f4f4f7;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
     display: flex;
     flex-direction: column;
@@ -263,7 +263,7 @@
 
   .card-button {
     margin-top: 0.4rem;
-    height: 2.4rem;
+    height: 2.5rem;
     width: 13.8rem;
     font-size: 0.8rem;
     padding: 0px 0px 0px 0px;
