@@ -364,13 +364,14 @@
   }
 
   .user-icon-container {
-    margin-top: 5rem;
+    margin-top: 2rem;
+    margin-bottom: 3rem; 
   }
 
   .user-icon {
     font-size: 8rem;
     margin: 0 auto 0rem;
-    margin-top: 3rem;
+    margin-top: 0rem;
   }
 
   .nav-button {
