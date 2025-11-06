@@ -172,7 +172,7 @@
 /* === Pantallas grandes (más de 1400px) ==================================================================== */
 @media (min-width: 1400px) {
   .cards-container {
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     column-gap: 1.2rem !important;
     row-gap: 1.5rem !important;
     justify-items: center;
@@ -449,22 +449,6 @@
   font-size: 16px
 }
 
-/* Etiqueta "Despacho" arriba */
-.detalle-right::after {
-  content: "Despachos";
-  position: absolute;
-  top: -1rem;
-  left: 50%;
-  transform: translateX(-50%);
-  background-color: #ffffff;
-  padding: 0 0.8rem;
-  font-size: 1rem;
-  font-weight: 500;
-  color: #868686;
-  letter-spacing: 0.5px;
-  text-transform: none;
-}
-
 .detalle-button .arrow {
   display: inline-block;
   margin-left: 0.5rem;
@@ -564,23 +548,6 @@
   transform: scale(1.05);
 }
 
-/* Etiqueta arriba del contenedor */
-.extra-buttons::after {
-  content: "Tallas";
-  position: absolute;
-  padding: 0rem;
-  top: -0.7rem;
-  left: 50%;
-  transform: translateX(-50%);
-  background-color: #fff;
-  padding: 0 0.5rem;
-  font-size: 1rem;
-  font-weight: 500;
-  color: #868686;
-  letter-spacing: 0.5px;
-  text-transform: none;
-}
-
 .extra-button.active {
   background-color: #1e7e1e !important;
   transform: scale(1.08);
@@ -604,22 +571,6 @@
   justify-items: left;
   align-items: center;
   overflow: visible;
-}
-
-.botones-abajo::after {
-  content: "Piezas por prenda";
-  position: absolute;
-  top: -0.9rem;
-  left: 47%;
-  transform: translateX(-50%);
-  background-color: #ffffff;
-  padding: 0 0.9rem;
-  font-size: 1rem;
-  font-weight: 500;
-  color: #868686;
-  letter-spacing: 0.5px;
-  text-transform: none;
-  z-index: 10;
 }
 
 .botones-abajo.show {
@@ -716,8 +667,14 @@
   }
 }
 
+/* ================================================================================================================================================================================= */
+/* ================================================================================================================================================================================= */
+/* ================================================================================================================================================================================= */
 
-/* === Pantallas grandes (más de 2600px) 100% ================= */
+/* ================================================================================================================================================================================= */
+/* === Pantallas grandes (más de 2600px) 100% ====================================================================================================================================== */
+/* ================================================================================================================================================================================= */
+
 @media (max-width: 2600px) {
   .detalle-left {
     width: 500px;
@@ -732,30 +689,261 @@
     font-size: 1.3rem;
   }
 
-  .extra-button {
-    width: 13rem;
-    height: 7rem;
-    font-size: 1.3rem;
+  /* ==== BOTONES DETALLE ======== */
+
+   .detalle-right {
+    position: relative;
+    border: 2px solid rgba(180, 180, 180, 0.4);
+    border-radius: 1rem;
+    padding: 0.5rem;
+    height: 39.9rem;
+    margin-top: 0rem;
+    margin-left: -1.6rem;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.08);
+    background-color: #ffffff;
   }
 
   .detalle-button {
-    width: 160px;
+    width: 10rem;
     font-size: 1.1rem;
-    padding: 1.1rem 0;
+    padding: 1.5rem 0;
+    margin-top: 1.2rem;
   }
 
-  .boton-abajo {
+  .detalle-right::after {
+    content: "Despachos";
+    position: absolute;
+    top: -1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #ffffff;
+    padding: 0 0.8rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #868686;
+    letter-spacing: 0.5px;
+    text-transform: none;
+  }
+
+  /* ==== BOTONES TALLAS ======== */
+
+  .extra-button {
     width: 10rem;
+    height: 8rem;
+    font-size: 1.3rem;
+  }
+
+  .extra-buttons {
+    gap: 1.5rem 2rem;
+    justify-items: center;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    border: 2px solid rgba(180, 180, 180, 0.4);
+    border-radius: 1rem;
+    align-items: center;
+    margin-top: 0rem;
+    padding: 1rem 1rem 1rem 1rem;
+    margin-left: -1rem;
+  }
+
+  .extra-buttons::after {
+    content: "Tallas";
+    position: absolute;
+    padding: 0rem;
+    top: -0.7rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #fff;
+    padding: 0 0.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #868686;
+    letter-spacing: 0.5px;
+    text-transform: none;
+  }
+
+  /* ==== BOTONES PIEZAS ======== */
+
+  .boton-abajo {
+    width: 12rem;
     height: 8.5rem;
     font-size: 1.3rem;
   }
 
+  .botones-abajo::after {
+    content: "Piezas por prenda";
+    position: absolute;
+    top: -0.9rem;
+    left: 47%;
+    transform: translateX(-50%);
+    background-color: #ffffff;
+    padding: 0 0.9rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #868686;
+    letter-spacing: 0.5px;
+    text-transform: none;
+    z-index: 10;
+  }
+
   .botones-abajo {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(5rem, 1fr));
+    gap: 1rem 2rem;
+    justify-items: center;
+    align-items: center;
+    padding: 0.8rem 1rem 0.8rem 1rem;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.08);
+    border: 2px solid rgba(180, 180, 180, 0.4);
+    border-radius: 1rem;
+    margin-top: -1.9rem;
+    position: relative;
     overflow: visible;
   }
 }
 
-/* === Pantallas grandes (más de 2000px) 150% ================= */
+/* ================================================================================================================================================================================= */
+/* ================================================================================================================================================================================= */
+/* ================================================================================================================================================================================= */
+
+/* ================================================================================================================================================================================= */
+/* === Pantallas grandes (más de 2400px) 125% ====================================================================================================================================== */
+/* ================================================================================================================================================================================= */
+
+@media (max-width: 2400px) {
+  .detalle-left {
+    width: 500px;
+  }
+
+  .detalle-imagen img.card-image-large {
+    width: 420px;
+    height: 420px;
+  }
+
+  .detalle-info {
+    font-size: 1.3rem;
+  }
+
+  /* ==== BOTONES DETALLE ======== */
+
+   .detalle-right {
+    position: relative;
+    border: 2px solid rgba(180, 180, 180, 0.4);
+    border-radius: 1rem;
+    padding: 0.5rem;
+    height: 39.9rem;
+    margin-top: 0rem;
+    margin-left: -1.6rem;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.08);
+    background-color: #ffffff;
+  }
+
+  .detalle-button {
+    width: 10rem;
+    height: 4rem;
+    font-size: 1.1rem;
+    padding: 1.1rem 0;
+    margin-top: 1.3rem;
+  }
+
+  .detalle-right::after {
+    content: "Despachos";
+    position: absolute;
+    top: -1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #ffffff;
+    padding: 0 0.8rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #868686;
+    letter-spacing: 0.5px;
+    text-transform: none;
+  }
+
+  /* ==== BOTONES TALLAS ======== */
+
+  .extra-button {
+    width: 9rem;
+    height: 8rem;
+    font-size: 1.3rem;
+  }
+
+  .extra-buttons {
+    gap: 1.5rem 2.9rem;
+    justify-items: center;
+    grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+    border: 2px solid rgba(180, 180, 180, 0.4);
+    border-radius: 1rem;
+    align-items: center;
+    margin-top: 0rem;
+    padding: 1rem 1.5rem 15.rem 1rem;
+    margin-left: -1.2rem;
+  }
+
+  .extra-buttons::after {
+    content: "Tallas";
+    position: absolute;
+    padding: 0rem;
+    top: -0.7rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #fff;
+    padding: 0 0.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #868686;
+    letter-spacing: 0.5px;
+    text-transform: none;
+  }
+
+  /* ==== BOTONES PIEZAS ======== */
+
+  .boton-abajo {
+    width: 11.5rem;
+    height: 8.5rem;
+    font-size: 1.3rem;
+  }
+
+  .botones-abajo::after {
+    content: "Piezas por prenda";
+    position: absolute;
+    top: -0.9rem;
+    left: 47%;
+    transform: translateX(-50%);
+    background-color: #ffffff;
+    padding: 0 0.9rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #868686;
+    letter-spacing: 0.5px;
+    text-transform: none;
+    z-index: 10;
+  }
+
+  .botones-abajo {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(5rem, 1fr));
+    gap: 1rem 2rem;
+    justify-items: center;
+    align-items: center;
+    padding: 1rem 1rem 1rem 1rem;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.08);
+    border: 2px solid rgba(180, 180, 180, 0.4);
+    border-radius: 1rem;
+    margin-top: -1.9rem;
+    position: relative;
+    overflow: visible;
+  }
+}
+
+/* ================================================================================================================================================================================= */
+/* ================================================================================================================================================================================= */
+/* ================================================================================================================================================================================= */
+
+/* ================================================================================================================================================================================= */
+/* === Pantallas grandes (más de 2000px) 150% ====================================================================================================================================== */
+/* ================================================================================================================================================================================= */
+
 @media (max-width: 2000px) {
   .detalle-left {
     width: 500px;
@@ -770,33 +958,130 @@
     font-size: 1.3rem;
   }
 
-  .extra-button {
-    width: 12rem;
-    height: 7rem;
-    font-size: 1.3rem;
-  }
+  /* ==== BOTONES DETALLES ========= */
 
-  .extra-buttons {
-    gap: 1rem 1.3rem;
-    justify-items: center;
-    align-items: center;
-    padding: 0.8rem;
+  .detalle-right {
+    position: relative;
+    border: 2px solid rgba(180, 180, 180, 0.4);
+    border-radius: 1rem;
+    padding: 0.5rem;
+    height: 39.9rem;
+    margin-top: 0rem;
+    margin-left: -1.6rem;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.08);
+    background-color: #ffffff;
   }
 
   .detalle-button {
-    width: 160px;
+    width: 150px;
+    margin-top: 1.5rem;
     font-size: 1.1rem;
-    padding: 1.1rem 0;
+    padding: 1.2rem 0;
   }
 
+  .detalle-right::after {
+    content: "Despachos";
+    position: absolute;
+    top: -1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #ffffff;
+    padding: 0 0.8rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #868686;
+    letter-spacing: 0.5px;
+    text-transform: none;
+  }
+
+  /* ==== BOTONES TALLAS ======== */
+
+  .extra-button {
+    width: 9rem;
+    height: 7rem;
+    font-size: 1rem;
+    padding: 0rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .extra-buttons {
+    gap: 1.5rem 2.2rem;
+    justify-items: center;
+    grid-template-columns: repeat(3, 1fr);
+    border: 2px solid rgba(180, 180, 180, 0.4);
+    border-radius: 1rem;
+    align-items: center;
+    padding: 1rem 1rem 1rem 1rem;
+    margin-top: 0rem;
+    margin-left: -1.5rem;
+  }
+
+  .extra-buttons::after {
+    content: "Tallas";
+    position: absolute;
+    padding: 0rem;
+    top: -0.7rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #fff;
+    padding: 0 0.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #868686;
+    letter-spacing: 0.5px;
+    text-transform: none;
+  }
+
+  /* ==== BOTONES PIEZAS ==========*/
+
   .boton-abajo {
-    width: 10rem;
+    width: 9.5rem;
     height: 8.5rem;
-    font-size: 1.3rem;
+    font-size: 1rem;
+  }
+
+  .botones-abajo {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 0.5rem;
+    justify-items: center;
+    align-items: center;
+    padding: 0.8rem 1rem 0.8rem 1rem;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.08);
+    border: 2px solid rgba(180, 180, 180, 0.4);
+    border-radius: 1rem;
+    margin-top: -1.9rem;
+    position: relative;
+    overflow: visible;
+  }
+
+  .botones-abajo::after {
+    content: "Piezas por prenda";
+    position: absolute;
+    top: -0.9rem;
+    left: 47%;
+    transform: translateX(-50%);
+    background-color: #ffffff;
+    padding: 0 0.9rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #868686;
+    letter-spacing: 0.5px;
+    text-transform: none;
+    z-index: 10;
   }
 }
 
-/* === Pantallas medianas (más de 1400px): 200% MODO TALBET HORIZONTAL ====================================================== */
+/* ================================================================================================================================================================================= */
+/* ================================================================================================================================================================================= */
+/* ================================================================================================================================================================================= */
+
+/* ================================================================================================================================================================================= */
+/* === Pantallas medianas (más de 1400px): 200% MODO TALBET HORIZONTAL ============================================================================================================= */
+/* ================================================================================================================================================================================= */
+
 @media (max-width: 1400px) {
   .detalle-left {
     width: 360px;
@@ -828,28 +1113,7 @@
     font-size: 1rem;
   }
 
-  .extra-buttons {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr));
-    border: 2px solid rgba(180, 180, 180, 0.4);
-    border-radius: 1rem;
-    gap: 1rem 2rem;
-    justify-items: center;
-    align-items: center;
-    padding: 1rem;
-    margin-top: 0rem;
-    margin-left: -1.6rem;
-  }
-
-  .extra-button {
-    width: 7rem;
-    height: 5rem;
-    font-size: 1rem;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 0rem;
-  }
+  /* ===== Boton detalle ============== */
 
   .detalle-right {
     position: relative;
@@ -863,17 +1127,77 @@
     background-color: #ffffff;
   }
 
+  .detalle-right::after {
+    content: "Despachos";
+    position: absolute;
+    top: -1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #ffffff;
+    padding: 0 0.8rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #868686;
+    letter-spacing: 0.5px;
+    text-transform: none;
+  }
+
   .detalle-button {
-    margin-top: 0.3rem;
+    margin-top: 0rem;
     width: 8.2rem;
-    padding: 0.8rem 0;
+    height: 3.1rem;
+    padding: 0.9rem 0;
     font-size: 0.9rem;
   }
+
+  /* ===== Boton tallas =============== */
+
+  .extra-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr));
+    border: 2px solid rgba(180, 180, 180, 0.4);
+    border-radius: 1rem;
+    gap: 1rem 2rem;
+    justify-items: center;
+    align-items: center;
+    padding: 1rem;
+    margin-top: -0.1rem;
+    margin-left: -1.6rem;
+  }
+
+  .extra-button {
+    width: 7rem;
+    height: 5rem;
+    font-size: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0rem;
+  }
+
+  .extra-buttons::after {
+    content: "Tallas";
+    position: absolute;
+    padding: 0rem;
+    top: -0.9rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #fff;
+    padding: 0 0.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #868686;
+    letter-spacing: 0.5px;
+    text-transform: none;
+  }
+
+  /* ===== Boton Piezas ============== */
 
   .boton-abajo {
     width: 6.9rem;
     height: 6rem;
     font-size: 1rem;
+    overflow: hidden;
   }
 
   .botones-abajo {
@@ -888,9 +1212,29 @@
     border-radius: 1rem;
     margin-top: -1.9rem;
     position: relative;
+    overflow: visible;
   }
 
+  .botones-abajo::after {
+    content: "Piezas por prenda";
+    position: absolute;
+    top: -0.9rem;
+    left: 47%;
+    transform: translateX(-50%);
+    background-color: #ffffff;
+    padding: 0 0.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #868686;
+    letter-spacing: 0.5px;
+    text-transform: none;
+    z-index: 10;
+  }
 }
+
+/* ================================================================================================================================================================================= */
+/* ================================================================================================================================================================================= */
+/* ================================================================================================================================================================================= */
 
 /* === 💻 Pantallas medianas (máx. 1200px): ====================================================================== */
 @media (max-width: 1200px) {
