@@ -296,7 +296,7 @@
   }
 
   .user-icon-container {
-    margin-top: -0rem;
+    margin-top: -1.5rem;
   }
 
   .nav-button {
@@ -309,6 +309,10 @@
     font-size: 8rem;
     margin: 0 auto 0rem;
     margin-top: 0rem;
+  }
+
+  .Img-message-container {
+
   }
 
   .logo-imagen {
