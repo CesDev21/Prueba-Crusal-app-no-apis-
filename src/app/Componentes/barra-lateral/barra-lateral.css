@@ -102,16 +102,6 @@
   margin: 0 auto 0.5rem;
 }
 
-/* Container mensaje + imagen */
-.Img-message-container {
-  margin-top: auto;
-  text-align: center;
-  padding: 1rem 0;
-  background: #ffffff;
-  position: relative;
-  bottom: 0;
-  z-index: 5;
-}
 
 /* ======================== MEDIA QUERIES ======================== */
 /* =============================================================== */
@@ -251,28 +241,29 @@
   }
 
   .user-icon {
-    font-size: 8rem;
+    font-size: 16rem;
     margin-top: -4rem;
   }
 
   .nav-button {
-    width: 12rem;
-    height: 3rem;
-    font-size: 1rem;
+    width: 15rem;
+    height: 4rem;
+    font-size: 1.5rem;
     padding: 0.3rem 0.6rem;
+    margin-top: 2;
   }
 
   .logo-imagen {
-    width: 160px;
+    width: 250px;
     margin: -1rem auto 0.1rem;
   }
 
   .user-message {
-    font-size: 1rem;
+    font-size: 1.5rem;
   }
 }
 
-/* === 🖥️ Pantallas grandes (más de 1400px) 110%(hogar) - 200%(crusal-monitor) MODO TABLET HORIZONTAL X ================= */
+/* === Pantallas grandes (más de 1400px) 110%(hogar) - 200%(crusal-monitor) MODO TABLET HORIZONTAL X ================= */
 @media (max-width: 1400px) {
   .sidenav-list {
     gap: 0.8rem;
