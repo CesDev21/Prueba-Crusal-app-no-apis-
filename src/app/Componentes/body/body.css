@@ -26,7 +26,7 @@
   padding: 0.5rem;
   width: 100%;
   height: auto;
-  border-radius: 2rem;
+  border-radius: 1.8rem;
   max-width: 430px;
   transform: none;
   zoom: 0.9;
@@ -93,6 +93,7 @@
   margin-bottom: -2rem;
   margin-top: 0.5rem;
   border: 2px solid rgba(180, 180, 180, 0.4);
+  background: #ffffff;
   object-fit: contain;
 }
 
@@ -238,14 +239,14 @@
     align-items: start;
   }
 
-  .mat-card-content {
+  .card{
     margin: 0 !important;
     width: 95% !important;
     height: auto !important;
     zoom: 0.9;
     transform-origin: center top;
     overflow: hidden;
-    background-color: #ffffff;
+    background-color: #ededf0;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
     display: flex;
     flex-direction: column;
@@ -256,13 +257,13 @@
     width: 220px;
     height: 170px;
     object-fit: contain;
-    border-radius: 2rem;
+    border-radius: 1.8rem;
     align-self: center;
   }
 
   .card-button {
     margin-top: 0.4rem;
-    height: 2.2rem;
+    height: 2.4rem;
     width: 13.8rem;
     font-size: 0.8rem;
     padding: 0px 0px 0px 0px;
