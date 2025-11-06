@@ -363,6 +363,10 @@
     align-items: center;
   }
 
+  .user-icon-container {
+    margin-top: 5rem;
+  }
+
   .user-icon {
     font-size: 8rem;
     margin: 0 auto 0rem;
