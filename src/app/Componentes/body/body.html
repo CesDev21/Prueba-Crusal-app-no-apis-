@@ -6,17 +6,14 @@
     <div *ngIf="filteredPrendas.length === 0" class="placeholder">
       <div class="loader"></div>
     </div>
-
-    <mat-card *ngFor="let prenda of filteredPrendas" class="card" appearance="outlined">
-      <mat-card-content class="card-content">
-        <img mat-card-image src="AAPW22-09B.png" alt="{{ prenda.mod }}" class="card-image" /> <!-- NGRW25-01P -->
-
+    <mat-card *ngFor="let prenda of filteredPrendas" class="example-card" appearance="outlined">
+      <img mat-card-image src="AAPW22-09B.png" alt="{{ prenda.desc }}" class="card-image">
+      <mat-card-content>
         <h3 class="card-title">{{ prenda.op }}</h3>
         <p><strong>Programador:</strong> {{ prenda.prog }}</p>
         <p><strong>Tejido:</strong> {{ prenda.maq }}</p>
         <p><strong>Titulo:</strong> {{ prenda.desc }}</p>
       </mat-card-content>
-
       <mat-card-actions align="end">
         <button mat-raised-button color="primary" class="card-button" (click)="verDetalles(prenda)">
           Ver Detalles
