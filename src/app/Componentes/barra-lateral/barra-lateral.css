@@ -281,10 +281,11 @@
   .user-icon {
     font-size: 8rem;
     margin: 0 auto 0rem;
-    margin-top: -3rem;
+    margin-top: -5rem;
   }
 
   .logo-imagen {
+    margin-top: 1rem;
     width: 140px;
   }
 
