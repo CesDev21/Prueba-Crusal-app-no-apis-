@@ -311,9 +311,7 @@
     margin-top: 0rem;
   }
 
-  .Img-message-container {
-
-  }
+  .Img-message-container {}
 
   .logo-imagen {
     margin-top: 1rem;
@@ -356,14 +354,19 @@
 }
 
 /* ========================================================= */
-/* === 📱 Pantallas pequeñas (máx. 900px): 175% TABLET VERTICAL === */
+/* === 📱 Pantallas pequeñas (máx. 900px): 175%(hogar) - 300%(crusal monitor) TABLET VERTICAL === */
 @media (max-width: 900px) {
   .sidenav-list {
     gap: 0.8rem;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
   }
 
   .user-icon {
-    font-size: 15rem;
+    font-size: 8rem;
+    margin: 0 auto 0rem;
+    margin-top: 3rem;
   }
 
   .nav-button {
