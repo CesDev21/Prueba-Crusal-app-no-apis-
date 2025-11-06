@@ -304,7 +304,7 @@
   .user-icon {
     font-size: 8rem;
     margin: 0 auto 0rem;
-    margin-top: -5rem;
+    margin-top: 0rem;
   }
 
   .logo-imagen {
@@ -356,7 +356,6 @@
 
   .user-icon {
     font-size: 15rem;
-
   }
 
   .nav-button {
