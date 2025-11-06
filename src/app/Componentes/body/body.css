@@ -73,7 +73,8 @@
 }
 
 .card-button {
-  background-color: #1B414E !important; /* #3ABCED  */
+  background-color: #1B414E !important;
+  /* #3ABCED  */
   color: white !important;
   border-radius: 2rem !important;
   font-weight: 500;
@@ -185,27 +186,27 @@
   .card-image {
     width: 100%;
     height: 240px;
-    object-fit: cover;
-    border-radius: 0rem;
-
+    object-fit: contain;
+    border-radius: 2rem;
   }
 
   .card-button {
-    height: 3.2rem;
+    height: clamp(2.8rem, 3vw, 3.5rem);
     width: 17rem;
     padding: 0px 0px 0px 0px;
+    font-size: clamp(0.9rem, 1vw, 1.2rem);
   }
 
   .card-title {
     font-size: clamp(1.2rem, 1.5vw, 1.8rem);
     font-weight: 600;
-    margin-top: 0.6rem;
+    margin-top: 2.2rem;
   }
 
-  .card-content {
-    font-size: clamp(0.95rem, 1.1vw, 5rem);
+  mat-card-content {
+    font-size: clamp(1rem, 1.1vw, 4rem);
     line-height: 1.6;
-    padding: 0.5rem 1rem;
+    padding: 0.5rem 0.5rem;
   }
 
   .card-content p {
@@ -220,9 +221,8 @@
 }
 
 /* ================================================================================================================================================================================================================== */
-/* ============== MODO TABLET - 200% zoom =========================================================================================================================================================================== */
+/* ============== MODO TABLET HORIZONTAL - 200% zoom =========================================================================================================================================================================== */
 /* ================================================================================================================================================================================================================== */
-
 @media (max-width: 1400px) {
 
   .body-container {
@@ -239,7 +239,7 @@
     align-items: start;
   }
 
-  .card{
+  .card {
     margin: 0 !important;
     width: 95% !important;
     height: auto !important;
@@ -386,15 +386,15 @@
   box-shadow: 0 0 8px rgba(0, 0, 0, 0.08);
 }
 
-.detalle-left::before {
+.detalle-left::after {
   content: "Información";
   position: absolute;
-  top: -0.7rem;
+  top: -0.9rem;
   /* ajusta según grosor del borde */
   left: 50%;
   transform: translateX(-50%);
   background-color: #ffffff;
-  padding: 0 0.8rem;
+  padding: 0 0.4rem;
   font-size: 1rem;
   font-weight: 500;
   color: #868686;
@@ -409,7 +409,7 @@
   height: 400px;
   border-radius: 1rem;
   box-shadow: 0 4px 10px rgba(194, 193, 193, 0.2);
-    border: 2px solid rgba(180, 180, 180, 0.4);
+  border: 2px solid rgba(180, 180, 180, 0.4);
   margin-bottom: 1rem;
   justify-content: center;
   background-color: #FAFAFA;
@@ -767,11 +767,11 @@
     content: "Tallas";
     position: absolute;
     padding: 0rem;
-    top: -0.7rem;
+    top: -0.9rem;
     left: 50%;
     transform: translateX(-50%);
     background-color: #fff;
-    padding: 0 0.5rem;
+    padding: 0 0.4rem;
     font-size: 1rem;
     font-weight: 500;
     color: #868686;
@@ -1097,7 +1097,7 @@
 /* ================================================================================================================================================================================= */
 
 /* ================================================================================================================================================================================= */
-/* === Pantallas medianas (más de 1400px): 200% MODO TALBET HORIZONTAL ============================================================================================================= */
+/* === Pantallas medianas (más de 1400px): 200% MODO TABLET HORIZONTAL ============================================================================================================= */
 /* ================================================================================================================================================================================= */
 
 @media (max-width: 1400px) {
@@ -1152,7 +1152,7 @@
     left: 50%;
     transform: translateX(-50%);
     background-color: #ffffff;
-    padding: 0 0.8rem;
+    padding: 0 0.4rem;
     font-size: 1rem;
     font-weight: 500;
     color: #868686;
@@ -1240,7 +1240,7 @@
     left: 47%;
     transform: translateX(-50%);
     background-color: #ffffff;
-    padding: 0 0.5rem;
+    padding: 0 0.4rem;
     font-size: 1rem;
     font-weight: 500;
     color: #868686;
