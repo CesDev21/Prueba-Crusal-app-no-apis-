@@ -62,7 +62,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  height: calc(15rem + 10vw);
+  height: calc(6rem + 10vw);
   /* altura escalable */
   width: 100%;
   padding-top: 7rem;
@@ -80,6 +80,17 @@
   line-height: 1;
   height: auto;
   width: auto;
+}
+
+/* Container mensaje + imagen */
+.Img-message-container {
+  margin-top: auto;
+  text-align: center;
+  padding: 1rem 0;
+  background: #ffffff;
+  position: relative;
+  bottom: 0;
+  z-index: 5;
 }
 
 /* Mensaje de bienvenida */
@@ -106,7 +117,8 @@
 /* ======================== MEDIA QUERIES ======================== */
 /* =============================================================== */
 
-@media (max-width: 2900px) { /* 90%(crusal-monitor) ======================================== */
+@media (max-width: 2900px) {
+  /* 90%(crusal-monitor) ======================================== */
 
   .sidenav-list {
     gap: 1rem;
@@ -138,12 +150,17 @@
 }
 
 /* === 🖥️ Pantallas grandes (más de 2600px)================= */
-@media (max-width: 2600px) { /* 100%(crusal-monitor) ======================================== */
+@media (max-width: 2600px) {
+  /* 100%(crusal-monitor) ======================================== */
 
   .sidenav-list {
     gap: 1rem;
     flex-direction: column;
     justify-content: center;
+  }
+
+  .user-icon-container {
+    margin-top: -3rem;
   }
 
   .user-icon {
@@ -169,7 +186,8 @@
   }
 }
 
-@media (max-width: 2400px) { /* 110%(crusal-monitor) =================================== */
+@media (max-width: 2400px) {
+  /* 110%(crusal-monitor) =================================== */
 
   .sidenav-list {
     gap: 1rem;
@@ -177,17 +195,19 @@
     justify-content: center;
   }
 
+  .user-icon-container {
+    margin-top: -3rem;
+  }
+
   .user-icon {
-    font-size: 12rem;
+    font-size: 15rem;
     margin-top: 0rem;
-    margin: 0 auto 0rem;
   }
 
   .nav-button {
     width: 15rem;
     height: 4rem;
     font-size: 1.2rem;
-    padding: 0rem 0rem;
   }
 
   .logo-imagen {
@@ -200,7 +220,8 @@
   }
 }
 
-@media (max-width: 2200px) { /* 125%(crusal-monitor) =================================== */
+@media (max-width: 2200px) {
+  /* 125%(crusal-monitor) =================================== */
 
   .sidenav-list {
     gap: 1rem;
@@ -233,7 +254,9 @@
 
 
 /* === Pantallas grandes (más de 2000px)================= */
-@media (max-width: 2000px) { /* 150% =============================================== */
+@media (max-width: 2000px) {
+
+  /* 150% =============================================== */
   .sidenav-list {
     gap: 1rem;
     flex-direction: column;

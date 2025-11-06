@@ -16,7 +16,7 @@ mat-sidenav {
   box-shadow: 2px 0 12px rgb(167, 165, 165);
   background-color: #ffffff;
   justify-content: center;
-  align-items: center;
+  align-items: center; 
   border-radius: 0;
   transition: width 0.3s ease;
 }
@@ -29,7 +29,6 @@ mat-sidenav-content {
 }
 
 mat-sidenav-container {
-
   background-color: #ffffff;
 }
 
@@ -37,7 +36,6 @@ mat-sidenav-container {
   display: flex;
   flex-direction: column;
   height: 100%;
-
 }
 
 mat-sidenav-content {
