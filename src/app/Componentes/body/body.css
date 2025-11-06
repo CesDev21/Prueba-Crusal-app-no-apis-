@@ -93,7 +93,7 @@
   margin-bottom: -2rem;
   margin-top: 0.5rem;
   border: 2px solid rgba(180, 180, 180, 0.4);
-  background: #ffffff;
+  background: #F8F8F8;
   object-fit: contain;
 }
 
@@ -409,6 +409,7 @@
   height: 400px;
   border-radius: 1rem;
   box-shadow: 0 4px 10px rgba(194, 193, 193, 0.2);
+    border: 2px solid rgba(180, 180, 180, 0.4);
   margin-bottom: 1rem;
   justify-content: center;
   background-color: #FAFAFA;
