@@ -83,31 +83,38 @@ button[color="primary"]:hover {
 
 /* ======== Resumen superior ======== */
 .pieza-resumen {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  align-self: center;
+  display: inline-flex;
+  flex-direction: row;
+  gap: 0.5rem;
   background: rgba(250, 246, 246, 0.89);
   border: 1px solid rgba(36, 35, 35, 0.1);
   border-radius: 2rem;
   padding: 0.75rem 1rem;
-  width: 15rem;
-  margin: 0.5rem 0 1rem 0;
   font-size: 0.95rem;
   color: #333;
   user-select: none;
+  max-width: 100%;
+  align-self: center;
+  box-sizing: border-box;
+}
 
-  .pieza-info {
-    display: flex;
-    gap: 0.5rem;
+.pieza-resumen .pieza-info {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
 
-    .label {
-      font-weight: 600;
-      color: #555;
-    }
+.pieza-resumen .pieza-info .label {
+  font-weight: 600;
+  color: #555;
+  margin-right: 0.5rem;
+  flex-shrink: 0;
+  /* evita que se achique demasiado */
+}
 
-    .value {
-      color: #111;
-    }
-  }
+.pieza-resumen .pieza-info .value {
+  color: #111;
+  text-align: right;
+  flex-grow: 1;
+  /* ocupa el espacio restante */
 }

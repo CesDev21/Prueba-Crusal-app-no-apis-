@@ -2,12 +2,20 @@
 
 <div class="pieza-resumen">
   <div class="pieza-info">
-    <span class="label">Nombre:</span>
+    <span class="label">Pieza:</span>
     <span class="value">{{ pieza?.nombre }}</span>
   </div>
   <div class="pieza-info">
     <span class="label">Cantidad:</span>
     <span class="value">{{ pieza?.cantidad }}</span>
+  </div>
+  <div class="pieza-info" *ngIf="despacho">
+    <span class="label">Despacho:</span>
+    <span class="value">{{ despacho?.op }}</span>
+  </div>
+  <div class="pieza-info" *ngIf="talla">
+    <span class="label">Tallas:</span>
+    <span class="value">{{ talla?.cantidad }}</span>
   </div>
 </div>
 

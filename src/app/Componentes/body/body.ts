@@ -318,18 +318,24 @@ export class Body {
   }
 
   abrirDialog(pieza: any) {
+    // Obtener despacho seleccionado
+    const despacho = this.botonSeleccionado !== null ? this.despachosList[this.botonSeleccionado] : null;
+    // Obtener talla seleccionada
+    const talla = this.activeExtraButton !== -1 ? this.tallasList[this.activeExtraButton] : null;
     const dialogRef = this.dialog.open(DialogPieza, {
-      width: '500px',   
-      height: '500px',  
-      maxWidth: '90vw', // Evita desborde 
-      data: pieza
+      width: '500px',
+      height: '500px', // deja que se adapte al contenido
+      maxWidth: '90vw',
+      data: {
+        pieza,
+        despacho,
+        talla
+      }
     });
 
-    // Opcional: manejar respuesta del diálogo
     dialogRef.afterClosed().subscribe((result) => {
       if (result) {
         console.log('Datos recibidos desde el diálogo:', result);
-        // Aquí puedes actualizar piezasList o lo que necesites
         const index = this.piezasList.findIndex(p => p.nombre === pieza.nombre);
         if (index !== -1) {
           this.piezasList[index] = result;

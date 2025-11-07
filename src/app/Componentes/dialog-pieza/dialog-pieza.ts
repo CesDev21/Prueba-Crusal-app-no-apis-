@@ -17,16 +17,19 @@ import { FormsModule } from '@angular/forms';
 export class DialogPieza {
 
   pieza: any;
+  despacho: any;
+  talla: any;
+
   constructor(
     public dialogRef: MatDialogRef<DialogPieza>,
     @Inject(MAT_DIALOG_DATA) public data: any
   ) {
-    //  data recibida
-    this.pieza = data;
+    this.pieza = data.pieza;
+    this.despacho = data.despacho;
+    this.talla = data.talla;
   }
 
   guardar() {
-    // solo cierra el diálog
-    this.dialogRef.close();
+    this.dialogRef.close(this.pieza); // devuelve la pieza actualizada
   }
 }
