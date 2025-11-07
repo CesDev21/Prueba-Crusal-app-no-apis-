@@ -60,7 +60,7 @@
   padding: 0rem;
   box-sizing: border-box;
   row-gap: 1rem;
-  column-gap: -10rem;
+  column-gap: 0rem;
   overflow: hidden;
 }
 
@@ -69,8 +69,8 @@
   border-radius: 2.5rem;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
   padding: 0.5rem;
-  width: 20rem;
-  height: auto;
+  width: 18rem;
+  height: 25rem;
   border-radius: 1.8rem;
   max-width: 430px;
   transform: none;
@@ -119,8 +119,7 @@
 }
 
 .card-button {
-  background-color: #1B414E !important;
-  /* #3ABCED  */
+  background-color: #1B414E !important;   /* #3ABCED  */
   color: white !important;
   border-radius: 2rem !important;
   font-weight: 500;
@@ -136,7 +135,7 @@
 
 .card-image {
   width: 15rem;
-  height: 10rem;
+  height: 12rem;
   margin-bottom: -2rem;
   border-radius: 1.5rem;
   align-self: center;
