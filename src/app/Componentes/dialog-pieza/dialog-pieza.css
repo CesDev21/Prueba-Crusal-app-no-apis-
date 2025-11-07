@@ -5,11 +5,14 @@
   gap: 1.5rem;
   padding: 0.5rem 0;
   user-select: none;
+
 }
 
 .mat-title {
   font-family: sans-serif;
   font-weight: 700;
+  margin-bottom: 1rem;
+  letter-spacing: 0rem
 }
 
 /* ======== Form field ======== */
@@ -20,15 +23,23 @@ mat-form-field.full-width {
   --mdc-outlined-text-field-hover-outline-color: #2196f3;
   --mdc-outlined-text-field-focus-outline-color: #1976d2;
 
-  /* Fondo sutil */
   background: rgb(250, 250, 250);
   border-radius: 12px;
+  border: none !important;
+  background: transparent;
+  box-shadow: none;
+}
+
+mat-mdc-text-field-wrapper {
+  border: none !important;
+  background: transparent;
+  box-shadow: none;
 }
 
 /* ======== Input interno ======== */
 mat-form-field.full-width input {
   padding: 0.6rem 0.8rem;
-  border: 2px solid #b4b4b466;
+  border: 2px solid #444343;
   border-radius: 2rem;
   background: transparent;
   box-shadow: none;

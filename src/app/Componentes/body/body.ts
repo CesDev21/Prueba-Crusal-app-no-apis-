@@ -324,7 +324,7 @@ export class Body {
     const talla = this.activeExtraButton !== -1 ? this.tallasList[this.activeExtraButton] : null;
     const dialogRef = this.dialog.open(DialogPieza, {
       width: '500px',
-      height: '500px', // deja que se adapte al contenido
+      height: '500px', 
       maxWidth: '90vw',
       data: {
         pieza,

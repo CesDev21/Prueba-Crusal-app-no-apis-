@@ -1,6 +1,14 @@
-<h2 mat-dialog-title class="mat-title">Detalles de prenda por pieza</h2>
+<h3 mat-dialog-title class="mat-title">DETALLES DE PIEZA POR PRENDA</h3>
 
 <div class="pieza-resumen">
+  <div class="pieza-info" *ngIf="despacho">
+    <span class="label">Despacho:</span>
+    <span class="value">{{ despacho?.op }}</span>
+  </div>
+  <div class="pieza-info" *ngIf="talla">
+    <span class="label">Talla:</span>
+    <span class="value">{{ talla?.columnas | uppercase}}</span>
+  </div>
   <div class="pieza-info">
     <span class="label">Pieza:</span>
     <span class="value">{{ pieza?.nombre }}</span>
@@ -9,21 +17,13 @@
     <span class="label">Cantidad:</span>
     <span class="value">{{ pieza?.cantidad }}</span>
   </div>
-  <div class="pieza-info" *ngIf="despacho">
-    <span class="label">Despacho:</span>
-    <span class="value">{{ despacho?.op }}</span>
-  </div>
-  <div class="pieza-info" *ngIf="talla">
-    <span class="label">Tallas:</span>
-    <span class="value">{{ talla?.cantidad }}</span>
-  </div>
 </div>
 
 <mat-dialog-content>
   <form class="form-pieza">
     <mat-form-field appearance="outline" class="full-width">
       <label for="cantidad">Cantidad:</label>
-      <input id="cantidad" type="number" name="cantidad" placeholder="Ej. 10">
+      <input matInput id="cantidad" name="cantidad" placeholder="Ej. 10">
     </mat-form-field>
   </form>
 </mat-dialog-content>
