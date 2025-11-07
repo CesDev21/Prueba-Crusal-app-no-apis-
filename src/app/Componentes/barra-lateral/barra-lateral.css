@@ -6,7 +6,6 @@
   align-items: center;
   height: 100vh;
   width: 100%;
-  /* Para que los elementos se mantengan en proporción al sidenav */
   padding: 1rem 0.5rem;
   gap: 1rem;
   background-color: #ffffff;
@@ -149,7 +148,7 @@
   }
 }
 
-/* === 🖥️ Pantallas grandes (más de 2600px)================= */
+/* === Pantallas grandes (más de 2600px)================= */
 @media (max-width: 2600px) {
   /* 100%(crusal-monitor) ======================================== */
 
@@ -311,8 +310,6 @@
     margin-top: 0rem;
   }
 
-  .Img-message-container {}
-
   .logo-imagen {
     margin-top: 1rem;
     width: 140px;
@@ -324,7 +321,7 @@
 }
 
 /* ========================================================= */
-/* === 💻 Pantallas medianas (máx. 1200px) 150% === */
+/* === Pantallas medianas (máx. 1200px) 150% === */
 @media (max-width: 1200px) {
   .sidenav-list {
     gap: 1.2rem;
@@ -354,7 +351,7 @@
 }
 
 /* ========================================================= */
-/* === 📱 Pantallas pequeñas (máx. 900px): 175%(hogar) - 300%(crusal monitor) TABLET VERTICAL === */
+/* === Pantallas pequeñas (máx. 900px): 175%(hogar) - 300%(crusal monitor) TABLET VERTICAL === */
 @media (max-width: 900px) {
   .sidenav-list {
     gap: 0.8rem;
@@ -390,7 +387,7 @@
 }
 
 /* ========================================================= */
-/* === 📱 Pantallas muy pequeñas (máx. 600px): ultra compacto === */
+/* === Pantallas muy pequeñas (máx. 600px): ultra compacto === */
 @media (max-width: 600px) {
   .sidenav-list {
     gap: 0.5rem;

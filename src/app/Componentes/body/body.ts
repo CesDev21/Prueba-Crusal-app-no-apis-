@@ -10,7 +10,8 @@ import { MatButtonModule } from '@angular/material/button';
 import { ChangeDetectorRef } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { DialogPieza } from '../dialog-pieza/dialog-pieza';
-
+import { ResponsiveService } from '../../Servicios/responsive-service';
+import { inject } from '@angular/core';
 
 @Component({
   selector: 'app-body',
@@ -44,12 +45,16 @@ export class Body {
   activeBelowButton: number = -1;
   activeRightButton: number = -1;
   abrirModal: Boolean = false;
-  
+
+  responsiveService = inject(ResponsiveService);
+  isMobile$ = this.responsiveService.isMobile$;
+  deviceType$ = this.responsiveService.deviceType$;
+
   /*
   constructor(private http: HttpClient, private cd: ChangeDetectorRef) {
   }*/
 
-  constructor( private dialog: MatDialog) {
+  constructor(private dialog: MatDialog) {
     this.dataList = [
       { idmod: '001', op: 'A01', maq: '930', desc: 'Prenda Azul' },
       { idmod: '002', op: 'B02', maq: '502', desc: 'Prenda Roja' },
@@ -197,11 +202,11 @@ export class Body {
 
   // ===== FUNCIONES =======================================================================================================
   seleccionarDespacho(despacho: any, index: number) {
-    // 🔹 Si se vuelve a hacer clic en el mismo despacho seleccionado
+    // Si se vuelve a hacer clic en el mismo despacho seleccionado
     if (this.botonSeleccionado === index) {
       this.botonSeleccionado = null;
       this.mostrarBotonesExtra = false;
-      this.mostrarBotones16 = false; // 👈 también cierra los botones 16
+      this.mostrarBotones16 = false; // también cierra los botones 16
       this.tallasList = [];
       this.piezasList = [];
       this.activeExtraButton = -1;
@@ -209,7 +214,7 @@ export class Body {
       return;
     }
 
-    // 🔹 Si es un despacho nuevo, procede normalmente
+    // Si es un despacho nuevo, procede normalmente
     const tempTallas: { cantidad: number; columnas: string }[] = [];
     for (let i = 1; i <= 11; i++) {
       const col = `t${i}`;
@@ -222,7 +227,7 @@ export class Body {
     this.tallasList = tempTallas;
     this.botonSeleccionado = index;
     this.mostrarBotonesExtra = tempTallas.length > 0;
-    this.mostrarBotones16 = false; // 👈 resetea botones 16
+    this.mostrarBotones16 = false; // resetea botones 16
     this.activeExtraButton = -1;
     this.piezasList = [];
     this.activePiezaButton = -1;
@@ -240,7 +245,7 @@ export class Body {
     this.activeExtraButton = index;
     console.log('Talla seleccionada:', talla);
 
-    // ✅ Verificar que haya un despacho seleccionado
+    // Verificar que haya un despacho seleccionado
     const despacho = this.botonSeleccionado !== null ? this.despachosList[this.botonSeleccionado] : null;
     if (!despacho) return;
 

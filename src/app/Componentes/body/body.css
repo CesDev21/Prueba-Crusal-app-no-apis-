@@ -3,19 +3,64 @@
   width: 100%;
   display: flex;
   flex-direction: column;
+  transition: all 0.3s ease;
+  /* por defecto, vista móvil */
   box-sizing: border-box;
   overflow-y: auto;
   padding: 1rem;
+  gap: 1rem;
+  /* separación entre hijos */
+
+  /* ======== Vista Desktop ======== */
+  &.desktop {
+    flex-direction: row;
+    /* tarjetas a la izquierda, detalle a la derecha */
+    align-items: flex-start;
+    justify-content: space-between;
+
+    .cards-container {
+      flex: 2;
+      /* ocupa más espacio */
+      overflow-y: auto;
+    }
+
+    .detalle-container {
+      flex: 1;
+      /* ocupa menos espacio */
+      position: sticky;
+      /* fija al hacer scroll, si lo deseas */
+      top: 1rem;
+      align-self: flex-start;
+    }
+  }
+
+  /* ======== Vista Móvil ======== */
+  &.mobile {
+    flex-direction: column;
+    padding: 0.5rem;
+    gap: 0.75rem;
+
+    .cards-container,
+    .detalle-container {
+      width: 100%;
+      flex: none;
+    }
+
+    .detalle-container {
+      margin-top: 1rem;
+    }
+  }
 }
 
 .cards-container {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(clamp(220px, 22vw, 360px), 1fr));
-  gap: 1rem;
+  gap: 0rem;
   justify-items: center;
-  padding: 1rem;
+  padding: 0rem;
   box-sizing: border-box;
   row-gap: 1rem;
+  column-gap: -10rem;
   overflow: hidden;
 }
 
@@ -24,7 +69,7 @@
   border-radius: 2.5rem;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
   padding: 0.5rem;
-  width: 100%;
+  width: 20rem;
   height: auto;
   border-radius: 1.8rem;
   max-width: 430px;
@@ -67,9 +112,10 @@
 
 .card-title {
   font-weight: 700;
+
   color: #222;
   font-size: clamp(1rem, 1.2vw, 1.3rem);
-  margin-top: 0.75rem;
+  margin-top: 2.6rem;
 }
 
 .card-button {
@@ -89,9 +135,11 @@
 /* ==================================== imangen ====================================== */
 
 .card-image {
-  width: 4rem;
-  height: 4rem;
+  width: 15rem;
+  height: 10rem;
   margin-bottom: -2rem;
+  border-radius: 1.5rem;
+  align-self: center;
   margin-top: 0.5rem;
   border: 2px solid rgba(180, 180, 180, 0.4);
   background: #F8F8F8;
@@ -123,205 +171,6 @@
   }
 }
 
-/* =================================== Responsivo ========================================================== */
-
-/* */
-@media (min-width: 2400px) {
-
-  /* 90% */
-  .cards-container {
-    grid-template-columns: repeat(5, 1fr);
-    column-gap: 1.2rem !important;
-    row-gap: 1.5rem !important;
-    justify-items: center;
-  }
-
-  .card-image {
-    width: 100%;
-    height: 240px;
-    object-fit: contain;
-    border-radius: 0rem;
-  }
-
-  .card-button {
-    height: 4rem;
-    width: 14rem;
-    padding: 0px 0px 0px 0px;
-    font-size: 1rem;
-  }
-
-  .card-title {
-    font-size: 1.8rem;
-    font-weight: 600;
-    margin-top: 0.6rem;
-  }
-
-  .card-content p {
-    font-size: 1.4rem;
-    line-height: 1.5;
-  }
-
-  .card-content {
-    font-size: clamp(0.95rem, 1.1vw, 5rem);
-    line-height: 1.6;
-    padding: 0.5rem 1rem;
-  }
-
-  .card-footer {
-    font-size: 2.5rem;
-    padding: 0.8rem 1rem;
-  }
-}
-
-/* === Pantallas grandes (más de 1400px) ==================================================================== */
-@media (min-width: 1400px) {
-  .cards-container {
-    grid-template-columns: repeat(6, 1fr);
-    column-gap: 1.2rem !important;
-    row-gap: 1.5rem !important;
-    justify-items: center;
-  }
-
-  /* Imagen más grande y limpia */
-  .card-image {
-    width: 100%;
-    height: 240px;
-    object-fit: contain;
-    border-radius: 2rem;
-  }
-
-  .card-button {
-    height: clamp(2.8rem, 3vw, 3.5rem);
-    width: 17rem;
-    padding: 0px 0px 0px 0px;
-    font-size: clamp(0.9rem, 1vw, 1.2rem);
-  }
-
-  .card-title {
-    font-size: clamp(1.2rem, 1.5vw, 1.8rem);
-    font-weight: 600;
-    margin-top: 2.2rem;
-  }
-
-  mat-card-content {
-    font-size: clamp(1rem, 1.1vw, 4rem);
-    line-height: 1.6;
-    padding: 0.5rem 0.5rem;
-  }
-
-  .card-content p {
-    font-size: 1.4rem;
-    line-height: 1.5;
-  }
-
-  .card-footer {
-    font-size: clamp(0.9rem, 1vw, 1.1rem);
-    padding: 0.8rem 1rem;
-  }
-}
-
-/* ================================================================================================================================================================================================================== */
-/* ============== MODO TABLET HORIZONTAL - 200% zoom =========================================================================================================================================================================== */
-/* ================================================================================================================================================================================================================== */
-@media (max-width: 1400px) {
-  .body-container {
-    padding: 0 !important;
-  }
-
-  .cards-container {
-    grid-template-columns: repeat(4, 1fr);
-    column-gap: 0.4rem !important;
-    row-gap: 1rem !important;
-    padding: 0 !important;
-    margin: 0.8rem !important;
-    justify-items: center;
-    align-items: start;
-  }
-
-  .card {
-    margin: 0 !important;
-    width: 95% !important;
-    height: auto !important;
-    zoom: 0.9;
-    transform-origin: center top;
-    overflow: hidden;
-    background-color: #f4f4f7;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-
-  .card-image {
-    width: 220px;
-    height: 185px;
-    object-fit: contain;
-    border-radius: 1.8rem;
-    align-self: center;
-  }
-
-  .card-button {
-    margin-top: 0.4rem;
-    height: 2.5rem;
-    width: 13.8rem;
-    font-size: 0.8rem;
-    padding: 0px 0px 0px 0px;
-  }
-
-  .card-title {
-    font-size: 2rem;
-    font-weight: 600;
-    margin-top: 2.4rem;
-  }
-
-  .card-content {
-    font-size: clamp(0.7rem, 0.9vw, 0.9rem);
-    line-height: 1.2;
-  }
-
-  .card-content p {
-    margin-top: 2rem;
-    font-size: 0.9rem;
-    line-height: 1.5;
-  }
-
-  .card-content h3 {
-    margin-top: 2rem;
-    font-size: 1.2rem;
-    line-height: 1.5;
-  }
-
-  .card-title {
-    font-size: clamp(0.9rem, 1vw, 1.1rem);
-  }
-}
-
-/* ================================================================================================================================================================================================================== */
-/* ================================================================================================================================================================================================================== */
-/* ================================================================================================================================================================================================================== */
-
-/* === Pantallas pequeñas (máx. 900px): 2 columnas === */
-@media (max-width: 900px) {
-  .cards-container {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0rem;
-    padding: 0rem;
-    column-gap: 0rem !important;
-  }
-
-  .card {
-    transform: scale(0.92);
-    transform-origin: center center;
-  }
-
-  .card-content {
-    font-size: clamp(0.65rem, 0.8vw, 0.85rem);
-  }
-
-  .card-title {
-    font-size: clamp(0.8rem, 0.9vw, 1rem);
-  }
-}
 
 
 
