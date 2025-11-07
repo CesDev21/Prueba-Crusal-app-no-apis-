@@ -19,15 +19,25 @@
 mat-form-field.full-width {
   width: 80%;
   margin-bottom: 0.8rem;
-  --mdc-outlined-text-field-outline-color: rgb(255, 255, 255);
-  --mdc-outlined-text-field-hover-outline-color: #2196f3;
-  --mdc-outlined-text-field-focus-outline-color: #1976d2;
-
   background: rgb(250, 250, 250);
   border-radius: 12px;
   border: none !important;
   background: transparent;
   box-shadow: none;
+}
+
+
+.no-border .mat-mdc-text-field-wrapper {
+  border: #fff;
+  box-shadow: none;
+  background: transparent;
+}
+
+/* Sin flechas en el input */ 
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
 }
 
 mat-mdc-text-field-wrapper {
