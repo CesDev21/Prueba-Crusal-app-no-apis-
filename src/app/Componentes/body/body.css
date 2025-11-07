@@ -20,13 +20,11 @@
 
     .cards-container {
       flex: 2;
-      /* ocupa más espacio */
       overflow-y: auto;
     }
 
     .detalle-container {
       flex: 1;
-      /* ocupa menos espacio */
       position: sticky;
       /* fija al hacer scroll, si lo deseas */
       top: 1rem;
@@ -40,14 +38,14 @@
     padding: 0.5rem;
     gap: 0.75rem;
 
-    .cards-container,
-    .detalle-container {
+    .cards-container {
       width: 100%;
       flex: none;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
     }
 
     .detalle-container {
-      margin-top: 1rem;
+      margin-top: 0rem;
     }
   }
 }
