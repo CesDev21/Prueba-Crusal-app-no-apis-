@@ -1361,6 +1361,7 @@
     width: 6.5rem;
     height: 5rem;
     font-size: 0.9rem;
+    border-radius: 1.5rem;
     display: flex;
     justify-content: center;
     align-items: center;
