@@ -10,7 +10,6 @@ import { MatButtonModule } from '@angular/material/button';
 import { ChangeDetectorRef } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { DialogPieza } from '../dialog-pieza/dialog-pieza';
-import { ResponsiveService } from '../../Servicios/responsive-service';
 import { inject } from '@angular/core';
 
 @Component({
@@ -45,10 +44,6 @@ export class Body {
   activeBelowButton: number = -1;
   activeRightButton: number = -1;
   abrirModal: Boolean = false;
-
-  responsiveService = inject(ResponsiveService);
-  isMobile$ = this.responsiveService.isMobile$;
-  deviceType$ = this.responsiveService.deviceType$;
 
   /*
   constructor(private http: HttpClient, private cd: ChangeDetectorRef) {

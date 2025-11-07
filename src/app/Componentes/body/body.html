@@ -1,7 +1,4 @@
-<div class="body-container"
-     [class.mobile]="responsiveService.isMobile$ | async"
-     [class.desktop]="!(responsiveService.isMobile$ | async)">
-
+<div class="body-container">
   <!-- ================= Vista Tarjetas ================= -->
   <div class="cards-container" *ngIf="!selectedPrenda">
 
