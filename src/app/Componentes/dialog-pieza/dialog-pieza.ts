@@ -2,7 +2,7 @@ import { Component, Inject } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { CommonModule } from '@angular/common';
 import { MatDialogModule } from '@angular/material/dialog';
-import { MatFormFieldModule } from '@angular/material/form-field';
+import { matFormFieldAnimations, MatFormFieldModule, MatFormFieldControl } from '@angular/material/form-field';
 import { MatButtonModule } from '@angular/material/button';
 
 @Component({
