@@ -319,7 +319,7 @@ export class Body {
 
   abrirDialog(pieza: any) {
     const dialogRef = this.dialog.open(DialogPieza, {
-      width: '600px',   
+      width: '500px',   
       height: '500px',  
       maxWidth: '90vw', // Evita desborde 
       data: pieza
