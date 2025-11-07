@@ -54,13 +54,12 @@
 
 .cards-container {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(clamp(220px, 22vw, 360px), 1fr));
-  gap: 0rem;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 2rem;
   justify-items: center;
-  padding: 0rem;
+  padding: 1rem;
   box-sizing: border-box;
   row-gap: 1rem;
-  column-gap: 0rem;
   overflow: hidden;
 }
 
@@ -112,10 +111,9 @@
 
 .card-title {
   font-weight: 700;
-
   color: #222;
   font-size: clamp(1rem, 1.2vw, 1.3rem);
-  margin-top: 2.6rem;
+  margin-top: 1.1rem;
 }
 
 .card-button {
@@ -125,7 +123,8 @@
   font-weight: 500;
   border: 2px solid #1B414E !important;
   transition: all 0.2s ease-in-out;
-  width: clamp(60%, 12vw, 80%);
+  width: 20rem;
+  height: 3rem;
   font-size: clamp(1rem, 1vw, 1rem);
   padding: clamp(0.6rem, 1vw, 1rem);
   margin: 0rem auto 0 auto;
@@ -144,7 +143,6 @@
   background: #F8F8F8;
   object-fit: contain;
 }
-
 
 /* ==================================== Animaciones ========================================= */
 
