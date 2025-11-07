@@ -49,14 +49,14 @@
       </div>
     </div>
     <!-- EXTRA BUTTONS (TALLAS) -->
-    <div class="extra-buttons" [class.show]="mostrarBotonesExtra">
+    <div class="extra-buttons" *ngIf="tallasList.length > 0">
       <button *ngFor="let talla of tallasList; let j = index" [class.active]="j === activeExtraButton"
         (click)="seleccionarTalla(talla, j)" class="extra-button">
         {{ talla.columnas | uppercase }}<br>({{ talla.cantidad }})
       </button>
     </div>
     <!-- BOTONES DE PIEZAS (ABAJO) -->
-    <div class="botones-abajo" [class.show]="mostrarBotones16" *ngIf="piezasList.length > 0">
+    <div class="botones-abajo" *ngIf="piezasList.length > 0">
       <button *ngFor="let pieza of piezasList; let k = index" class="boton-abajo"
         [class.active]="k === activePiezaButton" (click)="abrirDialog(pieza)">
         {{ pieza.nombre }}<br>({{ pieza.cantidad }})

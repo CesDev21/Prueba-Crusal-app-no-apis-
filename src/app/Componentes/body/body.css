@@ -204,7 +204,7 @@
     margin-top: 2.2rem;
   }
 
-  mat-card-content {
+  .card {
     font-size: clamp(1rem, 1.1vw, 4rem);
     line-height: 1.6;
     padding: 0.5rem 0.5rem;
@@ -277,7 +277,7 @@
 
   .card-content {
     font-size: clamp(0.7rem, 0.9vw, 0.9rem);
-    line-height: 1.2;
+    line-height: clamp(1rem, 1.5vw, 1.4rem);; /* mejorar el interlineado con clamp */
   }
 
   .card-content p {
@@ -393,7 +393,7 @@
   position: absolute;
   top: -0.9rem;
   /* ajusta según grosor del borde */
-  left: 50%;
+  left: 20%;
   transform: translateX(-50%);
   background-color: #ffffff;
   padding: 0 0.4rem;
@@ -770,7 +770,7 @@
     position: absolute;
     padding: 0rem;
     top: -0.9rem;
-    left: 50%;
+    left: 10%;
     transform: translateX(-50%);
     background-color: #fff;
     padding: 0 0.4rem;
@@ -905,7 +905,7 @@
     position: absolute;
     padding: 0rem;
     top: -0.7rem;
-    left: 50%;
+    left: 20%;
     transform: translateX(-50%);
     background-color: #fff;
     padding: 0 0.5rem;
@@ -928,7 +928,7 @@
     content: "Piezas por prenda";
     position: absolute;
     top: -0.9rem;
-    left: 47%;
+    left: 20%;
     transform: translateX(-50%);
     background-color: #ffffff;
     padding: 0 0.9rem;
@@ -1171,17 +1171,18 @@
   }
 
   /* ===== Boton tallas =============== */
-
   .extra-buttons {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr));
+    grid-auto-rows: max-content;
     border: 2px solid rgba(180, 180, 180, 0.4);
     border-radius: 1rem;
     gap: 1rem 2rem;
+    height: 26.5rem;
     justify-items: center;
-    align-items: center;
+    align-items: start;
     padding: 1rem;
-    margin-top: -0.1rem;
+    margin-top: -0.7rem;
     margin-left: -1.6rem;
   }
 
@@ -1200,7 +1201,7 @@
     position: absolute;
     padding: 0rem;
     top: -0.9rem;
-    left: 50%;
+    left: 15%;
     transform: translateX(-50%);
     background-color: #fff;
     padding: 0 0.5rem;
@@ -1239,7 +1240,7 @@
     content: "Piezas por prenda";
     position: absolute;
     top: -0.9rem;
-    left: 47%;
+    left: 10%;
     transform: translateX(-50%);
     background-color: #ffffff;
     padding: 0 0.4rem;
