@@ -1,10 +1,109 @@
+/* ======== Contenedor general ======== */
 .form-pieza {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  margin-top: 10px;
+  gap: 1.5rem;
+  padding: 0.5rem 0;
+  user-select: none;
 }
 
-.full-width {
-  width: 100%;
+/* ======== Form field ======== */
+mat-form-field.full-width {
+  width: 80%;
+  margin-bottom: 0.8rem;
+
+  /* Colores de borde personalizados */
+  --mdc-outlined-text-field-outline-color: rgb(255, 255, 255);
+  --mdc-outlined-text-field-hover-outline-color: #2196f3;
+  --mdc-outlined-text-field-focus-outline-color: #1976d2; 
+
+  /* Fondo sutil */
+  background: rgb(250, 250, 250);
+  border-radius: 12px; 
 }
+
+/* ======== Input interno ======== */
+mat-form-field.full-width input {
+  padding: 0.6rem 0.8rem;
+  border: #333;            /* ✅ quita el borde interno */
+  border-radius: 2rem;        /* ✅ evita doble borde redondeado */
+  background: transparent; /* ✅ deja el fondo del form field visible */
+  box-shadow: none;        /* ✅ elimina la sombra azul */
+  transition: all 0.25s ease-in-out;
+}
+
+/* Efecto de foco suave */
+mat-form-field.full-width input:focus {
+  outline: none;
+  box-shadow: 0 0 5px rgba(25, 118, 210, 0.25);
+}
+
+/* ======== Botones del diálogo ======== */
+mat-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+mat-dialog-actions button {
+  font-weight: 500;
+  border-radius: 2rem;
+  min-width: 6rem;
+  padding: 0.4rem 1rem;
+}
+
+button[color="warn"] {
+  border: 1.5px solid rgba(244, 67, 54, 0.5);
+  color: #f44336;
+  transition: all 0.25s;
+}
+
+button[color="warn"]:hover {
+  background: rgba(245, 19, 2, 0.808);
+  border-color: #f44336;
+  color: #fff;
+}
+
+button[color="primary"] {
+  background: #1976d2;
+  color: #fff;
+  transition: background 0.25s;
+}
+
+button[color="primary"]:hover {
+  background: #1565c0;
+}
+
+/* ======== Resumen superior ======== */
+.pieza-resumen {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  align-self: center;
+  background: rgba(250, 246, 246, 0.89);
+  border: 1px solid rgba(36, 35, 35, 0.1);
+  border-radius: 2rem;
+  padding: 0.75rem 1rem;
+  width: 15rem;
+  margin: 0.5rem 0 1rem 0;
+  font-size: 0.95rem;
+  color: #333;
+
+  .pieza-info {
+    display: flex;
+    gap: 0.5rem;
+
+    .label {
+      font-weight: 600;
+      color: #555;
+    }
+
+    .value {
+      color: #111;
+    }
+  }
+}
+
+
+ 

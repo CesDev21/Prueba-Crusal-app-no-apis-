@@ -1,15 +1,21 @@
 <h2 mat-dialog-title>Detalles de prenda por pieza</h2>
 
+<div class="pieza-resumen">
+  <div class="pieza-info">
+    <span class="label">Nombre:</span>
+    <span class="value">{{ pieza?.nombre }}</span>
+  </div>
+  <div class="pieza-info">
+    <span class="label">Cantidad:</span>
+    <span class="value">{{ pieza?.cantidad }}</span>
+  </div>
+</div>
+
 <mat-dialog-content>
   <form class="form-pieza">
     <mat-form-field appearance="outline" class="full-width">
-      <mat-label>Nombre de la pieza</mat-label>
-      <input matInput placeholder="Ej. Manga derecha" name="nombre">
-    </mat-form-field>
-
-    <mat-form-field appearance="outline" class="full-width">
-      <mat-label>Cantidad</mat-label>
-      <input matInput type="number" placeholder="Ej. 10" name="cantidad">
+      <label for="cantidad">Cantidad</label>
+      <input id="cantidad" type="number" name="cantidad" placeholder="Ej. 10">
     </mat-form-field>
   </form>
 </mat-dialog-content>

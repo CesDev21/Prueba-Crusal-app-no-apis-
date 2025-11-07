@@ -318,9 +318,23 @@ export class Body {
   }
 
   abrirDialog(pieza: any) {
-    this.dialog.open(DialogPieza, {
-      width: '400px',
+    const dialogRef = this.dialog.open(DialogPieza, {
+      width: '600px',   
+      height: '500px',  
+      maxWidth: '90vw', // Evita desborde 
       data: pieza
+    });
+
+    // Opcional: manejar respuesta del diálogo
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result) {
+        console.log('Datos recibidos desde el diálogo:', result);
+        // Aquí puedes actualizar piezasList o lo que necesites
+        const index = this.piezasList.findIndex(p => p.nombre === pieza.nombre);
+        if (index !== -1) {
+          this.piezasList[index] = result;
+        }
+      }
     });
   }
 
