@@ -10,7 +10,7 @@
 }
 
 .mat-title {
-  font-family: sans-serif;
+  font-family: 'Roboto', 'Helvetica Neue', sans-serif;
   font-weight: 700;
   letter-spacing: 0rem;
 }
@@ -75,20 +75,27 @@ input[matInput]::placeholder {
   text-transform: none;
 }
 
+.horas-container {
+  font-weight: 600;
+  color: #2c3e50;
+  margin-top: 1.6rem;
+  
+}
 
 /* ======================= Botones del diálog ======================*/
 mat-dialog-actions {
   display: flex;
   justify-content: center;
   gap: 1rem;
-  margin-top: 0.5rem;
+  margin-top: 0rem;
 }
 
 mat-dialog-actions button {
   font-weight: 500;
   border-radius: 2rem;
   min-width: 6rem;
-  padding: 0.4rem 1rem;
+  padding: 0rem 0rem;
+  height: 3rem;
 }
 
 button[color="warn"] {

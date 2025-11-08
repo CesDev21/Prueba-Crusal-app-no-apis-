@@ -16,39 +16,23 @@ import { CodigoBarras } from '../codigo-barras/codigo-barras';
   styleUrl: './dialog-pieza.css',
 })
 export class DialogPieza {
-  pieza: any;
-  despacho: any;
-  talla: any;
-  cantidad: number;
+  horas: number = 0;
+  cantidad: number | null = null;
 
   constructor(
     public dialogRef: MatDialogRef<DialogPieza>,
     @Inject(MAT_DIALOG_DATA) public data: any
   ) {
-    this.pieza = data.pieza;
-    this.despacho = data.despacho;
-    this.talla = data.talla;
-    this.cantidad = data.pieza.cantidad ?? 0;
-  }
-
-  aumentar() {
-    this.cantidad++;
-  }
-
-  disminuir() {
-    if (this.cantidad > 0) this.cantidad--;
-  }
-
-  get codigoBarras(): string {
-    if (!this.pieza || !this.despacho || !this.talla) return '';
-    return `${this.despacho.op}-${this.talla.columnas}-${this.pieza.nombre}-${this.cantidad}`;
   }
 
   guardar() {
     this.dialogRef.close({
-      ...this.pieza,
       cantidad: this.cantidad
     });
+  }
+  
+  calcularHoras() {
+    this.horas = this.cantidad ? Math.round(this.cantidad * 0.5 * 60) : 0;
   }
 
 }
