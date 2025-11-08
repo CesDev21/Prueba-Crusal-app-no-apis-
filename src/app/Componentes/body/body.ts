@@ -318,13 +318,11 @@ export class Body {
   }
 
   abrirDialog(pieza: any) {
-    // Obtener despacho seleccionado
     const despacho = this.botonSeleccionado !== null ? this.despachosList[this.botonSeleccionado] : null;
-    // Obtener talla seleccionada
     const talla = this.activeExtraButton !== -1 ? this.tallasList[this.activeExtraButton] : null;
     const dialogRef = this.dialog.open(DialogPieza, {
-      width: '500px',
-      height: '500px', 
+      width: '700px',
+      height: 'auto', 
       maxWidth: '90vw',
       data: {
         pieza,
@@ -347,8 +345,6 @@ export class Body {
   seleccionarExtra(numero: number) {
     console.log('Botón extra seleccionado:', numero);
   }
-
-
 }
 
 

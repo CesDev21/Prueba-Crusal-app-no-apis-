@@ -1,34 +1,17 @@
-<h3 mat-dialog-title class="mat-title">DETALLES DE PIEZA POR PRENDA</h3>
-
-<div class="pieza-resumen">
-  <div class="pieza-info" *ngIf="despacho">
-    <span class="label">Despacho:</span>
-    <span class="value">{{ despacho?.op }}</span>
-  </div>
-  <div class="pieza-info" *ngIf="talla">
-    <span class="label">Talla:</span>
-    <span class="value">{{ talla?.columnas | uppercase}}</span>
-  </div>
-  <div class="pieza-info">
-    <span class="label">Pieza:</span>
-    <span class="value">{{ pieza?.nombre }}</span>
-  </div>
-  <div class="pieza-info">
-    <span class="label">Cantidad:</span>
-    <span class="value">{{ pieza?.cantidad }}</span>
-  </div>
-</div>
-
+<h3 mat-dialog-title class="mat-title">PIEZA TIEMPO</h3>
 <mat-dialog-content>
   <form class="form-pieza">
-    <mat-form-field appearance="outline" class="full-width">
-      <label for="cantidad">Cantidad:</label>
-      <input matInput type="number" id="cantidad" name="cantidad" placeholder="Ej. 10">
-    </mat-form-field>
+    <div class="row-container">
+      <mat-form-field class="custom-form-field">
+        <mat-label>Ingresar Cantidad</mat-label>
+        <input matInput type="number" placeholder="Ej. 10" >
+      </mat-form-field>
+      <div class="tiempo-container"></div>
+    </div>
   </form>
 </mat-dialog-content>
 
-<mat-dialog-actions align="end">
+<mat-dialog-actions align="center">
+  <button mat-flat-button color="primary">Ok</button> <!-- (click)="guardar()" -->
   <button mat-stroked-button color="warn" mat-dialog-close>Cancelar</button>
-  <button mat-flat-button color="primary" (click)="guardar()">Guardar</button>
 </mat-dialog-actions>
