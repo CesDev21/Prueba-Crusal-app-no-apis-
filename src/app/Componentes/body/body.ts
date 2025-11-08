@@ -321,13 +321,12 @@ export class Body {
     const despacho = this.botonSeleccionado !== null ? this.despachosList[this.botonSeleccionado] : null;
     const talla = this.activeExtraButton !== -1 ? this.tallasList[this.activeExtraButton] : null;
     const dialogRef = this.dialog.open(DialogPieza, {
-      width: '700px',
+      width: 'auto',
       height: 'auto', 
       maxWidth: '90vw',
       data: {
+        nombre: pieza.nombre,
         pieza,
-        despacho,
-        talla
       }
     });
 

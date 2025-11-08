@@ -18,11 +18,13 @@ import { CodigoBarras } from '../codigo-barras/codigo-barras';
 export class DialogPieza {
   horas: number = 0;
   cantidad: number | null = null;
+  nombre: string = '';
 
   constructor(
     public dialogRef: MatDialogRef<DialogPieza>,
     @Inject(MAT_DIALOG_DATA) public data: any
   ) {
+    this.nombre = data?.nombre || ''; // Asegúrate de que `data.nombre` contiene el valor esperado
   }
 
   guardar() {
@@ -36,7 +38,7 @@ export class DialogPieza {
   }
 
   preventSigns(event: KeyboardEvent) {
-    if (event.key === '+' || event.key === '-' || event.key === '.' || event.key === '*' || event.key === '/' ) {
+    if (event.key === '+' || event.key === '-' || event.key === '.' || event.key === '*' || event.key === '/') {
       event.preventDefault();
     }
   }

@@ -1,15 +1,18 @@
-<h3 mat-dialog-title class="mat-title">PIEZA TIEMPO</h3>
 <mat-dialog-content>
   <form class="form-pieza">
-    <div class="row-container">
-      <mat-form-field class="custom-form-field">
-        <mat-label>Ingresar Cantidad</mat-label>
-        <input matInput type="number" placeholder="Ej. 10" [(ngModel)]="cantidad" name="cantidad"
-          (ngModelChange)="calcularHoras()">
-      </mat-form-field>
+    <div class="column-container">
+      <div class="pieza-container">
+        <div class="nombre-prenda">
+          <span>Nombre: {{ nombre }}</span>
+        </div>
+        <mat-form-field class="custom-form-field">
+          <mat-label>Ingresar Cantidad</mat-label>
+          <input matInput type="number" placeholder="Ej. 10" [(ngModel)]="cantidad" name="cantidad"
+            (ngModelChange)="calcularHoras()">
+        </mat-form-field>
+      </div>
 
       <div class="tiempo-container">
-        <!-- Solo aparece si hay cantidad > 0 -->
         <div *ngIf="cantidad && cantidad > 0" class="horas-container">
           Tiempo estimado: {{ horas }} Minutos
         </div>

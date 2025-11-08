@@ -4,7 +4,7 @@
   flex-direction: column;
   gap: 1.5rem;
   border-radius: 2rem;
-  padding: 0.5rem 0;
+  padding: 0rem 0;
   user-select: none;
   box-shadow: #1565c0;
 }
@@ -29,50 +29,88 @@ input[matInput]::placeholder {
 }
 
 
-/* ====================== CONTENEDOR EN ROW CONTAINER =========================== */
+/* ====================== CONTENEDOR PRINCIPAL (dos columnas verticales) =========================== */
 
-.row-container {
+.column-container {
+  /* mostramos dos contenedores verticales lado a lado; cada hijo seguirá siendo columna */
   display: flex;
-  align-items: center;
+  flex-direction: row;
+  align-items: flex-start;
   justify-content: center;
-  gap: 2rem;
+  gap: 1rem;
   width: 100%;
-  margin-top: 1rem;
+  margin-top: 0.5rem;
+  padding: 0rem;
+  flex-wrap: wrap; /* responsivo: baja a la siguiente fila si el espacio es pequeño */
 }
 
 /* ============================ INPUT TEXTBOX =================================== */
 
 .custom-form-field {
-  width: 17rem;
+  width: 16rem;
   height: 5rem;
-  border-radius: 2rem;
+  border-radius: 0rem;
+  padding: 0rem;
+  gap: 0rem;
 }
+
+.pieza-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+  border-radius: 1.25rem;
+  width: 18rem;
+  max-width: 100%;
+  height: 8rem;
+  border: 2px solid rgba(19, 19, 19, 0.795);
+  padding: 0.75rem;
+  position: relative; /* para que el ::after se posicione respecto a este contenedor */
+}
+
+.pieza-container::after {
+  content: "Pieza";
+  position: absolute;
+  top: -0.9rem;
+  left: 22%;
+  transform: translateX(-50%);
+  background-color: #F7FAF9;
+  padding: 0 0.2rem;
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: #111111;
+  letter-spacing: 0.5px;
+  text-transform: none;
+}
+
 
 /* ====================== Contenedor de tiempos ================================= */
 
 .tiempo-container {
-  border-radius: 1rem;
-  border: 1.5px solid rgba(138, 135, 132, 0.5);
-  height: 5rem;
-  width: 26rem;
+  border-radius: 1.25rem;
+  border: 2px solid rgba(19, 19, 19, 0.795);
+  height: 8rem;
+  width: 20rem;
+  max-width: 100%;
   display: flex;
-  align-items: top;
-  padding: 0rem;
-  margin-top:  -1.5rem;
+  padding: 0.5rem;
   justify-content: center;
+  flex-direction: column;
+  margin-top: 0rem;
+  position: relative; /* para que el ::after se posicione correctamente */
 }
 
 .tiempo-container::after {
-  content: "Tiempo Trabajado";
+  content: "Tiempo";
   position: absolute;
-  top: 4.2rem;
-  left: 55%;
+  top: -0.9rem;
+  left: 25%;
   transform: translateX(-50%);
   background-color: #F7FAF9;
   padding: 0 0.2rem;
-  font-size: 0.8rem;
+  font-size: 1.5rem;
   font-weight: 500;
-  color: #868686;
+  color: #111111;
   letter-spacing: 0.5px;
   text-transform: none;
 }
@@ -80,8 +118,33 @@ input[matInput]::placeholder {
 .horas-container {
   font-weight: 600;
   color: #3b3f42;
-  margin-top: 1.6rem;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
   font-size: 1.2rem;
+}
+
+/* ====================== Estilos para matInput / mat-form-field con border-radius ======== */
+
+/* Aplica border-radius al elemento input de Angular Material y ajusta padding */
+input[matInput],
+input.mat-input-element {
+  border-radius: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background-clip: padding-box; /* evita que el fondo sobresalga del borde redondeado */
+}
+
+/* En algunos temas la forma de los bordes está en el contenedor de mat-form-field; asegurar que el wrapping tenga border-radius */
+::ng-deep .custom-form-field .mat-form-field-flex,
+::ng-deep .custom-form-field .mat-form-field-infix,
+::ng-deep .custom-form-field .mat-form-field-wrapper {
+  border-radius: 0.9rem;
+  overflow: hidden; /* recorta el contenido interno para respetar el border-radius */
+}
+
+/* Para apariencia outline (si se usa), redondear la línea externa */
+::ng-deep .custom-form-field .mat-form-field-outline {
+  border-radius: 0.9rem;
 }
 
 /* ======================= Botones del diálog ======================*/
@@ -94,7 +157,7 @@ mat-dialog-actions {
 
 mat-dialog-actions button {
   font-weight: 500;
-  border-radius: 2rem;
+  border-radius: 1.5rem;
   min-width: 7rem;
   padding: 0rem 0rem;
   height: 3rem;
@@ -119,4 +182,14 @@ button[color="primary"] {
 
 button[color="primary"]:hover {
   background: #1565c0;
+}
+
+/* ============================== Nombre prenda ===================================== */
+
+.nombre-prenda {
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: #424242a4; /* Color oscuro para destacar */
+  margin-bottom: 0.5rem; /* Espaciado inferior */
+  text-align: center; /* Centrar el texto */
 }
