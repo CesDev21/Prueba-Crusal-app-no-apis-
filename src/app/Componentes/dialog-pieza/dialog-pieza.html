@@ -6,8 +6,8 @@
           <span>Nombre: {{ nombre }}</span>
         </div>
         <mat-form-field class="custom-form-field">
-          <mat-label>Ingresar Cantidad</mat-label>
-          <input matInput type="number" placeholder="Ej. 10" [(ngModel)]="cantidad" name="cantidad"
+          <label>Ingresar Cantidad:</label>
+          <input class="custom-input" type="number" placeholder="Ej. 10" [(ngModel)]="cantidad" name="cantidad"
             (ngModelChange)="calcularHoras()">
         </mat-form-field>
       </div>

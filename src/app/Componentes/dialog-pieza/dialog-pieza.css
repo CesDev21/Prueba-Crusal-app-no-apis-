@@ -24,10 +24,13 @@ input[type=number]::-webkit-outer-spin-button {
 }
 
 input[matInput]::placeholder {
-  color: rgba(202, 202, 202, 0.582); 
-  font-style: italic;          
+  color: rgba(202, 202, 202, 0.582);
+  font-style: italic;
 }
 
+.mat-mdc-form-field-subscript-wrapper {
+  display: none;
+}
 
 /* ====================== CONTENEDOR PRINCIPAL (dos columnas verticales) =========================== */
 
@@ -41,31 +44,63 @@ input[matInput]::placeholder {
   width: 100%;
   margin-top: 0.5rem;
   padding: 0rem;
-  flex-wrap: wrap; /* responsivo: baja a la siguiente fila si el espacio es pequeño */
+  flex-wrap: wrap;
+  /* responsivo: baja a la siguiente fila si el espacio es pequeño */
 }
 
 /* ============================ INPUT TEXTBOX =================================== */
 
 .custom-form-field {
-  width: 16rem;
-  height: 5rem;
-  border-radius: 0rem;
-  padding: 0rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
   gap: 0rem;
+  height: 100%;
+  padding: 0rem;
 }
 
 .pieza-container {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  margin-bottom: 1rem;
+  justify-content: center;
+  margin-bottom: 0rem;
   border-radius: 1.25rem;
   width: 18rem;
   max-width: 100%;
+  gap: 0.3rem;
+  max-height: 100%;
   height: 8rem;
   border: 2px solid rgba(19, 19, 19, 0.795);
-  padding: 0.75rem;
-  position: relative; /* para que el ::after se posicione respecto a este contenedor */
+  position: relative;
+}
+
+.pieza-container label {
+  font-size: 1rem;
+  font-weight: bold;
+  color: #424242a4;
+  margin-top: 0rem;
+  text-align: center;
+}
+
+.nombre-prenda {
+  font-size: 1rem;
+  font-weight: bold;
+  color: #424242a4;
+  text-align: center;
+  position: relative;
+  margin-left: 1rem;
+}
+
+.pieza-container .custom-input {
+  width: 30rem;
+  max-width: 100%;
+  border: 1px solid #ccc;
+  border-radius: 2rem;
+  padding: 0.5rem;
+  font-size: 1rem;
+  box-sizing: border-box;
 }
 
 .pieza-container::after {
@@ -83,7 +118,6 @@ input[matInput]::placeholder {
   text-transform: none;
 }
 
-
 /* ====================== Contenedor de tiempos ================================= */
 
 .tiempo-container {
@@ -97,7 +131,8 @@ input[matInput]::placeholder {
   justify-content: center;
   flex-direction: column;
   margin-top: 0rem;
-  position: relative; /* para que el ::after se posicione correctamente */
+  position: relative;
+  /* para que el ::after se posicione correctamente */
 }
 
 .tiempo-container::after {
@@ -131,7 +166,8 @@ input[matInput],
 input.mat-input-element {
   border-radius: 0.75rem;
   padding: 0.5rem 0.75rem;
-  background-clip: padding-box; /* evita que el fondo sobresalga del borde redondeado */
+  background-clip: padding-box;
+  /* evita que el fondo sobresalga del borde redondeado */
 }
 
 /* En algunos temas la forma de los bordes está en el contenedor de mat-form-field; asegurar que el wrapping tenga border-radius */
@@ -139,7 +175,8 @@ input.mat-input-element {
 ::ng-deep .custom-form-field .mat-form-field-infix,
 ::ng-deep .custom-form-field .mat-form-field-wrapper {
   border-radius: 0.9rem;
-  overflow: hidden; /* recorta el contenido interno para respetar el border-radius */
+  overflow: hidden;
+  /* recorta el contenido interno para respetar el border-radius */
 }
 
 /* Para apariencia outline (si se usa), redondear la línea externa */
@@ -185,12 +222,3 @@ button[color="primary"]:hover {
   background: #1565c0;
 }
 
-/* ============================== Nombre prenda ===================================== */
-
-.nombre-prenda {
-  font-size: 0.8rem;
-  font-weight: bold;
-  color: #424242a4; /* Color oscuro para destacar */
-  margin-bottom: 0.5rem; /* Espaciado inferior */
-  text-align: center; /* Centrar el texto */
-}
