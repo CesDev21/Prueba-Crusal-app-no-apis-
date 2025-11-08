@@ -44,6 +44,7 @@ input[matInput]::placeholder {
 
 .custom-form-field {
   width: 17rem;
+  height: 5rem;
 }
 
 /* ====================== Contenedor de tiempos ================================= */
@@ -79,7 +80,7 @@ input[matInput]::placeholder {
   font-weight: 600;
   color: #2c3e50;
   margin-top: 1.6rem;
-  
+  font-size: 1.2rem;
 }
 
 /* ======================= Botones del diálog ======================*/

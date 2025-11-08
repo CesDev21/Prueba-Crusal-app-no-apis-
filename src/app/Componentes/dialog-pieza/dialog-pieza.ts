@@ -30,9 +30,15 @@ export class DialogPieza {
       cantidad: this.cantidad
     });
   }
-  
+
   calcularHoras() {
     this.horas = this.cantidad ? Math.round(this.cantidad * 0.5 * 60) : 0;
+  }
+
+  preventSigns(event: KeyboardEvent) {
+    if (event.key === '+' || event.key === '-' || event.key === '.' || event.key === '*' || event.key === '/' ) {
+      event.preventDefault();
+    }
   }
 
 }
