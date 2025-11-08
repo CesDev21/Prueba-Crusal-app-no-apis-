@@ -161,6 +161,7 @@ mat-dialog-actions button {
   min-width: 7rem;
   padding: 0rem 0rem;
   height: 3rem;
+  font-size: 1rem;
 }
 
 button[color="warn"] {
