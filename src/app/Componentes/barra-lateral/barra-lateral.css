@@ -16,7 +16,7 @@
   /* mínimo para móviles */
   max-width: 350px;
   /* máximo para pantallas grandes */
-
+  user-select: none;
 }
 
 /* ======= Botones principales ======= */
@@ -90,6 +90,7 @@
   position: relative;
   bottom: 0;
   z-index: 5;
+  user-select: none;
 }
 
 /* Mensaje de bienvenida */
