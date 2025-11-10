@@ -58,7 +58,6 @@ input[matInput]::placeholder {
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-
   border-radius: 1.25rem;
   width: 18rem;
   max-width: 100%;
@@ -119,7 +118,7 @@ input[matInput]::placeholder {
   padding: 0 0.4rem;
   font-size: 1.3rem;
   font-weight: 500;
-  color: #3b3f42;
+  color: #7a7a7aa8;
   letter-spacing: 0.5px;
   text-transform: none;
 }
@@ -130,7 +129,7 @@ input[matInput]::placeholder {
   border-radius: 1.25rem;
   border: 2px solid rgba(163, 163, 163, 0.5);
   box-shadow: #3b3f42;
-  height: 10rem;
+  height: 10.3rem;
   width: 20rem;
   max-width: 100%;
   display: flex;
@@ -139,7 +138,6 @@ input[matInput]::placeholder {
   flex-direction: column;
   margin-top: 0rem;
   position: relative;
-  /* para que el ::after se posicione correctamente */
 }
 
 .tiempo-container::after {
@@ -152,7 +150,7 @@ input[matInput]::placeholder {
   padding: 0 0.4rem;
   font-size: 1.3rem;
   font-weight: 500;
-  color: #3b3f42;
+  color: #7a7a7aa8;
   letter-spacing: 0.5px;
   text-transform: none;
 }
