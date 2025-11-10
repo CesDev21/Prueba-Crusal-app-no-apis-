@@ -58,15 +58,17 @@ input[matInput]::placeholder {
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  margin-bottom: 0rem;
+
   border-radius: 1.25rem;
   width: 18rem;
   max-width: 100%;
   gap: 0.3rem;
   max-height: auto;
-  border: 2px solid rgba(19, 19, 19, 0.795);
+  border: 2px solid rgba(163, 163, 163, 0.5);
+  box-shadow: #3b3f42;
   position: relative;
-  padding: 0.3rem; 
+  padding: 0.3rem;
+  line-height: 1;
   box-sizing: border-box;
 }
 
@@ -87,13 +89,24 @@ input[matInput]::placeholder {
 }
 
 .pieza-container .custom-input {
-  width: 50rem;
+  width: 80rem;
   max-width: 100%;
-  border: 1px solid #ccc;
+  border: 1px solid #424242;
   border-radius: 2rem;
   padding: 0.5rem;
   font-size: 1rem;
+  margin-top: 0.5rem;
   box-sizing: border-box;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  /* Smooth transition for hover effects */
+}
+
+.pieza-container .custom-input:focus,
+.pieza-container .custom-input:hover {
+  box-shadow: 0 0 10px #1565c0;
+  /* Blue box shadow on focus/hover */
+  border-color: #424242;
+  /* Ensure border remains dark gray */
 }
 
 .pieza-container::after {
@@ -103,10 +116,10 @@ input[matInput]::placeholder {
   left: 22%;
   transform: translateX(-50%);
   background-color: #F7FAF9;
-  padding: 0 0.2rem;
-  font-size: 1.5rem;
+  padding: 0 0.4rem;
+  font-size: 1.3rem;
   font-weight: 500;
-  color: #111111;
+  color: #3b3f42;
   letter-spacing: 0.5px;
   text-transform: none;
 }
@@ -115,7 +128,8 @@ input[matInput]::placeholder {
 
 .tiempo-container {
   border-radius: 1.25rem;
-  border: 2px solid rgba(19, 19, 19, 0.795);
+  border: 2px solid rgba(163, 163, 163, 0.5);
+  box-shadow: #3b3f42;
   height: 10rem;
   width: 20rem;
   max-width: 100%;
@@ -135,10 +149,10 @@ input[matInput]::placeholder {
   left: 25%;
   transform: translateX(-50%);
   background-color: #F7FAF9;
-  padding: 0 0.2rem;
-  font-size: 1.5rem;
+  padding: 0 0.4rem;
+  font-size: 1.3rem;
   font-weight: 500;
-  color: #111111;
+  color: #3b3f42;
   letter-spacing: 0.5px;
   text-transform: none;
 }
