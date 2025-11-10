@@ -28,10 +28,6 @@ input[matInput]::placeholder {
   font-style: italic;
 }
 
-.mat-mdc-form-field-subscript-wrapper {
-  display: none;
-}
-
 /* ====================== CONTENEDOR PRINCIPAL (dos columnas verticales) =========================== */
 
 .column-container {
@@ -45,7 +41,6 @@ input[matInput]::placeholder {
   margin-top: 0.5rem;
   padding: 0rem;
   flex-wrap: wrap;
-  /* responsivo: baja a la siguiente fila si el espacio es pequeño */
 }
 
 /* ============================ INPUT TEXTBOX =================================== */
@@ -54,10 +49,11 @@ input[matInput]::placeholder {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: center;
   gap: 0rem;
   height: 100%;
   padding: 0rem;
+  margin-top: 0rem;
 }
 
 .pieza-container {
@@ -70,10 +66,11 @@ input[matInput]::placeholder {
   width: 18rem;
   max-width: 100%;
   gap: 0.3rem;
-  max-height: 100%;
-  height: 8rem;
+  max-height: 8rem;
   border: 2px solid rgba(19, 19, 19, 0.795);
   position: relative;
+  padding: 0.3rem; 
+  box-sizing: border-box;
 }
 
 .pieza-container label {
@@ -90,11 +87,10 @@ input[matInput]::placeholder {
   color: #424242a4;
   text-align: center;
   position: relative;
-  margin-left: 1rem;
 }
 
 .pieza-container .custom-input {
-  width: 30rem;
+  width: 50rem;
   max-width: 100%;
   border: 1px solid #ccc;
   border-radius: 2rem;
@@ -172,8 +168,8 @@ input.mat-input-element {
 
 /* En algunos temas la forma de los bordes está en el contenedor de mat-form-field; asegurar que el wrapping tenga border-radius */
 ::ng-deep .custom-form-field .mat-form-field-flex,
-::ng-deep .custom-form-field .mat-form-field-infix,
-::ng-deep .custom-form-field .mat-form-field-wrapper {
+::ng-deep .custom-form-field .mat-form-field-infix {
+  margin-top: 2rem;
   border-radius: 0.9rem;
   overflow: hidden;
   /* recorta el contenido interno para respetar el border-radius */
