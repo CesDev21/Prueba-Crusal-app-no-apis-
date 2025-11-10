@@ -43,4 +43,12 @@ export class DialogPieza {
     }
   }
 
+  limitDigits(event: any) {
+    const value = event.target.value;
+    if (value.length > 2) {
+      event.target.value = value.slice(0, 2);
+      this.cantidad = Number(event.target.value);
+    }
+  }
+
 }

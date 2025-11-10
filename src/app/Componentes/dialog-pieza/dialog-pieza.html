@@ -8,7 +8,7 @@
           <span class="nombre-prenda">Nombre: {{ nombre }} </span>
           <label><br>Ingresar Cantidad:</label>
           <input class="custom-input" type="number" placeholder="Ej. 3" [(ngModel)]="cantidad" name="cantidad"
-            (ngModelChange)="calcularHoras()">
+            (ngModelChange)="calcularHoras()" (input)="limitDigits($event)">
         </mat-form-field>
       </div>
 
