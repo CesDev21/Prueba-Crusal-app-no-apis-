@@ -31,14 +31,13 @@ input[matInput]::placeholder {
 /* ====================== CONTENEDOR PRINCIPAL (dos columnas verticales) =========================== */
 
 .column-container {
-  /* mostramos dos contenedores verticales lado a lado; cada hijo seguirá siendo columna */
   display: flex;
   flex-direction: row;
   align-items: flex-start;
   justify-content: center;
   gap: 1rem;
   width: 100%;
-  margin-top: 0.5rem;
+  margin-top: 0rem;
   padding: 0rem;
   flex-wrap: wrap;
 }
@@ -52,8 +51,6 @@ input[matInput]::placeholder {
   justify-content: center;
   gap: 0rem;
   height: 100%;
-  padding: 0rem;
-  margin-top: 0rem;
 }
 
 .pieza-container {
@@ -66,7 +63,7 @@ input[matInput]::placeholder {
   width: 18rem;
   max-width: 100%;
   gap: 0.3rem;
-  max-height: 8rem;
+  max-height: auto;
   border: 2px solid rgba(19, 19, 19, 0.795);
   position: relative;
   padding: 0.3rem; 
@@ -119,7 +116,7 @@ input[matInput]::placeholder {
 .tiempo-container {
   border-radius: 1.25rem;
   border: 2px solid rgba(19, 19, 19, 0.795);
-  height: 8rem;
+  height: 10rem;
   width: 20rem;
   max-width: 100%;
   display: flex;
@@ -217,4 +214,3 @@ button[color="primary"] {
 button[color="primary"]:hover {
   background: #1565c0;
 }
-
