@@ -27,7 +27,6 @@
   padding: 0.5rem;
   width: 100%;
   height: auto;
-  border-radius: 1.8rem;
   max-width: 430px;
   transform: none;
   zoom: 0.9;
@@ -35,6 +34,7 @@
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
+  color: #474747;
 }
 
 .card:hover {
@@ -60,26 +60,25 @@
 
 /* ==================================== boton del card ====================================== */
 
-.card-content {
-  text-align: left;
-  padding: 0.5rem;
-  font-size: clamp(0.8rem, 1vw, 1rem);
+
+.card-content p {
+  color: #474747;
 }
 
 .card-title {
   font-weight: 700;
-  color: #222;
-  font-size: clamp(1rem, 1.2vw, 1.3rem);
+  color: #474747;
   margin-top: 0.75rem;
+  font-size: clamp(0.8rem, 1vw, 1rem);
 }
 
 .card-button {
-  background-color: #1B414E !important;
+  background-color: #3ABCED !important;
   /* #3ABCED  */
-  color: white !important;
+  color: #EEEEEE !important;
   border-radius: 2rem !important;
   font-weight: 500;
-  border: 2px solid #1B414E !important;
+  border: 2px solid #3ABCED !important;
   transition: all 0.2s ease-in-out;
   width: clamp(60%, 12vw, 80%);
   font-size: clamp(1rem, 1vw, 1rem);
@@ -126,7 +125,6 @@
 
 /* =================================== Responsivo ========================================================== */
 
-/* */
 @media (min-width: 2400px) {
 
   /* 90% */
@@ -200,7 +198,7 @@
   }
 
   .card-title {
-    font-size: clamp(1.2rem, 1.5vw, 1.8rem);
+    font-size: 2rem;
     font-weight: 600;
     margin-top: 2.2rem;
   }
@@ -212,13 +210,19 @@
   }
 
   .card-content p {
-    font-size: 1.4rem;
+    font-size: 1.2rem;
     line-height: 1.5;
   }
 
   .card-footer {
     font-size: clamp(0.9rem, 1vw, 1.1rem);
     padding: 0.8rem 1rem;
+  }
+
+  .card-content h3 {
+    margin-top: 5rem;
+    font-size: 1.2rem;
+    line-height: 1.5;
   }
 }
 
@@ -278,7 +282,7 @@
 
   .card-content {
     font-size: clamp(0.7rem, 0.9vw, 0.9rem);
-    line-height: clamp(1rem, 1.5vw, 1.4rem);; /* mejorar el interlineado con clamp */
+    line-height: clamp(1rem, 1.5vw, 1.4rem);
   }
 
   .card-content p {
@@ -296,6 +300,7 @@
   .card-title {
     font-size: clamp(0.9rem, 1vw, 1.1rem);
   }
+
 }
 
 /* ================================================================================================================================================================================================================== */
@@ -421,8 +426,7 @@
 
 .detalle-info {
   margin-top: 1rem;
-  font-size: 1.2rem;
-  color: #333;
+  color: #477474;
   line-height: 1.5;
   margin-left: 1rem;
   font-size: clamp(0.8rem, 1vw, 0.2rem);
@@ -432,14 +436,14 @@
 .detalle-info h2 {
   font-size: clamp(1rem, 1.8vw, 1.4rem);
   font-weight: 500;
-  color: #131212;
+  color: #474747;
   margin-top: 0rem;
   margin-bottom: 0;
 }
 
 .detalle-info p {
   font-size: clamp(0.9rem, 1.3vw, 1.1rem);
-  color: #131212;
+  color: #474747;
   margin: 0.2rem 0;
 }
 
@@ -458,14 +462,14 @@
 
 /* Botones verdes */
 .detalle-button {
-  background-color: #26c92c !important;
-  color: white !important;
+  background-color: #00C853 !important;
+  color: #EEEEEE !important;
   width: 250px;
   height: auto;
   padding: 2rem;
   font-weight: 600;
   transition: all 0.2s ease;
-  border-radius: 25px;
+  border-radius: 30px;
   padding-right: 2rem;
   font-size: 16px
 }
@@ -496,14 +500,14 @@
 }
 
 .detalle-button:hover {
-  background-color: #43a047 !important;
+  background-color: #239132 !important;
   transform: scale(1.03);
 }
 
 .detalle-info h3 {
-  font-size: 1.6rem;
+  font-size: 1.6;
   margin-bottom: 0rem;
-  color: #222;
+  color: #454545;
   text-align: center;
   font-weight: 600;
 }
@@ -511,7 +515,7 @@
 .detalle-info h2 {
   font-size: 1.6rem;
   margin-bottom: 0rem;
-  color: #222;
+  color: #454545;
   text-align: center;
   font-weight: 400;
 }
@@ -520,11 +524,15 @@
 /* BOTONES DE TALLAS */
 /* ================================================================================================================================================================================================================== */
 
+.card-title {
+  font-size: clamp(0.9rem, 1vw, 1.1rem);
+}
+
 .extra-button {
-  background-color: #26c92c !important;
-  color: white !important;
+  background-color: #00C853 !important;
+  color: #EEEEEE !important;
   font-weight: 600;
-  border-radius: 1rem;
+  border-radius: 1.5rem;
   width: clamp(8rem, 12vw, 13rem);
   height: clamp(6rem, 9vw, 8rem);
   box-shadow: 0 0.2rem 0.4rem rgba(0, 0, 0, 0.2);
@@ -561,12 +569,7 @@
 
 .extra-button:hover {
   transform: scale(1.05);
-  background-color: #43a047 !important;
-}
-
-.extra-button:hover {
-  background-color: #43a047 !important;
-  transform: scale(1.05);
+  background-color: #239132 !important;
 }
 
 .extra-button.active {
@@ -602,9 +605,9 @@
 
 .boton-abajo {
   background-color: #FFBE00 !important;
-  color: white;
+  color: #EEEEEE;
   font-weight: 600;
-  border-radius: 1.5rem;
+  border-radius: 2rem;
   width: 20rem;
   height: 8rem;
   gap: rem;
@@ -621,10 +624,7 @@
   background-color: #ebb412 !important;
 }
 
-.boton-abajo.active {
-  background-color: #e69c00 !important;
-  transform: scale(1.05);
-}
+
 
 /* =================================== Responsividad =================================== */
 
@@ -1340,9 +1340,9 @@
     margin-left: -1.6rem;
     box-shadow: 0 0 8px rgba(0, 0, 0, 0.08);
     background-color: #ffffff;
-  } 
+  }
 
-  /* BOTONES TALLAS =================================== */ 
+  /* BOTONES TALLAS =================================== */
 
   .detalle-button {
     width: 8.2rem;

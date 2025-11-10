@@ -4,15 +4,15 @@
   </div>
 
   <!-- Lista de máquinas -->
-  <li *ngFor="let item of items()">
+  <li *ngFor="let machine of machines">
     <button type="button" class="nav-button hover:bg-black/15 transition-all duration-200"
-      [class.active]="item === selectedMachine" (click)="onClickMachine(item)">
-      <span>{{ item }}</span>
+      [class.active]="machine === selectedMachine" (click)="onClickMachine(machine)">
+      <span>{{ machine }}</span>
     </button>
   </li>
 
   <div class="Img-message-container">
     <img class="logo-imagen" src="cms+530.png" alt="cms530-image" />
-    <p class="user-message">Bienvenido Cesar Valentin</p>
+    <p class="user-message">Bienvenido {{ userName | titlecase }}</p>
   </div>
 </ul>

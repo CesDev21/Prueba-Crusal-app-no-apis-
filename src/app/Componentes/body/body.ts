@@ -46,8 +46,9 @@ export class Body {
   abrirModal: Boolean = false;
 
   /*
-  constructor(private http: HttpClient, private cd: ChangeDetectorRef) {
+  constructor(private http: HttpClient, private cd: ChangeDetectorRef, private dialog: MatDialog) {
   }*/
+
 
   constructor(private dialog: MatDialog) {
     this.dataList = [
@@ -152,16 +153,19 @@ export class Body {
     }
   }
 
+
+
   ngOnChanges(changes: SimpleChanges) {
     if (changes['maquina'] && this.maquina) {
       /*this.ObtenerMaquina(this.maquina);*/
     }
   }
 
+
   // ===== APIS ==============================================================================================
   /*
   ObtenerMaquina(maq: string) {
-    this.http.get<any[]>(`https://192.168.2.119:8080/api/trproduction/gantt?maq=${maq}`)
+    this.http.get<any[]>(`https://192.168.2.119:8080/api/turno/All`)
       .subscribe({
         next: (result) => {
           this.dataList = result;
@@ -169,8 +173,9 @@ export class Body {
         },
         error: (err) => console.error("Error al obtener los datos:", err)
       });
-  }
+  }*/
 
+  /*
   ObtenerDespachos(idmod: string, op: string) {
     const url = `https://192.168.2.119:8080/api/trproduction/despachos?idmod=${idmod}&op=${op}`;
     this.http.get<any[]>(url).subscribe({

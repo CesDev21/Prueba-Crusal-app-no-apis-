@@ -75,7 +75,7 @@ input[matInput]::placeholder {
 .pieza-container label {
   font-size: 1rem;
   font-weight: bold;
-  color: #424242a4;
+  color: #474747;
   margin-top: 0rem;
   text-align: center;
 }
@@ -83,7 +83,7 @@ input[matInput]::placeholder {
 .nombre-prenda {
   font-size: 1rem;
   font-weight: bold;
-  color: #424242a4;
+  color: #474747;
   text-align: center;
   position: relative;
 }
@@ -158,7 +158,7 @@ input[matInput]::placeholder {
 
 .horas-container {
   font-weight: 600;
-  color: #3b3f42;
+  color: #474747;
   align-items: center;
   justify-content: center;
   align-self: center;

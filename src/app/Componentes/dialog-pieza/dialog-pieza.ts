@@ -10,7 +10,7 @@ import { CodigoBarras } from '../codigo-barras/codigo-barras';
 
 @Component({
   selector: 'app-dialog-pieza',
-  imports: [CommonModule, MatDialogModule, MatFormFieldModule, MatButtonModule, MatInputModule, FormsModule, CodigoBarras],
+  imports: [CommonModule, MatDialogModule, MatFormFieldModule, MatButtonModule, MatInputModule, FormsModule],
   standalone: true,
   templateUrl: './dialog-pieza.html',
   styleUrl: './dialog-pieza.css',
