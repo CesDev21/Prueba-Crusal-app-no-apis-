@@ -69,7 +69,7 @@ input[matInput]::placeholder {
   box-shadow: #3b3f42;
   position: relative;
   padding: 0.3rem;
-  line-height: 1;
+  line-height: 1.5;
   box-sizing: border-box;
 }
 
@@ -78,7 +78,9 @@ input[matInput]::placeholder {
   font-weight: 400;
   color: #474747;
   margin-top: 0rem;
-  text-align: center;
+  text-align: flex;
+  justify-content: flex-start;
+  margin-left: -4rem;
 }
 
 .nombre-prenda {
@@ -90,7 +92,8 @@ input[matInput]::placeholder {
 }
 
 .pieza-container .custom-input {
-  width: 80rem;
+  width: 14rem;
+  margin-left: 1rem;
   max-width: 100%;
   border: 1px solid #b4b4b462;
   border-radius: 2rem;
@@ -111,7 +114,7 @@ input[matInput]::placeholder {
 .pieza-container::after {
   content: attr(data-nombre);
   position: absolute;
-  top: -0.9rem;
+  top: -1.1rem;
   left: 22%;
   transform: translateX(-50%);
   background-color: #F7FAF9;
@@ -227,3 +230,17 @@ button[color="primary"]:hover {
   background: #1565c0;
 }
 
+/* ===================================================================================== */
+
+.ok-button {
+  background-color: var(--Crusal-Azul-Cyan);
+  color: var(--Crusal-Letra-Oscuro);
+  transition: background-color 0.3s ease, opacity 0.3s ease;
+
+  &:disabled {
+    background-color: #b0b0b0; /* gris apagado */
+    color: #ffffff;
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+}

@@ -61,7 +61,17 @@ export class DialogPieza {
     }
   }
 
-  ImprimirClick(): void {
+  /* Habilitar boton Ok en caso de el input este lleno, caso contrario se prohibira */
+  onCantidadChange(value: any) {
+    this.cantidad = Number(value);
+    console.log('Cantidad ingresada:', this.cantidad);
+  }
+
+  get isCantidadValida(): boolean {
+    return this.cantidad !== null && this.cantidad > 0;
+  }
+
+  AlertaSwal(): void {
     Swal.fire({
       title: '¿Deseas Imprimir Boleta?',
       icon: 'question',
@@ -74,12 +84,12 @@ export class DialogPieza {
         cancelButton: 'btn-cancelar'
       },
       buttonsStyling: false
-      }).then(result => {
-        if (result.isConfirmed) {
-          localStorage.removeItem('isLoggedIn'); // Limpia sesión si usas esta lógica
-          //this.router.navigate(['/auth/login']);
-        }
-      });
+    }).then(result => {
+      if (result.isConfirmed) {
+        localStorage.removeItem('isLoggedIn'); // Limpia sesión si usas esta lógica
+        //this.router.navigate(['/auth/login']);
+      }
+    });
 
   }
 }
