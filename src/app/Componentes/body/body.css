@@ -428,7 +428,8 @@
   margin-top: 1rem;
   color: #477474;
   line-height: 1.5;
-  margin-left: 1rem;
+  max-width: 100%;
+  justify-content: center;
   font-size: clamp(0.8rem, 1vw, 0.2rem);
   align-self: flex-start;
 }
@@ -1120,18 +1121,19 @@
     height: 250px;
   }
 
-  .detalle-info {
+  .detalle-info {   /* bomberman */
     font-size: 1rem;
     line-height: 1.2;
-    margin-top: 0rem;
+    margin-top: -0.7rem;
   }
 
-  .detalle-info h2 {
-    font-size: 1.1rem;
+  .detalle-left-title{
+    margin-left: 2.8rem;
   }
 
   .detalle-info p {
     font-size: 1rem;
+    margin-left: 2.5rem;
   }
 
   /* ===== Boton detalle ============== */

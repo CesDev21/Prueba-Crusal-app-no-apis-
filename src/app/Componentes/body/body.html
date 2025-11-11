@@ -8,10 +8,10 @@
     <mat-card *ngFor="let prenda of filteredPrendas" class="card" appearance="outlined">
       <img mat-card-image src="AAPW22-09B.png" alt="{{ prenda.desc }}" class="card-image">
       <mat-card-content>
-        <h3 class="card-title">{{ prenda.op }}</h3>
-        <p><strong>Programador:</strong> {{ prenda.nom | titlecase}} </p>
-        <p><strong>Tejido:</strong> {{ prenda.maquina }}</p>
-        <p><strong>Titulo:</strong> {{ prenda.desc }}</p>
+        <h3 class="card-title">{{ prenda.mod }}</h3>
+        <p><strong>Programador:</strong> {{ prenda.prog | titlecase}} </p>
+        <p><strong>Tejido:</strong> {{ prenda.tej }}</p>
+        <p><strong>Titulo:</strong> {{ prenda.tit }}</p>
       </mat-card-content>
       <mat-card-actions align="end">
         <button mat-raised-button color="primary" class="card-button" (click)="verDetalles(prenda)">
@@ -29,11 +29,11 @@
       </div>
 
       <div class="detalle-info">
-        <h3>{{ selectedPrenda.mod }}</h3>
-        <p><strong>Programador:</strong> {{ selectedPrenda.nom }}</p>
-        <p><strong>Tejido:</strong> {{ selectedPrenda.maquina }}</p>
+        <h3 class="detalle-left-title">{{ selectedPrenda.mod }}</h3>
+        <p><strong>Programador:</strong> {{ selectedPrenda.prog }}</p>
+        <p><strong>Tejido:</strong> {{ selectedPrenda.tej }}</p>
         <p><strong>Titulo:</strong> {{ selectedPrenda.tit }}</p>
-        <p><strong>Color: </strong>{{ selectedPrenda.col }}</p>
+        <p><strong>Color:</strong> {{ selectedPrenda.col }}</p>
       </div>
     </div>
 

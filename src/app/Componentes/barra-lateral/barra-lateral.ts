@@ -31,6 +31,7 @@ export class BarraLateral{
     console.log('Evento emitido');          /* Console log */ 
   }
 
+  /*
   cargarDatos() {
     const url = 'https://192.168.2.119:8080/api/turno/All';
     console.log('Llamada a la API:', url);
@@ -57,5 +58,5 @@ export class BarraLateral{
         console.error('Error fetching turno All for sidebar:', err);
       }
     });
-  }
+  }*/
 }
