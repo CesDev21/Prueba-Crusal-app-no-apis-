@@ -21,6 +21,7 @@ export class DialogPieza {
   cantidad: number | null = null;
   nombre: string = '';
   maxPiezas: number = 0;
+  mostrarErrorMaximo: boolean = false;
 
   constructor(
     public dialogRef: MatDialogRef<DialogPieza>,
@@ -48,23 +49,28 @@ export class DialogPieza {
 
   onKeyPress(event: KeyboardEvent) {
     const input = event.key;
-    // Solo permitir números
     if (!/^[0-9]$/.test(input)) {
       event.preventDefault();
       return;
     }
-    // Prever el valor resultante si se agrega el nuevo dígito
+
     const nextValue = Number(`${this.cantidad ?? ''}${input}`);
-    // Si supera el máximo permitido, no dejar escribir más
+
     if (nextValue > this.maxPiezas) {
       event.preventDefault();
+      this.mostrarErrorMaximo = true; // activamos mensaje
+      return;
     }
+
+    this.mostrarErrorMaximo = false; // ocultamos si está dentro del límite
   }
 
   /* Habilitar boton Ok en caso de el input este lleno, caso contrario se prohibira */
   onCantidadChange(value: any) {
     this.cantidad = Number(value);
     console.log('Cantidad ingresada:', this.cantidad);
+
+    this.mostrarErrorMaximo = this.cantidad > this.maxPiezas;
   }
 
   get isCantidadValida(): boolean {
