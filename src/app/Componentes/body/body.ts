@@ -50,7 +50,7 @@ export class Body {
   }*/
 
 
-  constructor(private dialog: MatDialog) {
+  constructor(private http: HttpClient, private cd: ChangeDetectorRef, private dialog: MatDialog) {
     this.dataList = [
       { idmod: '001', op: 'A01', maq: '930', desc: 'Prenda Azul' },
       { idmod: '002', op: 'B02', maq: '502', desc: 'Prenda Roja' },
@@ -175,9 +175,9 @@ export class Body {
       });
   }*/
 
-  /*
+
   ObtenerDespachos(idmod: string, op: string) {
-    const url = `https://192.168.2.119:8080/api/trproduction/despachos?idmod=${idmod}&op=${op}`;
+    const url = `https://192.168.2.119:8080/api/despacho/App?idmod=${idmod}&op=${op}`;
     this.http.get<any[]>(url).subscribe({
       next: (result) => {
         console.log('Despachos recibidos:', result);
@@ -187,6 +187,7 @@ export class Body {
     });
   }
 
+  /*
   ObtenerPiezas(iddh: string, idmod: string, tval: string) {
     const url = `https://192.168.2.119:8080/api/trproduction/piezas?iddh=${iddh}&idmod=${idmod}&tval=${tval}`;
     this.http.get<any[]>(url).subscribe({

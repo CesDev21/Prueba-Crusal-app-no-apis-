@@ -67,13 +67,19 @@ export class DialogPieza {
       icon: 'question',
       showCancelButton: true,
       confirmButtonText: 'Sí, Imprimir!',
-      cancelButtonText: 'Cancelar'
-    }).then(result => {
-      if (result.isConfirmed) {
-        localStorage.removeItem('isLoggedIn'); // Limpia sesión si usas esta lógica
-        //this.router.navigate(['/auth/login']);
-      }
-    });
+      cancelButtonText: 'Cancelar',
+      customClass: {
+        popup: 'swal-popup',
+        confirmButton: 'btn-confirmar',
+        cancelButton: 'btn-cancelar'
+      },
+      buttonsStyling: false
+      }).then(result => {
+        if (result.isConfirmed) {
+          localStorage.removeItem('isLoggedIn'); // Limpia sesión si usas esta lógica
+          //this.router.navigate(['/auth/login']);
+        }
+      });
 
   }
 }

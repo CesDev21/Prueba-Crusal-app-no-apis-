@@ -8,3 +8,57 @@ body {
     margin: 0;
     font-family: Roboto, "Helvetica Neue", sans-serif;
 }
+
+:root {
+  --Crusal-Logo-Horizontal: #00C0FF;
+  --Crusal-Gris-Oscuro: #474747;
+  --Crusal-Azul-Cyan: #3ABCED;
+
+  --Crusal-Verde-Esmeralda: #00C853;
+  --Crusal-Verde-Esmeralda-Hover: #239132;
+
+  --Crusal-Letra: #454545;
+  --Crusal-Letra-Oscuro: #EEEEEE;
+}
+
+  /* ==============================================   ESTILOS DEL SWAL-ALERT, MODAL DE CONFIRMACION ==================================================== */ 
+
+.btn-confirmar, .btn-cancelar {
+  border-radius: 2rem;     
+  padding: 0.6rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  width: auto;
+  height: auto;
+  border: none;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+/* Botón confirmar */
+.btn-confirmar {
+  background-color: var(--Crusal-Azul-Cyan); 
+  color: white;
+  margin-right: 1rem;
+}
+
+.btn-confirmar:hover {
+  background-color: #2563aa;
+}
+
+/* Botón cancelar */
+.btn-cancelar {
+  background-color: #e90c0c;
+  color: var(--Crusal-Letra-Oscuro);
+  margin-left:  1rem;
+}
+
+.btn-cancelar:hover {
+  background-color: #bb1c1c;
+}
+
+.swal-popup {
+  border-radius: 2rem !important;
+  padding: 1rem 0.2rem;
+}
