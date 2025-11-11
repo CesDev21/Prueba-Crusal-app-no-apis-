@@ -249,13 +249,34 @@ button[color="primary"]:hover {
 /* ======================================================================================= */
 
 .mensaje-error {
-  color: #e53935;
+  color: var(--Crusal-Letra);
   font-size: 12px;
-  margin-top: 4px;
-  display: block;
   font-weight: 500;
+  overflow: hidden;
+  margin-top: 4px;
+  transform-origin: top;
   margin-left: -5rem;
-  animation: slideDown 0.25s ease-out;
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(-5px);
+  transition:
+    max-height 0.3s ease,
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+/* Aparece: slideDown */
+.mensaje-error.show {
+  max-height: 50px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Desaparece: slideUp */
+.mensaje-error.hide {
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(-5px);
 }
 
 @keyframes slideDown {
