@@ -45,136 +45,136 @@ export class Body {
   activeRightButton: number = -1;
   abrirModal: Boolean = false;
 
-  /*
+/*
   constructor(private http: HttpClient, private cd: ChangeDetectorRef, private dialog: MatDialog) {
   }*/
 
 
-  constructor(private http: HttpClient, private cd: ChangeDetectorRef, private dialog: MatDialog) {
-    this.dataList = [
-      { idmod: '001', op: 'A01', maq: '930', desc: 'Prenda Azul' },
-      { idmod: '002', op: 'B02', maq: '502', desc: 'Prenda Roja' },
-      { idmod: '003', op: 'C03', maq: '933HP', desc: 'Prenda Verde' },
-      { idmod: '004', op: 'D04', maq: '930', desc: 'Prenda Amarilla' },
-      { idmod: '005', op: 'E05', maq: '502', desc: 'Prenda Negra' },
-      { idmod: '006', op: 'F06', maq: '933HP', desc: 'Prenda Blanca' },
-      { idmod: '007', op: 'G07', maq: '930', desc: 'Prenda Celeste' },
-      { idmod: '008', op: 'H08', maq: '502', desc: 'Prenda Rosa' },
-      { idmod: '009', op: 'I09', maq: '933HP', desc: 'Prenda Naranja' },
-      { idmod: '010', op: 'J10', maq: '930', desc: 'Prenda Lila' },
-      { idmod: '011', op: 'K11', maq: '502', desc: 'Prenda Marrón' },
-      { idmod: '012', op: 'L12', maq: '933HP', desc: 'Prenda Gris' }
-    ];
-
-    this.despachosList = [
-      { idmod: '001', op: '741', t1: 3, t2: 17, t3: 28, t4: 9, t5: 2, t6: 12 },
-      { idmod: '001', op: '147', t1: 12, t2: 8, t3: 24, t4: 5 },
-      { idmod: '001', op: '852', t1: 6, t2: 21, t3: 2, t4: 19, t5: 30, t6: 11, t7: 7, t8: 26, t9: 10, t10: 23, t11: 8 },
-      { idmod: '001', op: '258', t1: 26, t2: 9, t3: 4 },
-      { idmod: '001', op: '963', t1: 18, t2: 1, t3: 29, t4: 22, t5: 10 },
-      { idmod: '001', op: '369', t1: 13, t2: 25, t3: 7, t4: 16, t5: 3, t6: 20 },
-
-
-      { idmod: '002', op: 'B02', t1: 0, t2: 8, t3: 3 },
-      { idmod: '003', op: 'C03', t1: 2, t2: 0, t3: 6 },
-    ];
-
-    this.piezasListAll = [
-      {
-        idmod: '001', op: '741', tval: 't1', piezas: [
-          { nombre: 'P1', cantidad: 10 },
-          { nombre: 'P2', cantidad: 5 },
-          { nombre: 'P3', cantidad: 2 },
-          { nombre: 'P4', cantidad: 12 },
-          { nombre: 'P5', cantidad: 7 },
-          { nombre: 'P6', cantidad: 9 },
-          { nombre: 'P7', cantidad: 15 },
-          { nombre: 'P8', cantidad: 3 },
-          { nombre: 'P9', cantidad: 11 },
-          { nombre: 'P10', cantidad: 8 },
-          { nombre: 'P11', cantidad: 6 },
-          { nombre: 'P12', cantidad: 13 },
-          { nombre: 'P13', cantidad: 4 },
-          { nombre: 'P14', cantidad: 16 },
-          { nombre: 'P15', cantidad: 14 },
-          { nombre: 'P16', cantidad: 1 },
-        ]
-      },
-      {
-        idmod: '001', op: '741', tval: 't2', piezas: [
-          { nombre: 'P1', cantidad: 4 },
-          { nombre: 'P2', cantidad: 9 },
-          { nombre: 'P3', cantidad: 11 },
-          { nombre: 'P4', cantidad: 6 },
-          { nombre: 'P5', cantidad: 15 },
-          { nombre: 'P6', cantidad: 3 },
-        ]
-      },
-      {
-        idmod: '001', op: '852', tval: 't6', piezas: [
-          { nombre: 'P1', cantidad: 8 },
-          { nombre: 'P2', cantidad: 14 },
-          { nombre: 'P3', cantidad: 6 },
-          { nombre: 'P4', cantidad: 2 },
-          { nombre: 'P5', cantidad: 10 },
-          { nombre: 'P6', cantidad: 12 },
-          { nombre: 'P7', cantidad: 9 },
-          { nombre: 'P8', cantidad: 3 },
-          { nombre: 'P9', cantidad: 11 },
-          { nombre: 'P10', cantidad: 8 },
-          { nombre: 'P11', cantidad: 6 },
-          { nombre: 'P12', cantidad: 13 },
-          { nombre: 'P13', cantidad: 4 },
-          { nombre: 'P14', cantidad: 16 },
-          { nombre: 'P15', cantidad: 14 },
-          { nombre: 'P16', cantidad: 1 },
-        ]
-      },
-      {
-        idmod: '001', op: '369', tval: 't3', piezas: [
-          { nombre: 'P1', cantidad: 7 },
-          { nombre: 'P2', cantidad: 8 },
-          { nombre: 'P3', cantidad: 4 },
-          { nombre: 'P4', cantidad: 9 },
-          { nombre: 'P5', cantidad: 5 },
-          { nombre: 'P6', cantidad: 3 },
-          { nombre: 'P7', cantidad: 11 },
-          { nombre: 'P8', cantidad: 6 },
-        ]
-      },
-    ];
-
-    this.botonesExtra = Array.from({ length: 11 }, (_, i) => i + 1);
-
-    if (this.maquina) {
-      this.filtrarPorMaquina(this.maquina);
-    } else {
-      this.filteredPrendas = this.dataList;
+    constructor(private http: HttpClient, private cd: ChangeDetectorRef, private dialog: MatDialog) {
+      this.dataList = [
+        { idmod: '001', op: 'A01', maq: '930', desc: 'Prenda Azul' },
+        { idmod: '002', op: 'B02', maq: '502', desc: 'Prenda Roja' },
+        { idmod: '003', op: 'C03', maq: '933HP', desc: 'Prenda Verde' },
+        { idmod: '004', op: 'D04', maq: '930', desc: 'Prenda Amarilla' },
+        { idmod: '005', op: 'E05', maq: '502', desc: 'Prenda Negra' },
+        { idmod: '006', op: 'F06', maq: '933HP', desc: 'Prenda Blanca' },
+        { idmod: '007', op: 'G07', maq: '930', desc: 'Prenda Celeste' },
+        { idmod: '008', op: 'H08', maq: '502', desc: 'Prenda Rosa' },
+        { idmod: '009', op: 'I09', maq: '933HP', desc: 'Prenda Naranja' },
+        { idmod: '010', op: 'J10', maq: '930', desc: 'Prenda Lila' },
+        { idmod: '011', op: 'K11', maq: '502', desc: 'Prenda Marrón' },
+        { idmod: '012', op: 'L12', maq: '933HP', desc: 'Prenda Gris' }
+      ];
+  
+      this.despachosList = [
+        { idmod: '001', op: '741', t1: 3, t2: 17, t3: 28, t4: 9, t5: 2, t6: 12 },
+        { idmod: '001', op: '147', t1: 12, t2: 8, t3: 24, t4: 5 },
+        { idmod: '001', op: '852', t1: 6, t2: 21, t3: 2, t4: 19, t5: 30, t6: 11, t7: 7, t8: 26, t9: 10, t10: 23, t11: 8 },
+        { idmod: '001', op: '258', t1: 26, t2: 9, t3: 4 },
+        { idmod: '001', op: '963', t1: 18, t2: 1, t3: 29, t4: 22, t5: 10 },
+        { idmod: '001', op: '369', t1: 13, t2: 25, t3: 7, t4: 16, t5: 3, t6: 20 },
+  
+  
+        { idmod: '002', op: 'B02', t1: 0, t2: 8, t3: 3 },
+        { idmod: '003', op: 'C03', t1: 2, t2: 0, t3: 6 },
+      ];
+  
+      this.piezasListAll = [
+        {
+          idmod: '001', op: '741', tval: 't1', piezas: [
+            { nombre: 'P1', cantidad: 10 },
+            { nombre: 'P2', cantidad: 5 },
+            { nombre: 'P3', cantidad: 2 },
+            { nombre: 'P4', cantidad: 12 },
+            { nombre: 'P5', cantidad: 7 },
+            { nombre: 'P6', cantidad: 9 },
+            { nombre: 'P7', cantidad: 15 },
+            { nombre: 'P8', cantidad: 3 },
+            { nombre: 'P9', cantidad: 11 },
+            { nombre: 'P10', cantidad: 8 },
+            { nombre: 'P11', cantidad: 6 },
+            { nombre: 'P12', cantidad: 13 },
+            { nombre: 'P13', cantidad: 4 },
+            { nombre: 'P14', cantidad: 16 },
+            { nombre: 'P15', cantidad: 14 },
+            { nombre: 'P16', cantidad: 1 },
+          ]
+        },
+        {
+          idmod: '001', op: '741', tval: 't2', piezas: [
+            { nombre: 'P1', cantidad: 4 },
+            { nombre: 'P2', cantidad: 9 },
+            { nombre: 'P3', cantidad: 11 },
+            { nombre: 'P4', cantidad: 6 },
+            { nombre: 'P5', cantidad: 15 },
+            { nombre: 'P6', cantidad: 3 },
+          ]
+        },
+        {
+          idmod: '001', op: '852', tval: 't6', piezas: [
+            { nombre: 'P1', cantidad: 8 },
+            { nombre: 'P2', cantidad: 14 },
+            { nombre: 'P3', cantidad: 6 },
+            { nombre: 'P4', cantidad: 2 },
+            { nombre: 'P5', cantidad: 10 },
+            { nombre: 'P6', cantidad: 12 },
+            { nombre: 'P7', cantidad: 9 },
+            { nombre: 'P8', cantidad: 3 },
+            { nombre: 'P9', cantidad: 11 },
+            { nombre: 'P10', cantidad: 8 },
+            { nombre: 'P11', cantidad: 6 },
+            { nombre: 'P12', cantidad: 13 },
+            { nombre: 'P13', cantidad: 4 },
+            { nombre: 'P14', cantidad: 16 },
+            { nombre: 'P15', cantidad: 14 },
+            { nombre: 'P16', cantidad: 1 },
+          ]
+        },
+        {
+          idmod: '001', op: '369', tval: 't3', piezas: [
+            { nombre: 'P1', cantidad: 7 },
+            { nombre: 'P2', cantidad: 8 },
+            { nombre: 'P3', cantidad: 4 },
+            { nombre: 'P4', cantidad: 9 },
+            { nombre: 'P5', cantidad: 5 },
+            { nombre: 'P6', cantidad: 3 },
+            { nombre: 'P7', cantidad: 11 },
+            { nombre: 'P8', cantidad: 6 },
+          ]
+        },
+      ];
+  
+      this.botonesExtra = Array.from({ length: 11 }, (_, i) => i + 1);
+  
+      if (this.maquina) {
+        this.filtrarPorMaquina(this.maquina);
+      } else {
+        this.filteredPrendas = this.dataList;
+      }
     }
-  }
 
 
 
   ngOnChanges(changes: SimpleChanges) {
     if (changes['maquina'] && this.maquina) {
-      /*this.ObtenerMaquina(this.maquina);*/
+      this.ObtenerMaquina(this.maquina);
     }
   }
 
 
   // ===== APIS ==============================================================================================
-  /*
+
   ObtenerMaquina(maq: string) {
     this.http.get<any[]>(`https://192.168.2.119:8080/api/turno/All`)
       .subscribe({
         next: (result) => {
+          //console.log("Datos recibidos de la API:", result); // <-- agrega esto
           this.dataList = result;
           this.filtrarPorMaquina(maq);
         },
         error: (err) => console.error("Error al obtener los datos:", err)
       });
-  }*/
-
+  }
 
   ObtenerDespachos(idmod: string, op: string) {
     const url = `https://192.168.2.119:8080/api/despacho/App?idmod=${idmod}&op=${op}`;
@@ -236,11 +236,20 @@ export class Body {
 
 
   filtrarPorMaquina(tipo: string) {
-    this.filteredPrendas = this.dataList.filter(item =>
-      item.maq?.toString().toLowerCase().includes(tipo.toLowerCase())
-    );
+    //console.log("Filtrando por máquina:", tipo);
+    //console.log("Datos completos:", this.dataList);
+
+    this.filteredPrendas = this.dataList.filter(item => {
+      const itemMaq = item.maquina?.toString().toLowerCase(); 
+      const tipoLower = tipo.toLowerCase();
+      const match = itemMaq === tipoLower;
+      //console.log(`Comparando item.maquina=${itemMaq} con tipo=${tipoLower} => ${match}`);
+      return match;
+    });
     this.cerrarDetalles();
+    //console.log("Prendas filtradas:", this.filteredPrendas);
   }
+
 
   seleccionarTalla(talla: any, index: number) {
     this.activeExtraButton = index;
@@ -328,7 +337,7 @@ export class Body {
     const talla = this.activeExtraButton !== -1 ? this.tallasList[this.activeExtraButton] : null;
     const dialogRef = this.dialog.open(DialogPieza, {
       width: 'auto',
-      height: 'auto', 
+      height: 'auto',
       maxWidth: '90vw',
       data: {
         nombre: pieza.nombre,
