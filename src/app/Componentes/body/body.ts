@@ -331,7 +331,7 @@ export class Body {
       maxWidth: '90vw',
       data: {
         nombre: pieza.nombre,
-        pieza,
+        cantidad: pieza.cantidad,
       }
     });
 

@@ -6,7 +6,7 @@ import { MatFormFieldModule, } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { FormsModule } from '@angular/forms';
-import { CodigoBarras } from '../codigo-barras/codigo-barras';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-dialog-pieza',
@@ -15,16 +15,19 @@ import { CodigoBarras } from '../codigo-barras/codigo-barras';
   templateUrl: './dialog-pieza.html',
   styleUrl: './dialog-pieza.css',
 })
+
 export class DialogPieza {
   horas: number = 0;
   cantidad: number | null = null;
   nombre: string = '';
+  maxPiezas: number = 0;
 
   constructor(
     public dialogRef: MatDialogRef<DialogPieza>,
     @Inject(MAT_DIALOG_DATA) public data: any
   ) {
     this.nombre = data?.nombre || ''; // Asegúrate de que `data.nombre` contiene el valor esperado
+    this.maxPiezas = data?.cantidad || 0;
   }
 
   guardar() {
@@ -43,12 +46,34 @@ export class DialogPieza {
     }
   }
 
-  limitDigits(event: any) {
-    const value = event.target.value;
-    if (value.length > 2) {
-      event.target.value = value.slice(0, 2);
-      this.cantidad = Number(event.target.value);
+  onKeyPress(event: KeyboardEvent) {
+    const input = event.key;
+    // Solo permitir números
+    if (!/^[0-9]$/.test(input)) {
+      event.preventDefault();
+      return;
+    }
+    // Prever el valor resultante si se agrega el nuevo dígito
+    const nextValue = Number(`${this.cantidad ?? ''}${input}`);
+    // Si supera el máximo permitido, no dejar escribir más
+    if (nextValue > this.maxPiezas) {
+      event.preventDefault();
     }
   }
 
+  ImprimirClick(): void {
+    Swal.fire({
+      title: '¿Deseas Imprimir Boleta?',
+      icon: 'question',
+      showCancelButton: true,
+      confirmButtonText: 'Sí, Imprimir!',
+      cancelButtonText: 'Cancelar'
+    }).then(result => {
+      if (result.isConfirmed) {
+        localStorage.removeItem('isLoggedIn'); // Limpia sesión si usas esta lógica
+        //this.router.navigate(['/auth/login']);
+      }
+    });
+
+  }
 }

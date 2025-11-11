@@ -24,7 +24,7 @@
   width: 12rem;
   height: calc(2.5rem + 1vw);
   /* Altura escalable */
-  color: #454545;
+  color: #474747;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -74,7 +74,7 @@
 .user-icon {
   font-size: calc(5rem + 5vw);
   /* tamaño escalable */
-  color: #454545;
+  color: #474747;
   display: block;
   line-height: 1;
   height: auto;
@@ -101,7 +101,7 @@
   font-family: 'Roboto', sans-serif;
   font-size: calc(1rem + 0.4vw);
   font-weight: 500;
-  color: #454545;
+  color: #474747;
   padding: 1rem 0;
   background-color: #ffffff;
 }
