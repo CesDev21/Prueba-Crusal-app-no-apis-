@@ -53,18 +53,18 @@ export class Body {
 
   constructor(private http: HttpClient, private cd: ChangeDetectorRef, private dialog: MatDialog) {
     this.dataList = [
-      { idmod: '001', op: 'A01', maq: '930', desc: 'Prenda Azul' },
-      { idmod: '002', op: 'B02', maq: '502', desc: 'Prenda Roja' },
-      { idmod: '003', op: 'C03', maq: '933HP', desc: 'Prenda Verde' },
-      { idmod: '004', op: 'D04', maq: '930', desc: 'Prenda Amarilla' },
-      { idmod: '005', op: 'E05', maq: '502', desc: 'Prenda Negra' },
-      { idmod: '006', op: 'F06', maq: '933HP', desc: 'Prenda Blanca' },
-      { idmod: '007', op: 'G07', maq: '930', desc: 'Prenda Celeste' },
-      { idmod: '008', op: 'H08', maq: '502', desc: 'Prenda Rosa' },
-      { idmod: '009', op: 'I09', maq: '933HP', desc: 'Prenda Naranja' },
-      { idmod: '010', op: 'J10', maq: '930', desc: 'Prenda Lila' },
-      { idmod: '011', op: 'K11', maq: '502', desc: 'Prenda Marrón' },
-      { idmod: '012', op: 'L12', maq: '933HP', desc: 'Prenda Gris' }
+      { idmod: '001', op: 'A01', maq: '930', desc: 'Prenda Azul', mod: 'Estilo Marino' },
+      { idmod: '002', op: 'B02', maq: '502', desc: 'Prenda Roja', mod: 'Pasión Escarlata' },
+      { idmod: '003', op: 'C03', maq: '933HP', desc: 'Prenda Verde', mod: 'Bosque Vivo' },
+      { idmod: '004', op: 'D04', maq: '930', desc: 'Prenda Amarilla', mod: 'Sol Dorado' },
+      { idmod: '005', op: 'E05', maq: '502', desc: 'Prenda Negra', mod: 'Noche Eterna' },
+      { idmod: '006', op: 'F06', maq: '933HP', desc: 'Prenda Blanca', mod: 'Invierno Puro' },
+      { idmod: '007', op: 'G07', maq: '930', desc: 'Prenda Celeste', mod: 'Cielo Claro' },
+      { idmod: '008', op: 'H08', maq: '502', desc: 'Prenda Rosa', mod: 'Sueño Floral' },
+      { idmod: '009', op: 'I09', maq: '933HP', desc: 'Prenda Naranja', mod: 'Atardecer Cálido' },
+      { idmod: '010', op: 'J10', maq: '930', desc: 'Prenda Lila', mod: 'Bruma Violeta' },
+      { idmod: '011', op: 'K11', maq: '502', desc: 'Prenda Marrón', mod: 'Tierra Noble' },
+      { idmod: '012', op: 'L12', maq: '933HP', desc: 'Prenda Gris', mod: 'Acero Urbano' }
     ];
 
     this.despachosList = [
