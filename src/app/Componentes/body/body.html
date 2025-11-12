@@ -10,7 +10,7 @@
       <mat-card-content>
         <h3 class="card-title">{{ prenda.mod }}</h3>
         <p><strong>Programador:</strong> {{ prenda.prog | titlecase}} </p>
-        <p><strong>Tejido:</strong> {{ prenda.tej }}</p>
+        <p><strong>Tejido:</strong> {{ prenda.tej | titlecase }}</p>
         <p><strong>Titulo:</strong> {{ prenda.tit }}</p>
       </mat-card-content>
       <mat-card-actions align="end">
@@ -28,12 +28,11 @@
         <img [src]="'AAPW22-09B.png'" alt="{{ selectedPrenda.mod }}" class="card-image-large" />
       </div>
 
-      <h3 class="detalle-left-title">{{ selectedPrenda.mod }}</h3>
+      <h3 class="detalle-left-title">{{ selectedPrenda.mod}}</h3>
       <div class="detalle-info">
-        <p><strong>Programador:</strong> {{ selectedPrenda.prog }}</p>
-        <p><strong>Tejido:</strong> {{ selectedPrenda.tej }}</p>
+        <p><strong>Programador:</strong> {{ selectedPrenda.prog | titlecase }}</p>
+        <p><strong>Tejido:</strong> {{ selectedPrenda.tej | titlecase }}</p>
         <p><strong>Titulo:</strong> {{ selectedPrenda.tit }}</p>
-        <p><strong>Color:</strong> {{ selectedPrenda.col }}</p>
       </div>
     </div>
 
@@ -43,7 +42,7 @@
         <!-- Botón principal -->
         <button mat-raised-button class="detalle-button" [class.active]="botonSeleccionado === i"
           (click)="seleccionarDespacho(despacho, i)">
-          {{ despacho.op }}
+          {{ despacho.desp }}
           <span class="arrow" *ngIf="botonSeleccionado === i">➔</span>
         </button>
       </div>

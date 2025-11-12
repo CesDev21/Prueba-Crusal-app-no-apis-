@@ -46,11 +46,11 @@ export class Body {
   abrirModal: Boolean = false;
 
   /*
-    constructor(private http: HttpClient, private cd: ChangeDetectorRef, private dialog: MatDialog) {
-    }
-    */
+  constructor(private http: HttpClient, private cd: ChangeDetectorRef, private dialog: MatDialog) {
+  }
+  */
 
-
+  
   constructor(private http: HttpClient, private cd: ChangeDetectorRef, private dialog: MatDialog) {
     this.dataList = [
       { idmod: '001', op: 'A01', maq: '930', desc: 'Prenda Azul', mod: 'Estilo Marino', prog: 'Yackie Charles' },
@@ -154,14 +154,11 @@ export class Body {
     }
   }
 
-
-
   ngOnChanges(changes: SimpleChanges) {
     if (changes['maquina'] && this.maquina) {
       this.ObtenerMaquina(this.maquina);
     }
   }
-
 
   // ===== APIS ==============================================================================================
 
@@ -179,16 +176,22 @@ export class Body {
     });
   }
 
+  // Descomentar tambien la api obtener despacho
+
+  /* 
   ObtenerDespachos(idmod: string, op: string) {
+    // Punto de control: preparación de llamada
     const url = `https://192.168.2.119:8080/api/despacho/App?idmod=${idmod}&op=${op}`;
+
     this.http.get<any[]>(url).subscribe({
       next: (result) => {
-        console.log('Despachos recibidos:', result);
         this.despachosList = result;
       },
-      error: (err) => console.error('Error al obtener despachos:', err),
+      error: (err) => {
+        console.error('[ObtenerDespachos] Error al obtener despachos:', err);
+      },
     });
-  }
+  }*/
 
   /*
   ObtenerPiezas(iddh: string, idmod: string, tval: string) {
@@ -217,11 +220,12 @@ export class Body {
   }
 
   seleccionarDespacho(despacho: any, index: number) {
-    // Si se vuelve a hacer clic en el mismo despacho seleccionado
     if (this.botonSeleccionado === index) {
+      // Punto de control: despacho repetido, se resetea
+      
       this.botonSeleccionado = null;
       this.mostrarBotonesExtra = false;
-      this.mostrarBotones16 = false; // también cierra los botones 16
+      this.mostrarBotones16 = false;
       this.tallasList = [];
       this.piezasList = [];
       this.activeExtraButton = -1;
@@ -229,7 +233,6 @@ export class Body {
       return;
     }
 
-    // Si es un despacho nuevo, procede normalmente
     const tempTallas: { cantidad: number; columnas: string }[] = [];
     for (let i = 1; i <= 11; i++) {
       const col = `t${i}`;
@@ -242,7 +245,7 @@ export class Body {
     this.tallasList = tempTallas;
     this.botonSeleccionado = index;
     this.mostrarBotonesExtra = tempTallas.length > 0;
-    this.mostrarBotones16 = false; // resetea botones 16
+    this.mostrarBotones16 = false;
     this.activeExtraButton = -1;
     this.piezasList = [];
     this.activePiezaButton = -1;
@@ -284,17 +287,21 @@ export class Body {
 
   // ===== Body Detalles =================================================================================================
 
+  
   verDetalles(prenda: any) {
+    console.log('[verDetalles] Prenda seleccionada:', prenda);
     this.selectedPrenda = prenda;
     this.mostrarBotonesExtra = false;
     this.mostrarBotones16 = false;
-    this.despachosList = this.despachosList.filter(d => d.idmod === prenda.idmod); //datos falsos
+
+    // Punto de control: filtrando despachos (modo local o temporal)
+    this.despachosList = this.despachosList.filter(d => d.idmod === prenda.idmod);
+
     if (prenda.idmod && prenda.op) {
-      if (prenda.idmod && prenda.op) {
-        /*this.ObtenerDespachos(prenda.idmod, prenda.op);*/
-      }
+      console.log('[verDetalles] Prenda válida, lista para solicitar despachos.');
+      //this.ObtenerDespachos(prenda.idmod, prenda.op); //Descomentar esta seccion para pbtener depsacho (prueba) 
     } else {
-      console.warn("La prenda seleccionada no contiene idmod u op:", prenda);
+      console.warn('[verDetalles] La prenda seleccionada no contiene idmod u op:', prenda);
     }
   }
 
