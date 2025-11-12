@@ -47,24 +47,23 @@ export class DialogPieza {
     }
   }
 
-  onInputChange(event: Event) {
-  const input = event.target as HTMLInputElement;
-  let value = input.value;
+  onKeyPress(event: KeyboardEvent) {
+    const input = event.key;
+    if (!/^[0-9]$/.test(input)) {
+      event.preventDefault();
+      return;
+    }
 
-  // Eliminar caracteres prohibidos
-  value = value.replace(/[^0-9]/g, ''); // solo números permitidos
+    const nextValue = Number(`${this.cantidad ?? ''}${input}`);
 
-  // Limitar máximo
-  if (Number(value) > this.maxPiezas) {
-    this.mostrarErrorMaximo = true;
-    value = this.maxPiezas.toString(); // opcional: forzar al máximo
-  } else {
-    this.mostrarErrorMaximo = false;
+    if (nextValue > this.maxPiezas) {
+      event.preventDefault();
+      this.mostrarErrorMaximo = true; // activamos mensaje
+      return;
+    }
+
+    this.mostrarErrorMaximo = false; // ocultamos si está dentro del límite
   }
-
-  // Actualizar ngModel
-  this.cantidad = Number(value);
-}
 
   /* Habilitar boton Ok en caso de el input este lleno, caso contrario se prohibira */
   onCantidadChange(value: any) {
