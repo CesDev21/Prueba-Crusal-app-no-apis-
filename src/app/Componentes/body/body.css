@@ -261,7 +261,7 @@
   .card-image {
     width: 220px;
     height: 185px;
-    object-fit: contain;
+    object-fit: contain; /* cesar */
     border-radius: 1.8rem;
     align-self: center;
   }
@@ -1116,9 +1116,10 @@
     padding: 1rem;
   }
 
-  .detalle-imagen img.card-image-large {
+  .detalle-imagen img.card-image-large { /* cesar */
     width: 265px;
     height: 250px;
+    object-fit: contain;
   }
 
   .detalle-info {   /* bomberman */

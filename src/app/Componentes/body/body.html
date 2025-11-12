@@ -6,7 +6,7 @@
       <div class="loader"></div>
     </div>
     <mat-card *ngFor="let prenda of filteredPrendas" class="card" appearance="outlined">
-      <img mat-card-image src="AAPW22-09B.png" alt="{{ prenda.desc }}" class="card-image">
+      <img mat-card-image src="NGRW25-01P.png" alt="{{ prenda.desc }}" class="card-image">
       <mat-card-content>
         <h3 class="card-title">{{ prenda.mod }}</h3>
         <p><strong>Programador:</strong> {{ prenda.prog | titlecase}} </p>
@@ -25,7 +25,7 @@
   <div class="detalle-container" *ngIf="selectedPrenda">
     <div class="detalle-left">
       <div class="detalle-imagen">
-        <img [src]="'AAPW22-09B.png'" alt="{{ selectedPrenda.mod }}" class="card-image-large" />
+        <img [src]="'NGRW25-01P.png'" alt="{{ selectedPrenda.mod }}" class="card-image-large" /> <!-- AAPW22-09B -->
       </div>
 
       <h3 class="detalle-left-title">{{ selectedPrenda.mod}}</h3>
@@ -58,7 +58,7 @@
     <div class="botones-abajo" *ngIf="piezasList.length > 0">
       <button *ngFor="let pieza of piezasList; let k = index" class="boton-abajo"
         [class.active]="k === activePiezaButton" (click)="abrirDialog(pieza)">
-        {{ pieza.nombre }}<br>({{ pieza.cantidad }})
+        {{ pieza.pieza }}<br>({{ pieza.cantidad }})
       </button>
     </div>
   </div>

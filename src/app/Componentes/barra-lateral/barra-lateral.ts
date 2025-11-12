@@ -4,6 +4,7 @@ import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 
+
 interface MenuItem {
   label: string;
   path: string;
@@ -29,16 +30,25 @@ export class BarraLateral implements OnInit {
   ngOnInit(): void {
     const url = 'https://192.168.2.119:8080/api/turno/All';
     console.log('Llamada a la API:', url);
+
     this.http.get<any[]>(url).subscribe({
       next: (res) => {
         console.log('API call successful. Response:', res);
-        const values = res.map(r => (r.maquina !== undefined && r.maquina !== null) ? r.maquina.toString() : '').filter(v => v);
+
+        // Cargar máquinas únicas
+        const values = res
+          .map(r => (r.maquina !== undefined && r.maquina !== null) ? r.maquina.toString() : '')
+          .filter(v => v);
         this.machines = Array.from(new Set(values));
         console.log('Máquinas cargadas:', this.machines);
-        if (res.length > 0 && res[0].nom) {
-          this.userName = res[0].nom;
+
+        // Extraer el nombre del programador
+        const programador = res.find(r => r.nom); // Filtra el primer objeto que tenga 'programador'
+        if (programador && programador.nom) {
+          this.userName = programador.nom;
+          console.log('Programador detectado:', this.userName);
         } else {
-          console.warn('Nombre no encontrado en la respuesta de la API.');
+          console.warn('Nombre del programador no encontrado en la respuesta de la API.');
         }
       },
       error: (err) => {
@@ -48,7 +58,13 @@ export class BarraLateral implements OnInit {
   }
 
   onClickMachine(machine: string) {
+  if (this.selectedMachine === machine) {
+    //console.log('[BarraLateral] Máquina seleccionada de nuevo, mostrando las cards...');
+    
+    this.machineSelected.emit('');
+  } else {
     this.selectedMachine = machine;
     this.machineSelected.emit(machine);
   }
+}
 }

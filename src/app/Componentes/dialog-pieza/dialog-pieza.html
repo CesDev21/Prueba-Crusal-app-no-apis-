@@ -24,9 +24,18 @@
 </mat-dialog-content>
 
 <mat-dialog-actions align="center">
-  <button mat-flat-button style="background-color: var(--Crusal-Azul-Cyan); color: var(--Crusal-Letra-Oscuro);"
-    (click)="AlertaSwal()" class="ok-button" [disabled]="!isCantidadValida">
+  <button
+    mat-flat-button
+    style="background-color: var(--Crusal-Azul-Cyan); color: var(--Crusal-Letra-Oscuro);"
+    (click)="AlertaSwal()"
+    class="ok-button"
+    [disabled]="!isCantidadValida">
     Ok
   </button>
+
   <button mat-stroked-button color="warn" mat-dialog-close>Cancelar</button>
 </mat-dialog-actions>
+
+<div class="barcode-container" *ngIf="mostrarCodigoBarras">
+  <canvas id="barcode"></canvas>
+</div>

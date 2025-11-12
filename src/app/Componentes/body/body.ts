@@ -30,7 +30,7 @@ export class Body {
   dataList: any[] = [];
 
   piezasListAll: any[] = [];
-  piezasList: { nombre: string; cantidad: number }[] = [];
+  piezasList: { pieza: string; cantidad: number }[] = [];
   activePiezaButton: number = -1;
 
   filteredPrendas: any[] = [];
@@ -45,12 +45,309 @@ export class Body {
   activeRightButton: number = -1;
   abrirModal: Boolean = false;
 
-  /*
   constructor(private http: HttpClient, private cd: ChangeDetectorRef, private dialog: MatDialog) {
   }
-  */
 
-  
+
+
+  ngOnChanges(changes: SimpleChanges) {
+    if (changes['maquina'] && this.maquina) {
+      this.ObtenerMaquina(this.maquina);
+    }
+    // Verifica si la máquina seleccionada está vacía (indicando que se hizo clic en la misma máquina)
+    if (changes['maquina'] && this.maquina === '') {
+      //console.log('[Body] Volver a las cards.');
+      this.resetCards();  // Reseteamos la vista de las cards.
+    }
+  }
+
+  resetCards() {
+    this.selectedPrenda = null;
+    this.despachosList = [];
+    this.tallasList = [];
+    this.botonSeleccionado = null;
+    this.mostrarBotonesExtra = false;
+    this.mostrarBotones16 = false;
+    this.piezasList = [];
+    this.mostrarBotones16 = false;
+    this.ObtenerMaquina(this.selectedMachine);
+  }
+
+  // ===== APIS ==============================================================================================
+
+  ObtenerMaquina(maq: string) {
+    const url = `https://192.168.2.119:8080/api/gantt/modelo?maq=${maq}`;
+    //console.log('Llamando a la API:', url);
+
+    this.http.get<any[]>(url).subscribe({
+      next: (result) => {
+        //console.log('Datos recibidos de la API:', result);
+        this.dataList = result;
+        this.filtrarPorMaquina(maq);
+      },
+      error: (err) => console.error('Error al obtener los datos:', err)
+    });
+  }
+
+  // Descomentar tambien la api obtener despacho
+
+  ObtenerDespachos(idmod: string, op: string) {
+    // Punto de control: preparación de llamada
+    const url = `https://192.168.2.119:8080/api/despacho/App?idmod=${idmod}&op=${op}`;
+
+    this.http.get<any[]>(url).subscribe({
+      next: (result) => {
+        this.despachosList = result;
+      },
+      error: (err) => {
+        console.error('[ObtenerDespachos] Error al obtener despachos:', err);
+      },
+    });
+  }
+
+  ObtenerTalla(tll: string) {
+  const url = `https://192.168.2.119:8080/api/talla/All`;
+  console.log('[ObtenerTalla] Preparando llamada HTTP:', url);
+
+  this.http.get<any[]>(url).subscribe({
+    next: (result) => {
+      if (!result || result.length === 0) {
+        console.warn('[ObtenerTalla] No se recibieron datos de tallas.');
+        return;
+      }
+
+      // Buscar la configuración según el tll del despacho (por ejemplo N1, M, etc.)
+      const tallaData = result.find(t => t.tll === tll);
+      if (!tallaData) {
+        console.warn(`[ObtenerTalla] No se encontró configuración de tallas para tll="${tll}".`);
+        return;
+      }
+
+      console.log('[ObtenerTalla] Talla encontrada para', tll, ':', tallaData);
+
+      // Mantenemos t.columnas = "t1", "t2", etc. (para la API)
+      // Agregamos "nombre" = valor legible para mostrar en pantalla
+      this.tallasList = this.tallasList.map(t => ({
+        ...t,
+        nombre: tallaData[t.columnas] || t.columnas, // "S/M" o "t3"
+        columnas: t.columnas // se mantiene igual, ej: "t3"
+      }));
+
+      console.log('[ObtenerTalla] tallasList actualizada (visible y técnica):', this.tallasList);
+    },
+    error: (err) => {
+      console.error('[ObtenerTalla] Error al obtener Tallas:', err);
+    },
+  });
+}
+
+
+  ObtenerPiezas(iddh: string, idmod: string, tval: string) {
+    const url = `https://192.168.2.119:8080/api/production/pieza?iddh=${iddh}&idmod=${idmod}&tval=${tval}`;
+    console.log('[ObtenerPiezas] URL a consumir:', url);
+
+    this.http.get<any[]>(url).subscribe({
+      next: (result) => {
+
+        // Guardamos la lista completa por si la necesitamos
+        this.piezasListAll = result;
+
+        // Mapear a la estructura { piezas, cantidad }
+        this.piezasList = result.map(p => {
+          const pieza = p.pieza || p.nombre || 'N/A';
+          const cantidad = p.cantidad || p.cnt || 0;
+          return { pieza, cantidad };
+        });
+
+        this.mostrarBotonesExtra = true;
+        this.activePiezaButton = -1;
+      },
+      error: (err) => console.error('[ObtenerPiezas] Error al obtener piezas:', err),
+    });
+  }
+
+
+  // ===== FUNCIONES =======================================================================================================
+
+  filtrarPorMaquina(tipo: string) {
+    const tipoStr = tipo.toString().trim().toLowerCase();
+    this.filteredPrendas = this.dataList.filter(item => {
+      const itemMaqStr = item.maq?.toString().trim().toLowerCase();
+      return itemMaqStr === tipoStr;
+    });
+    this.cerrarDetalles();
+    //console.log('Prendas filtradas:', this.filteredPrendas);
+  }
+
+  seleccionarDespacho(despacho: any, index: number) {
+    if (this.botonSeleccionado === index) {
+      // Punto de control: despacho repetido, se resetea
+
+      this.botonSeleccionado = null;
+      this.mostrarBotonesExtra = false;
+      this.mostrarBotones16 = false;
+      this.tallasList = [];
+      this.piezasList = [];
+      this.activeExtraButton = -1;
+      this.activePiezaButton = -1;
+      return;
+    }
+
+    const tempTallas: { cantidad: number; columnas: string }[] = [];
+    for (let i = 1; i <= 11; i++) {
+      const col = `t${i}`;
+      const cantidad = despacho[col];
+      if (cantidad && cantidad !== 0) {
+        tempTallas.push({ cantidad, columnas: col });
+      }
+    }
+
+    this.tallasList = tempTallas;
+    this.botonSeleccionado = index;
+    this.mostrarBotonesExtra = tempTallas.length > 0;
+    this.mostrarBotones16 = false;
+    this.activeExtraButton = -1;
+    this.piezasList = [];
+    this.activePiezaButton = -1;
+
+    if (despacho.tll) {
+      this.ObtenerTalla(despacho.tll);
+    } else {
+      //console.warn('[seleccionarDespacho] El despacho no contiene un valor de tll.');
+    }
+  }
+
+  seleccionarTalla(talla: any, index: number) {
+    this.activeExtraButton = index;
+
+    // Extraer el número de la columna para la API (t3 → 3)
+    const tval = talla.columnas.replace('t', '');
+
+    if (this.botonSeleccionado !== null) {
+      const despacho = this.despachosList[this.botonSeleccionado];
+      
+      this.ObtenerPiezas(despacho.iddh, despacho.idmod, tval);
+    } else {
+      console.warn('[seleccionarTalla] No hay despacho seleccionado.');
+    }
+  }
+
+  extraerTallas(despacho: any) {
+    const tempTallas: Array<{ cantidad: number, talla: string }> = [];
+    for (let i = 1; i <= 11; i++) {
+      const col = `t${i}`;
+      if (despacho[col] && despacho[col] !== 0) {
+        tempTallas.push({ cantidad: despacho[col], talla: despacho.tll });
+      }
+    }
+    return tempTallas;
+  }
+
+  // ===== Body Detalles =================================================================================================
+
+
+  verDetalles(prenda: any) {
+    console.log('[verDetalles] Prenda seleccionada:', prenda);
+    this.selectedPrenda = prenda;
+    this.mostrarBotonesExtra = false;
+    this.mostrarBotones16 = false;
+
+    // Punto de control: filtrando despachos (modo local o temporal)
+    this.despachosList = this.despachosList.filter(d => d.idmod === prenda.idmod);
+
+    if (prenda.idmod && prenda.op) {
+      //console.log('[verDetalles] Prenda válida, lista para solicitar despachos.');
+      this.ObtenerDespachos(prenda.idmod, prenda.op); //Descomentar esta seccion para pbtener depsacho (prueba) 
+    } else {
+      //console.warn('[verDetalles] La prenda seleccionada no contiene idmod u op:', prenda);
+    }
+  }
+
+  cerrarDetalles() {
+    this.selectedPrenda = null;
+    this.mostrarBotonesExtra = false;
+    this.botonSeleccionado = null;
+    this.tallasList = [];
+    this.despachosList = [];
+    this.piezasList = [];
+    this.mostrarBotones16 = false;
+  }
+
+  // ===== Botones Grid 11 ===============================================================================================
+  toggleBotonesExtra(index: number) {
+    if (this.botonSeleccionado === index && this.mostrarBotonesExtra) {
+      this.mostrarBotonesExtra = false;
+      this.mostrarBotones16 = false;
+      this.botonSeleccionado = null;
+    } else {
+      this.botonSeleccionado = index;
+      this.mostrarBotonesExtra = true;
+      this.mostrarBotones16 = false;
+    }
+  }
+
+  // ===== Botones Abajo 16 ==============================================================================================
+  mostrarBotonesPiezas(index?: number) {
+    if (this.mostrarBotones16) {
+      this.mostrarBotones16 = false;
+    } else {
+      this.mostrarBotones16 = true;
+    }
+  }
+
+  abrirDialog(pieza: any) {
+    const despacho = this.botonSeleccionado !== null ? this.despachosList[this.botonSeleccionado] : null;
+    const talla = this.activeExtraButton !== -1 ? this.tallasList[this.activeExtraButton] : null;
+
+    this.dialog.open(DialogPieza, {
+      width: 'auto',
+      height: 'auto',
+      maxWidth: '90vw',
+      data: {
+        pieza: {
+          nombre: pieza.nombre,
+          cantidad: pieza.cantidad
+        },
+        prenda: despacho ? {
+          mod: despacho.mod,
+          prog: despacho.prog,
+          tej: despacho.tej,
+          tit: despacho.tit,
+        } : null,
+        talla: talla
+      }
+    });
+  }
+
+  seleccionarExtra(numero: number) {
+    console.log('Botón extra seleccionado:', numero);
+  }
+}
+
+
+/*
+seleccionarDespacho(despacho: any, index: number) {
+    const tempTallas: Array<{ cantidad: number, talla: string }> = [];
+    for (let i = 1; i <= 11; i++) {
+      const col = `t${i}`;
+      if (despacho[col] && despacho[col] !== 0) {
+        tempTallas.push({ cantidad: despacho[col], talla: despacho.tll });
+      }
+    }
+
+    this.tallasList = tempTallas;
+    this.botonSeleccionado = index;
+    this.mostrarBotonesExtra = true;
+    this.activeExtraButton = -1;
+
+    console.log('Tallas a mostrar:', this.tallasList);
+
+    this.cd.detectChanges(); 
+  }
+*/
+
+
+/*
   constructor(private http: HttpClient, private cd: ChangeDetectorRef, private dialog: MatDialog) {
     this.dataList = [
       { idmod: '001', op: 'A01', maq: '930', desc: 'Prenda Azul', mod: 'Estilo Marino', prog: 'Yackie Charles' },
@@ -152,246 +449,7 @@ export class Body {
     } else {
       this.filteredPrendas = this.dataList;
     }
-  }
-
-  ngOnChanges(changes: SimpleChanges) {
-    if (changes['maquina'] && this.maquina) {
-      this.ObtenerMaquina(this.maquina);
-    }
-  }
-
-  // ===== APIS ==============================================================================================
-
-  ObtenerMaquina(maq: string) {
-    const url = `https://192.168.2.119:8080/api/gantt/modelo?maq=${maq}`;
-    //console.log('Llamando a la API:', url);
-
-    this.http.get<any[]>(url).subscribe({
-      next: (result) => {
-        //console.log('Datos recibidos de la API:', result);
-        this.dataList = result;
-        this.filtrarPorMaquina(maq);
-      },
-      error: (err) => console.error('Error al obtener los datos:', err)
-    });
-  }
-
-  // Descomentar tambien la api obtener despacho
-
-  /* 
-  ObtenerDespachos(idmod: string, op: string) {
-    // Punto de control: preparación de llamada
-    const url = `https://192.168.2.119:8080/api/despacho/App?idmod=${idmod}&op=${op}`;
-
-    this.http.get<any[]>(url).subscribe({
-      next: (result) => {
-        this.despachosList = result;
-      },
-      error: (err) => {
-        console.error('[ObtenerDespachos] Error al obtener despachos:', err);
-      },
-    });
   }*/
-
-  /*
-  ObtenerPiezas(iddh: string, idmod: string, tval: string) {
-    const url = `https://192.168.2.119:8080/api/trproduction/piezas?iddh=${iddh}&idmod=${idmod}&tval=${tval}`;
-    this.http.get<any[]>(url).subscribe({
-      next: (result) => {
-        console.log('Piezas recibidas:', result);
-        this.tallasList = result;
-        this.mostrarBotonesExtra = true; //activar los botones
-        this.activeExtraButton = -1;     //resetear selección
-      },
-      error: (err) => console.error('Error al obtener piezas:', err),
-    });
-  }*/
-
-  // ===== FUNCIONES =======================================================================================================
-
-  filtrarPorMaquina(tipo: string) {
-    const tipoStr = tipo.toString().trim().toLowerCase();
-    this.filteredPrendas = this.dataList.filter(item => {
-      const itemMaqStr = item.maq?.toString().trim().toLowerCase();
-      return itemMaqStr === tipoStr;
-    });
-    this.cerrarDetalles();
-    //console.log('Prendas filtradas:', this.filteredPrendas);
-  }
-
-  seleccionarDespacho(despacho: any, index: number) {
-    if (this.botonSeleccionado === index) {
-      // Punto de control: despacho repetido, se resetea
-      
-      this.botonSeleccionado = null;
-      this.mostrarBotonesExtra = false;
-      this.mostrarBotones16 = false;
-      this.tallasList = [];
-      this.piezasList = [];
-      this.activeExtraButton = -1;
-      this.activePiezaButton = -1;
-      return;
-    }
-
-    const tempTallas: { cantidad: number; columnas: string }[] = [];
-    for (let i = 1; i <= 11; i++) {
-      const col = `t${i}`;
-      const cantidad = despacho[col];
-      if (cantidad && cantidad !== 0) {
-        tempTallas.push({ cantidad, columnas: col });
-      }
-    }
-
-    this.tallasList = tempTallas;
-    this.botonSeleccionado = index;
-    this.mostrarBotonesExtra = tempTallas.length > 0;
-    this.mostrarBotones16 = false;
-    this.activeExtraButton = -1;
-    this.piezasList = [];
-    this.activePiezaButton = -1;
-  }
-
-  seleccionarTalla(talla: any, index: number) {
-    this.activeExtraButton = index;
-    console.log('Talla seleccionada:', talla);
-
-    // Verificar que haya un despacho seleccionado
-    const despacho = this.botonSeleccionado !== null ? this.despachosList[this.botonSeleccionado] : null;
-    if (!despacho) return;
-
-    // Buscar las piezas según idmod, op y tval
-    const piezasData = this.piezasListAll.find(p =>
-      p.idmod === despacho.idmod && p.op === despacho.op && p.tval === talla.columnas
-    );
-
-    if (piezasData) {
-      this.piezasList = piezasData.piezas;
-      this.mostrarBotones16 = true;
-    } else {
-      this.piezasList = [];
-      this.mostrarBotones16 = false;
-    }
-  }
-
-
-  extraerTallas(despacho: any) {
-    const tempTallas: Array<{ cantidad: number, talla: string }> = [];
-    for (let i = 1; i <= 11; i++) {
-      const col = `t${i}`;
-      if (despacho[col] && despacho[col] !== 0) {
-        tempTallas.push({ cantidad: despacho[col], talla: despacho.tll });
-      }
-    }
-    return tempTallas;
-  }
-
-  // ===== Body Detalles =================================================================================================
-
-  
-  verDetalles(prenda: any) {
-    console.log('[verDetalles] Prenda seleccionada:', prenda);
-    this.selectedPrenda = prenda;
-    this.mostrarBotonesExtra = false;
-    this.mostrarBotones16 = false;
-
-    // Punto de control: filtrando despachos (modo local o temporal)
-    this.despachosList = this.despachosList.filter(d => d.idmod === prenda.idmod);
-
-    if (prenda.idmod && prenda.op) {
-      console.log('[verDetalles] Prenda válida, lista para solicitar despachos.');
-      //this.ObtenerDespachos(prenda.idmod, prenda.op); //Descomentar esta seccion para pbtener depsacho (prueba) 
-    } else {
-      console.warn('[verDetalles] La prenda seleccionada no contiene idmod u op:', prenda);
-    }
-  }
-
-  cerrarDetalles() {
-    this.selectedPrenda = null;
-    this.mostrarBotonesExtra = false;
-    this.mostrarBotones16 = false;
-    this.botonSeleccionado = null;
-    this.tallasList = [];
-    this.despachosList = [];
-  }
-
-  // ===== Botones Grid 11 ===============================================================================================
-  toggleBotonesExtra(index: number) {
-    if (this.botonSeleccionado === index && this.mostrarBotonesExtra) {
-      this.mostrarBotonesExtra = false;
-      this.mostrarBotones16 = false;
-      this.botonSeleccionado = null;
-    } else {
-      this.botonSeleccionado = index;
-      this.mostrarBotonesExtra = true;
-      this.mostrarBotones16 = false;
-    }
-  }
-
-  // ===== Botones Abajo 16 ==============================================================================================
-  mostrarBotonesPiezas(index?: number) {
-    if (this.mostrarBotones16) {
-      this.mostrarBotones16 = false;
-    } else {
-      this.mostrarBotones16 = true;
-    }
-  }
-
-  abrirDialog(pieza: any) {
-    const despacho = this.botonSeleccionado !== null ? this.despachosList[this.botonSeleccionado] : null;
-    const talla = this.activeExtraButton !== -1 ? this.tallasList[this.activeExtraButton] : null;
-    const dialogRef = this.dialog.open(DialogPieza, {
-      width: 'auto',
-      height: 'auto',
-      maxWidth: '90vw',
-      data: {
-        nombre: pieza.nombre,
-        cantidad: pieza.cantidad,
-      }
-    });
-
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result) {
-        console.log('Datos recibidos desde el diálogo:', result);
-        const index = this.piezasList.findIndex(p => p.nombre === pieza.nombre);
-        if (index !== -1) {
-          this.piezasList[index] = result;
-        }
-      }
-    });
-  }
-
-  seleccionarExtra(numero: number) {
-    console.log('Botón extra seleccionado:', numero);
-  }
-}
-
-
-
-/* 
-
-seleccionarDespacho(despacho: any, index: number) {
-    const tempTallas: Array<{ cantidad: number, talla: string }> = [];
-    for (let i = 1; i <= 11; i++) {
-      const col = `t${i}`;
-      if (despacho[col] && despacho[col] !== 0) {
-        tempTallas.push({ cantidad: despacho[col], talla: despacho.tll });
-      }
-    }
-
-    this.tallasList = tempTallas;
-    this.botonSeleccionado = index;
-    this.mostrarBotonesExtra = true;
-    this.activeExtraButton = -1;
-
-    console.log('Tallas a mostrar:', this.tallasList);
-
-    this.cd.detectChanges(); 
-  }
-
-*/
-
-
-
 
 
 

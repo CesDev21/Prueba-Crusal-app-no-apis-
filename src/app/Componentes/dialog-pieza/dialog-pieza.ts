@@ -7,6 +7,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { FormsModule } from '@angular/forms';
 import Swal from 'sweetalert2';
+import JsBarcode from 'jsbarcode';
 
 @Component({
   selector: 'app-dialog-pieza',
@@ -23,12 +24,15 @@ export class DialogPieza {
   maxPiezas: number = 0;
   mostrarErrorMaximo: boolean = false;
 
+  mostrarCodigoBarras: boolean = false;
+
   constructor(
     public dialogRef: MatDialogRef<DialogPieza>,
     @Inject(MAT_DIALOG_DATA) public data: any
   ) {
     this.nombre = data?.nombre || ''; // Asegúrate de que `data.nombre` contiene el valor esperado
     this.maxPiezas = data?.cantidad || 0;
+    console.log('Datos recibidos en el diálogo:', data);
   }
 
   guardar() {
@@ -93,9 +97,76 @@ export class DialogPieza {
     }).then(result => {
       if (result.isConfirmed) {
         localStorage.removeItem('isLoggedIn'); // Limpia sesión si usas esta lógica
-        //this.router.navigate(['/auth/login']);
+        this.generarCodigoBarras(this.data.prenda);
       }
     });
-
   }
+
+  generarCodigoBarras(prenda: any) {
+  if (!prenda) {
+    console.warn('[generarCodigoBarras] No se recibió prenda.');
+    return;
+  }
+
+  this.mostrarCodigoBarras = true;
+
+  // Esperamos un pequeño tiempo para que Angular renderice el <canvas>
+  setTimeout(() => {
+    const canvas = document.getElementById('barcode') as HTMLCanvasElement;
+    if (!canvas) {
+      console.error('[generarCodigoBarras] No se encontró el elemento canvas');
+      return;
+    }
+
+    const data = `${prenda.mod || 'N/A'} - ${prenda.prog || 'N/A'} - ${prenda.tej || 'N/A'} - ${prenda.tit || 'N/A'}`;
+
+    // Generar el código de barras
+    JsBarcode(canvas, data, {
+      format: 'CODE128',
+      displayValue: true,
+      fontSize: 14,
+      lineColor: '#000',
+      width: 2,
+      height: 60
+    });
+
+    console.log('[generarCodigoBarras] Código de barras generado:', data);
+
+    // Abrir impresión solo del canvas usando creación de elementos moderna
+    const ventanaPrint = window.open('', '_blank');
+    if (ventanaPrint) {
+      const doc = ventanaPrint.document;
+
+      // Limpiar contenido previo
+      doc.open();
+      doc.body.innerHTML = '';
+
+      // Estilos para centrar el canvas
+      const style = doc.createElement('style');
+      style.textContent = `
+        body {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          height: 100vh;
+          margin: 0;
+        }
+      `;
+      doc.head.appendChild(style);
+
+      // Clonar el canvas y agregarlo al body
+      const canvasClone = canvas.cloneNode(true) as HTMLCanvasElement;
+      doc.body.appendChild(canvasClone);
+
+      // Imprimir y cerrar
+      ventanaPrint.focus();
+      ventanaPrint.print();
+      ventanaPrint.close();
+    } else {
+      console.error('[generarCodigoBarras] No se pudo abrir la ventana de impresión.');
+    }
+
+  }, 100);
+}
+
 }
