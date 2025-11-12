@@ -7,7 +7,7 @@
         <div class="custom-form-field">
           <label><br>Ingresar Cantidad:</label>
           <input class="custom-input" type="number" placeholder="Ej. 3" [(ngModel)]="cantidad" name="cantidad"
-            (ngModelChange)="calcularHoras()" (keypress)="onKeyPress($event)" (keydown)="preventSigns($event)" min="0">
+            (ngModelChange)="calcularHoras()" (input)="onInputChange($event)" (keydown)="preventSigns($event)" min="0">
           <small class="mensaje-error" [class.show]="mostrarErrorMaximo" [class.hide]="!mostrarErrorMaximo">
             Cantidad máxima: {{ maxPiezas }}
           </small>
