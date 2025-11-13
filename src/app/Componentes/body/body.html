@@ -51,7 +51,7 @@
     <div class="extra-buttons" *ngIf="tallasList.length > 0">
       <button *ngFor="let talla of tallasList; let j = index" [class.active]="j === activeExtraButton"
         (click)="seleccionarTalla(talla, j)" class="extra-button">
-        {{ talla.columnas | uppercase }}<br>({{ talla.cantidad }})
+        {{ talla.nombre | uppercase }}<br>({{ talla.cantidad }})
       </button>
     </div>
     <!-- BOTONES DE PIEZAS (ABAJO) -->
