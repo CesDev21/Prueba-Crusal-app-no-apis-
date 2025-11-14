@@ -3,7 +3,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
-
+import { CacheService } from '../../cache-service';
 
 interface MenuItem {
   label: string;
@@ -20,36 +20,39 @@ interface MenuItem {
 })
 
 export class BarraLateral implements OnInit {
-  @Output() machineSelected = new EventEmitter<string>();
+  @Output() machineSelected = new EventEmitter<{ machine: string, idusr: number | null, userName: string, idmaq: number | null }>();
   selectedMachine: string = '';
   userName: string = '';
+  userId: number | null = null;
+  maqId: number | null = null;
   machines: string[] = [];
 
-  constructor(private http: HttpClient) { }
-
+  constructor(private http: HttpClient, private cache: CacheService) { }
   ngOnInit(): void {
     const url = 'https://192.168.2.119:8080/api/turno/All';
-    //console.log('Llamada a la API:', url);
 
     this.http.get<any[]>(url).subscribe({
       next: (res) => {
-        //console.log('API call successful. Response:', res);
-
-        // Cargar máquinas únicas
         const values = res
           .map(r => (r.maquina !== undefined && r.maquina !== null) ? r.maquina.toString() : '')
           .filter(v => v);
         this.machines = Array.from(new Set(values));
-        //console.log('Máquinas cargadas:', this.machines);
 
-        // Extraer el nombre del programador
-        const programador = res.find(r => r.nom); // Filtra el primer objeto que tenga 'programador'
-        if (programador && programador.nom) {
+        const programador = res.find(r => r.nom && r.idusr);
+        if (programador) {
           this.userName = programador.nom;
-          //console.log('Programador detectado:', this.userName);
+          this.userId = programador.idusr;
+          this.maqId = programador.idmaq;
         } else {
-          console.warn('Nombre del programador no encontrado en la respuesta de la API.');
+          console.warn('Nombre o idusr no encontrado en la respuesta de la API.');
         }
+        
+        this.cache.set('sidebarUser', {
+          userName: this.userName,
+          userId: this.userId,
+          maqId: this.maqId,
+          machines: this.machines
+        });
       },
       error: (err) => {
         console.error('Error fetching turno All for sidebar:', err);
@@ -59,12 +62,10 @@ export class BarraLateral implements OnInit {
 
   onClickMachine(machine: string) {
     if (this.selectedMachine === machine) {
-      //console.log('[BarraLateral] Máquina seleccionada de nuevo, mostrando las cards...');
-
-      this.machineSelected.emit('');
+      this.machineSelected.emit({ machine: '', idusr: null, userName: '', idmaq: null });
     } else {
       this.selectedMachine = machine;
-      this.machineSelected.emit(machine);
+      this.machineSelected.emit({ machine, idusr: this.userId, userName: this.userName, idmaq: this.maqId });
     }
   }
 }

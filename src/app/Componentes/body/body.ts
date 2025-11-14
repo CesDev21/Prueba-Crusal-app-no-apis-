@@ -173,32 +173,33 @@ export class Body {
     this.piezasList = [];
     this.mostrarBotones16 = false;
   }
-  
+
   // ==============================================================================================================================================================================================================================================
   // ===== APIS =====================================================================================================================================================================================================================
   // ==============================================================================================================================================================================================================================================
 
-  ObtenerMaquina(maq: string) {
-    if (!maq || maq.trim() === '') {
+  ObtenerMaquina(maq: any) {
+    const maqStr = (maq ?? '').toString().trim();
+    if (!maqStr) {
       //console.warn('[ObtenerMaquina] Máquina vacía, no se realizará la llamada.');
       return;
     }
 
-    const cacheKey = `maquina_${maq}`;
+    const cacheKey = `maquina_${maqStr}`;
     const cached = this.cache.get<any[]>(cacheKey);
     if (cached) {
-      //console.log(`[Cache] Maquina "${maq}" obtenida del caché`);
+      //console.log(`[Cache] Maquina "${maqStr}" obtenida del caché`);
       this.dataList = cached;
-      this.filtrarPorMaquina(maq);
+      this.filtrarPorMaquina(maqStr);
       return;
     }
 
-    const url = `https://192.168.2.119:8080/api/gantt/modelo?maq=${maq}`;
+    const url = `https://192.168.2.119:8080/api/gantt/modelo?maq=${maqStr}`;
     this.http.get<any[]>(url).subscribe({
       next: (result) => {
         this.dataList = result;
         this.cache.set(cacheKey, result);
-        this.filtrarPorMaquina(maq);
+        this.filtrarPorMaquina(maqStr);
       },
       //error: (err) => console.error('Error al obtener los datos:', err)
     });
@@ -537,32 +538,72 @@ export class Body {
   }
 
   abrirDialog(pieza: any) {
-    const despacho = this.botonSeleccionado !== null ? this.despachosList[this.botonSeleccionado] : null;
-    const talla = this.activeExtraButton !== -1 ? this.tallasList[this.activeExtraButton] : null;
 
-    this.dialog.open(DialogPieza, {
-      width: 'auto',
-      height: 'auto',
-      maxWidth: '90vw',
-      data: {
-        pieza: {
-          nombre: pieza.pieza,
-          cantidad: pieza.cantidad,
-          tiempo: pieza.tiempo
-        },
-        prenda: despacho ? {
-          mod: despacho.mod,
-          prog: despacho.prog,
-          tej: despacho.tej,
-          tit: despacho.tit,
-          iddh: despacho.iddh,
-          idmod: despacho.idmod,
-          op: despacho.op,
-          cli: despacho.cli,
-          col: despacho.col
-        } : null,
-        talla: talla
+    const sidebarUser = this.cache.get<any>('sidebarUser');
+    const usuario = sidebarUser?.userId ?? 0;
+    const userName = sidebarUser?.userName ?? '';
+    const idmaq = sidebarUser?.maqId ?? null;
+
+    const despacho = this.botonSeleccionado !== null
+      ? this.despachosList[this.botonSeleccionado]
+      : null;
+
+    const talla = this.activeExtraButton !== -1
+      ? this.tallasList[this.activeExtraButton]
+      : null;
+
+    const turno = new Date().getHours() < 15 ? 480 : 720;
+
+    // Fecha y hora local exacta en formato ISO (sin zona UTC)
+    const ahora = new Date();
+    const año = ahora.getFullYear();
+    const mes = String(ahora.getMonth() + 1).padStart(2, '0');
+    const dia = String(ahora.getDate()).padStart(2, '0');
+    const horas = String(ahora.getHours()).padStart(2, '0');
+    const minutos = String(ahora.getMinutes()).padStart(2, '0');
+    const segundos = String(ahora.getSeconds()).padStart(2, '0');
+    const fecha = `${año}-${mes}-${dia} ${horas}:${minutos}:${segundos}`;
+
+
+    this.ObtenerCantidadRestanteDespacho(({ cantidadesRestantes }) => {
+      const tallaColumna = talla?.columnas || '';
+      const tvalor = parseInt(tallaColumna.replace('t', '')) || 0;
+      const cantidadRestante = cantidadesRestantes.find(r => r.columna === tallaColumna);
+      const dialogRef = this.dialog.open(DialogPieza, {
+        width: 'auto',
+        height: 'auto',
+        maxWidth: '90vw',
+        data: {
+          pieza: {
+            nombre: pieza.pieza,
+            cantidad: pieza.cantidad,
+            tiempo: pieza.tiempo
+          },
+          prenda: despacho ? {
+            mod: despacho.mod,
+            prog: this.selectedPrenda?.prog ?? despacho.prog ?? '',
+            tej: this.selectedPrenda?.tej ?? despacho.tej ?? '',
+            tit: this.selectedPrenda?.tit ?? despacho.tit ?? '',
+            iddh: despacho.iddh,
+            idmod: despacho.idmod,
+            op: despacho.op,
+            cli: despacho.cli,
+            col: despacho.col,
+            desp: despacho.desp
+          } : null,
+          talla: talla,
+          usuario: usuario,
+          userName: userName,
+          idmaq: idmaq,
+          turno: turno,
+          fecha: fecha,
+          estado: "TEJIDO",
+
+          tvalor: tvalor,
+          cantidadRestante: cantidadRestante
+        }
       }
+      );
     });
   }
 
@@ -570,11 +611,6 @@ export class Body {
     console.log('Botón extra seleccionado:', numero);
   }
 }
-
-
-
-
-
 
 /*
 ObtenerPiezas(iddh: string, idmod: string, tval: string) {

@@ -17,27 +17,22 @@ import { Body } from './Componentes/body/body';
     CommonModule,
     MatSidenavModule,
     Body
-],
+  ],
 
   templateUrl: './app.html',
   styleUrls: ['./app.css'],
 })
 
 export class App {
-  constructor(private router: Router) {}
+  constructor(private router: Router) { }
 
   selectedMachine: string = '';
   collapsed = signal(false);
   selectedPrenda: any = null;
   width = computed(() => (this.collapsed() ? 64 : 400));
 
-  onMachineSelected(machine: string) {
-    this.selectedMachine = machine;
+  onMachineSelected(event: { machine: string}) {
+    this.selectedMachine = event.machine;
     this.selectedPrenda = null;
   }
-
 }
-
-
-
-/* PONE EL HEADER ENCIMA DEL MAT CONTAINER GENEREAL, Y EN EL CSS DE HEADER JUGAR CON EL Z INDEX  */
