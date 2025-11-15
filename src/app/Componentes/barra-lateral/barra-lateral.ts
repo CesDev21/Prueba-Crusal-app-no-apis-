@@ -57,6 +57,7 @@ export class BarraLateral implements OnInit {
       },
       error: (err) => {
         console.error('Error fetching turno All for sidebar:', err);
+        console.log('No se pudo conectar con la API en /turno/All. Verifique la URL y el servidor.');
       }
     });
   }
