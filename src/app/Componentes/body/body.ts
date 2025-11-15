@@ -181,7 +181,7 @@ export class Body {
   ObtenerMaquina(maq: any) {
     const maqStr = (maq ?? '').toString().trim();
     if (!maqStr) {
-      //console.warn('[ObtenerMaquina] Máquina vacía, no se realizará la llamada.');
+      console.warn('[ObtenerMaquina] Máquina vacía, no se realizará la llamada.');
       return;
     }
 
