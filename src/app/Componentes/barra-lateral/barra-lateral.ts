@@ -47,7 +47,7 @@ export class BarraLateral implements OnInit {
         } else {
           console.warn('Nombre o idusr no encontrado en la respuesta de la API.');
         }
-        
+
         this.cache.set('sidebarUser', {
           userName: this.userName,
           userId: this.userId,
@@ -63,11 +63,10 @@ export class BarraLateral implements OnInit {
   }
 
   onClickMachine(machine: string) {
-    if (this.selectedMachine === machine) {
-      this.machineSelected.emit({ machine: '', idusr: null, userName: '', idmaq: null });
-    } else {
-      this.selectedMachine = machine;
-      this.machineSelected.emit({ machine, idusr: this.userId, userName: this.userName, idmaq: this.maqId });
-    }
+    //console.log('onClickMachine llamado. Máquina clickeada:', machine, 'Máquina seleccionada actualmente:', this.selectedMachine);
+    // Siempre emite el evento con los datos de la máquina
+    this.selectedMachine = machine;
+    this.machineSelected.emit({ machine, idusr: this.userId, userName: this.userName, idmaq: this.maqId });
+    //console.log('Evento emitido para mostrar cards de la máquina:', machine);
   }
 }

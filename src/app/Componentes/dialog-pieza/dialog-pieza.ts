@@ -103,12 +103,11 @@ export class DialogPieza {
     const segundos = String(ahora.getSeconds()).padStart(2, '0');
 
     this.fecha = `${año}-${mes}-${dia} ${horas}:${minutos}:${segundos}`;
-    console.log('Datos recibidos en el diálogo:', data, this.area);
+    //console.log('Datos recibidos en el diálogo:', data, this.area);
   }
 
   EnviarProduccion() {
     const url = `${environment.apiUrl}/production`;
-
     const body = {
       idpr: 0,
       iddh: this.iddh,
@@ -126,10 +125,11 @@ export class DialogPieza {
       estado: "TEJIDO"
     };
 
-    console.log('[EnviarProduccion] Enviando datos:', body);
+    //console.log('[EnviarProduccion] Enviando datos:', body);
 
     this.http.post(url, body).subscribe({
       next: (response) => {
+        console.log('[EnviarProduccion] Datos enviados con éxito:', response);
         this.dialogRef.close({
           success: true,
           recargarPiezas: true,
@@ -141,12 +141,6 @@ export class DialogPieza {
       error: (err) => {
         console.error('[EnviarProduccion] Error al enviar producción:', err);
       }
-    });
-  }
-
-  guardar() {
-    this.dialogRef.close({
-      cantidad: this.cantidad
     });
   }
 
@@ -173,22 +167,29 @@ export class DialogPieza {
       event.preventDefault();
       return;
     }
-
     const nextValue = Number(`${this.cantidad ?? ''}${input}`);
-
     if (nextValue > this.maxPiezas) {
       event.preventDefault();
-      this.mostrarErrorMaximo = true; // activamos mensaje
+      this.cantidad = this.maxPiezas;
+      this.mostrarErrorMaximo = true;
       return;
     }
-
-    this.mostrarErrorMaximo = false; // ocultamos si está dentro del límite
+    this.mostrarErrorMaximo = false;
   }
 
   onCantidadChange(value: any) {
+    // Si el input está vacío, deja cantidad en null y oculta el mensaje de error
+    if (value === '' || value === null || value === undefined) {
+      this.cantidad = null;
+      this.mostrarErrorMaximo = false;
+      return;
+    }
     this.cantidad = Number(value);
-    //console.log('Cantidad ingresada:', this.cantidad);
-    this.mostrarErrorMaximo = this.cantidad > this.maxPiezas;
+    if (this.cantidad <= this.maxPiezas) {
+      this.mostrarErrorMaximo = false;
+    } else {
+      this.mostrarErrorMaximo = true;
+    }
   }
 
   get isCantidadValida(): boolean {
@@ -196,17 +197,10 @@ export class DialogPieza {
   }
 
   AlertaSwal(): void {
+    /*
     console.log({
-      mod: this.mod,
-      cliente: this.cliente,
-      fecha: this.fecha,
-      cantidad: this.cantidad,
-      descripcion: `${this.programador} ${this.tejido} ${this.titulo}`,
-      talla: this.talla,
-      despacho: this.despacho,
-      color: this.color,
-      operario: this.userName
-    });
+      mod: this.mod, cliente: this.cliente, fecha: this.fecha, cantidad: this.cantidad, descripcion: `${this.programador} ${this.tejido} ${this.titulo}`, talla: this.talla, despacho: this.despacho, color: this.color, operario: this.userName
+    });*/
     Swal.fire({
       title: '¿Deseas Imprimir Boleta?',
       html: `
@@ -244,15 +238,13 @@ export class DialogPieza {
       }
     }).then(result => {
       if (result.isConfirmed) {
-        //this.EnviarProduccion();
-        imprimirTablaComoImagen76x50();
+        imprimirTabla();
       }
     });
   }
-
 }
 
-function imprimirTablaComoImagen76x50() {
+function imprimirTabla(dialogRef?: MatDialogRef<DialogPieza>) {
   const tabla = document.querySelector('.swal-boleta-label') as HTMLElement;
   if (!tabla) {
     console.error('No se encontró la tabla para exportar.');
@@ -263,7 +255,15 @@ function imprimirTablaComoImagen76x50() {
     backgroundColor: '#fff'
   }).then(canvas => {
     const imgData = canvas.toDataURL('image/png');
-    const printWindow = window.open('', '', 'width=300,height=200');
+    const width = 1250;
+    const height = 1100;
+    const left = window.screenX + (window.outerWidth - width) / 2;
+    const top = window.screenY + (window.outerHeight - height) / 2;
+    const printWindow = window.open(
+      '',
+      '',
+      `width=${width},height=${height},left=${left},top=${top},modal=yes,toolbar=no,location=no,status=no,menubar=no,scrollbars=no,resizable=no`
+    );
     if (printWindow) {
       printWindow.document.write(`
         <html>
@@ -318,6 +318,7 @@ function imprimirTablaComoImagen76x50() {
         </html>
       `);
       printWindow.document.close();
+      //this.EnviarProduccion();
     }
   });
 }

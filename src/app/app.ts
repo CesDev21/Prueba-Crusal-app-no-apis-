@@ -31,8 +31,16 @@ export class App {
   selectedPrenda: any = null;
   width = computed(() => (this.collapsed() ? 64 : 400));
 
-  onMachineSelected(event: { machine: string}) {
-    this.selectedMachine = event.machine;
+  onMachineSelected(event: { machine: string }) {
+    if (this.selectedMachine === event.machine) {
+      // Fuerza el cambio a vacío y luego al valor real para disparar ngOnChanges
+      this.selectedMachine = '';
+      setTimeout(() => {
+        this.selectedMachine = event.machine;
+      }, 0);
+    } else {
+      this.selectedMachine = event.machine;
+    }
     this.selectedPrenda = null;
   }
 }

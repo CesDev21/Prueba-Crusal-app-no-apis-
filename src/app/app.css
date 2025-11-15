@@ -9,7 +9,7 @@ mat-sidenav {
   position: relative;
   top: 0;
   bottom: 0;
-  height: 100vh;
+  height: 100dvh;
   width: 25vw;
   max-width: 330px;
   min-width: 250px;
@@ -19,6 +19,7 @@ mat-sidenav {
   align-items: center; 
   border-radius: 0;
   transition: width 0.3s ease;
+
 }
 
 /* Contenido principal */
@@ -40,11 +41,11 @@ mat-sidenav-container {
 
 mat-sidenav-content {
   overflow-y: auto;
-  height: 100vh;
+  height: 100dvh;
 }
 
 mat-sidenav-container {
-  height: 100vh;
+  height: 100dvh;
   display: flex;
   flex-direction: row;
   /* el sidenav y el contenido van lado a lado */
@@ -60,7 +61,7 @@ mat-sidenav-content {
   overflow: auto;
   background-color: #ffffff;
   margin-top: 0rem;
-  height: 100vh;
+  height: 100dvh;
 }
 
 .content-area {
@@ -72,7 +73,7 @@ mat-sidenav-content {
 /* ============================================= */
 
 .layout-container {
-  height: 100vh;
+  height: 100dvh;
   display: flex;
   overflow: hidden;
 }
