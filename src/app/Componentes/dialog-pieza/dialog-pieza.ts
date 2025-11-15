@@ -8,6 +8,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { MatDialog } from '@angular/material/dialog';
+import { environment } from '../../../environments/environment.local';
 import Swal from 'sweetalert2';
 import html2canvas from 'html2canvas';
 
@@ -106,7 +107,7 @@ export class DialogPieza {
   }
 
   EnviarProduccion() {
-    const url = `https://192.168.2.119:8080/api/production`;
+    const url = `${environment.apiUrl}/production`;
 
     const body = {
       idpr: 0,

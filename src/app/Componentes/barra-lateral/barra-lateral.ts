@@ -4,6 +4,7 @@ import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { CacheService } from '../../cache-service';
+import { environment } from '../../../environments/environment.local';
 
 interface MenuItem {
   label: string;
@@ -29,7 +30,7 @@ export class BarraLateral implements OnInit {
 
   constructor(private http: HttpClient, private cache: CacheService) { }
   ngOnInit(): void {
-    const url = 'https://192.168.2.119:8080/api/turno/All';
+    const url = `${environment.apiUrl}/turno/All`;
 
     this.http.get<any[]>(url).subscribe({
       next: (res) => {

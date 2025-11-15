@@ -8,6 +8,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { DialogPieza } from '../dialog-pieza/dialog-pieza';
 import { CacheService } from '../../cache-service';
+import { environment } from '../../../environments/environment.local';
 
 @Component({
   selector: 'app-body',
@@ -194,7 +195,7 @@ export class Body {
       return;
     }
 
-    const url = `https://192.168.2.119:8080/api/gantt/modelo?maq=${maqStr}`;
+    const url = `${environment.apiUrl}/gantt/modelo?maq=${maqStr}`;
     this.http.get<any[]>(url).subscribe({
       next: (result) => {
         this.dataList = result;
@@ -215,7 +216,7 @@ export class Body {
       return;
     }
 
-    const url = `https://192.168.2.119:8080/api/despacho/App?idmod=${idmod}&op=${op}`;
+    const url = `${environment.apiUrl}/despacho/App?idmod=${idmod}&op=${op}`;
 
     this.http.get<any[]>(url).subscribe({
       next: (result) => {
@@ -237,7 +238,7 @@ export class Body {
       return;
     }
 
-    const url = `https://192.168.2.119:8080/api/talla/talla?talla=${tll}`;
+    const url = `${environment.apiUrl}/talla/talla?talla=${tll}`;
     this.http.get<any>(url).subscribe({
       next: (result) => {
         if (!result) {
@@ -282,7 +283,7 @@ export class Body {
       return;
     }
 
-    const url = `https://192.168.2.119:8080/api/production/pieza?iddh=${iddh}&idmod=${idmod}&tval=${tval}`;
+    const url = `${environment.apiUrl}/production/pieza?iddh=${iddh}&idmod=${idmod}&tval=${tval}`;
     console.log('[ObtenerPiezas] URL a consumir:', url);
 
     this.http.get<any[]>(url).subscribe({
@@ -308,7 +309,7 @@ export class Body {
   // OBTENER CANTIDADES RESTAR CNT DE GET
   ObtenerCantidades(despacho: any, tcol: string, callback: (data: { cantidadDespacho: number, piezas: any[] }) => void) {
     const cantidadDespacho = despacho[tcol] || 0;
-    const url = `https://192.168.2.119:8080/api/production/pieza?iddh=${despacho.iddh}&idmod=${despacho.idmod}&talla=${tcol}`;
+    const url = `${environment.apiUrl}/production/pieza?iddh=${despacho.iddh}&idmod=${despacho.idmod}&talla=${tcol}`;
     this.http.get<any[]>(url).subscribe({
       next: (piezas: any[]) => {
         const piezasActualizadas = piezas.map(p => {
@@ -337,7 +338,7 @@ export class Body {
     }
 
     const despacho = this.despachosList[this.botonSeleccionado];
-    const urlProduccion = `https://192.168.2.119:8080/api/production/tejido?iddh=${despacho.iddh}&area=TEJIDO&tipo=PRENDAS`;
+    const urlProduccion = `${environment.apiUrl}/production/tejido?iddh=${despacho.iddh}&area=TEJIDO&tipo=PRENDAS`;
 
     this.http.get<any[]>(urlProduccion).subscribe({
       next: (producciones: any[]) => {
