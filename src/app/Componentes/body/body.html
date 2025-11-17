@@ -31,28 +31,27 @@
   <!-- ================= Vista Detalle ================= -->
   <div class="detalle-container" *ngIf="selectedPrenda">
     <div class="detalle-left">
-      <div class="detalle-imagen">
-        <img [src]="getModelImageUrl(selectedPrenda)" alt="{{ selectedPrenda.mod }}" class="card-image-large"
-          (error)="onImgError($event)" loading="lazy" />
-        <!-- AAPW22-09B -->
+
+      <div class="detalle-row">
+        <div class="detalle-imagen">
+          <img [src]="getModelImageUrl(selectedPrenda)" alt="{{ selectedPrenda.mod }}" class="card-image-large"
+            (error)="onImgError($event)" loading="lazy" />
+          <!-- AAPW22-09B -->
+        </div>
+
+        <div class="detalle-inner-buttons">
+          <button mat-raised-button class="detalle-action-btn excel-btn">
+            <img src="excel.png" alt="Excel" class="btn-icon" (click)="descargarExcel()">
+          </button>
+        </div>
       </div>
-       
-      <div class="detalle-inner-buttons">
-        <button mat-raised-button color="primary" class="detalle-action-btn">
-          Acción
-        </button>
-        <button mat-raised-button color="primary" class="detalle-action-btn">
-          Acción
-        </button>
-        <button mat-raised-button color="primary" class="detalle-action-btn">
-          Acción
-        </button>
-      </div>
-      <h3 class="detalle-left-title">{{ selectedPrenda.mod}}</h3>
-      <div class="detalle-info">
-        <p><strong>Programador:</strong> {{ selectedPrenda.prog | titlecase }}</p>
-        <p><strong>Tejido:</strong> {{ selectedPrenda.tej | titlecase }}</p>
-        <p><strong>Titulo:</strong> {{ selectedPrenda.tit }}</p>
+      <div class="detalle-info-box">
+        <h3 class="detalle-left-title">{{ selectedPrenda.mod}}</h3>
+        <div class="detalle-info">
+          <p><strong>Programador:</strong> {{ selectedPrenda.prog | titlecase }}</p>
+          <p><strong>Tejido:</strong> {{ selectedPrenda.tej | titlecase }}</p>
+          <p><strong>Titulo:</strong> {{ selectedPrenda.tit }}</p>
+        </div>
       </div>
     </div>
 

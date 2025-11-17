@@ -10,6 +10,7 @@ import { DialogPieza } from '../dialog-pieza/dialog-pieza';
 import { CacheService } from '../../cache-service';
 import { environment } from '../../../environments/environment.local';
 import { envImg } from '../../../environments/environment.img';
+import { envExcel } from '../../../environments/environment.excel';
 
 @Component({
   selector: 'app-body',
@@ -384,6 +385,51 @@ export class Body {
     const target = event.target as HTMLImageElement;
     this.imageCache.set(target.src, 'notfound.png');
     target.src = 'notfound.png';
+  }
+
+  descargarExcel() {
+    if (!this.selectedPrenda) {
+      console.warn('[descargarExcel] No hay prenda seleccionada');
+      return;
+    }
+
+    const mod = this.selectedPrenda.mod;
+    if (!mod) {
+      console.error('[descargarExcel] El modelo (mod) está vacío o no definido');
+      return;
+    }
+
+    // Usa un endpoint de tu API en lugar de acceso directo
+    const url = `${environment.apiUrl}/api/descargar-excel/${mod}`;
+
+    console.log('[descargarExcel] Modelo seleccionado:', mod);
+    console.log('[descargarExcel] URL construida:', url);
+    console.log('[descargarExcel] Intentando descargar archivo...');
+
+    // Descarga usando fetch para manejar errores
+    fetch(url)
+      .then(response => {
+        console.log('[descargarExcel] Response status:', response.status);
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        return response.blob();
+      })
+      .then(blob => {
+        console.log('[descargarExcel] Blob recibido, tamaño:', blob.size);
+        const link = document.createElement('a');
+        link.href = window.URL.createObjectURL(blob);
+        link.download = `${mod}.xlsx`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        window.URL.revokeObjectURL(link.href);
+        console.log('[descargarExcel] Descarga iniciada correctamente');
+      })
+      .catch(error => {
+        console.error('[descargarExcel] Error al descargar:', error);
+        alert(`No se pudo descargar el archivo para el modelo ${mod}. Verifique que el archivo existe en el servidor.`);
+      });
   }
 
   // ==============================================================================================================================================================================================================================================
