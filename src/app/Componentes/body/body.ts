@@ -45,6 +45,7 @@ export class Body {
   abrirModal: Boolean = false;
   imageBasePath = envImg.imageBasePath;
   modelImages: { [idmod: string]: string } = {};
+  private imageCache = new Map<string, string>();
 
   constructor(private http: HttpClient, private cd: ChangeDetectorRef, private dialog: MatDialog, private cache: CacheService) { }
 
@@ -371,13 +372,18 @@ export class Body {
     });
   }
 
-  getModelImageUrl(prenda: any): string {
-    return `${envImg.apiUrl}${envImg.imageBasePath}${prenda.mod}/${prenda.mod}.png`;
+getModelImageUrl(prenda: any): string {
+  const url = `${envImg.apiUrl}${envImg.imageBasePath}${prenda.mod}/${prenda.mod}.png`;
+  if (this.imageCache.has(url)) {
+    return this.imageCache.get(url)!;
   }
+  return url;
+}
 
   onImgError(event: Event) {
   const target = event.target as HTMLImageElement;
-  target.src = 'lost.png'; // Ruta relativa a /public/missing.png
+  this.imageCache.set(target.src, 'notfound.png');
+  target.src = 'notfound.png';
 }
 
   // ==============================================================================================================================================================================================================================================

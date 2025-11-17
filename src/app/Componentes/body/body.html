@@ -12,7 +12,7 @@
       <div class="loader"></div>
     </div>
     <mat-card *ngFor="let prenda of filteredPrendas" class="card" appearance="outlined">
-      <img mat-card-image [src]="getModelImageUrl(prenda)" alt="{{ prenda.desc }}" class="card-image" (error)="onImgError($event)">
+      <img mat-card-image [src]="getModelImageUrl(prenda)" alt="{{ prenda.desc }}" class="card-image" (error)="onImgError($event)" loading="lazy">
       <mat-card-content>
         <h3 class="card-title">{{ prenda.mod }}</h3>
         <p><strong>Programador:</strong> {{ prenda.prog | titlecase}} </p>
@@ -31,7 +31,7 @@
   <div class="detalle-container" *ngIf="selectedPrenda">
     <div class="detalle-left">
       <div class="detalle-imagen">
-        <img [src]="getModelImageUrl(selectedPrenda)" alt="{{ selectedPrenda.mod }}" class="card-image-large" (error)="onImgError($event)"/>
+        <img [src]="getModelImageUrl(selectedPrenda)" alt="{{ selectedPrenda.mod }}" class="card-image-large" (error)="onImgError($event)" loading="lazy"/>
         <!-- AAPW22-09B -->
       </div>
 
