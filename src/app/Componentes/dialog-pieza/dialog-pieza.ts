@@ -326,7 +326,7 @@ export class DialogPieza {
         printWindow.document.close();
 
         printWindow.onafterprint = () => {
-          //this.EnviarProduccion();
+          this.EnviarProduccion();
         };
       } else {
         console.error('[imprimirTabla] No se pudo abrir la ventana de impresión.');
