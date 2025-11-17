@@ -372,19 +372,19 @@ export class Body {
     });
   }
 
-getModelImageUrl(prenda: any): string {
-  const url = `${envImg.apiUrl}${envImg.imageBasePath}${prenda.mod}/${prenda.mod}.png`;
-  if (this.imageCache.has(url)) {
-    return this.imageCache.get(url)!;
+  getModelImageUrl(prenda: any): string {
+    const url = `${envImg.apiUrl}${envImg.imageBasePath}${prenda.mod}/${prenda.mod}.png`;
+    if (this.imageCache.has(url)) {
+      return this.imageCache.get(url)!;
+    }
+    return url;
   }
-  return url;
-}
 
   onImgError(event: Event) {
-  const target = event.target as HTMLImageElement;
-  this.imageCache.set(target.src, 'notfound.png');
-  target.src = 'notfound.png';
-}
+    const target = event.target as HTMLImageElement;
+    this.imageCache.set(target.src, 'notfound.png');
+    target.src = 'notfound.png';
+  }
 
   // ==============================================================================================================================================================================================================================================
   // ===== FUNCIONES ==============================================================================================================================================================================================================================
