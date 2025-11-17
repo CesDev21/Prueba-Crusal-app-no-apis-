@@ -1,5 +1,5 @@
 export const envImg = {
   production: false,
-  apiUrl: 'https://localhost:5001', 
+  apiUrl: 'https://192.168.2.119:8080', 
   imageBasePath: '/Img_Modelos/'
 };

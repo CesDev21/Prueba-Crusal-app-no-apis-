@@ -204,13 +204,7 @@ export class Body {
         this.dataList = result;
         this.cache.set(cacheKey, result);
         this.filtrarPorMaquina(maqStr);
-
-        this.modelImages = {};
-      for (const prenda of result) {
-        // Suponiendo que prenda.idmod es el identificador del modelo
-        this.modelImages[prenda.idmod] = `${envImg.apiUrl}${envImg.imageBasePath}${prenda.idmod}.png`;
       }
-      },
     });
   }
 
@@ -376,6 +370,15 @@ export class Body {
       }
     });
   }
+
+  getModelImageUrl(prenda: any): string {
+    return `${envImg.apiUrl}${envImg.imageBasePath}${prenda.mod}/${prenda.mod}.png`;
+  }
+
+  onImgError(event: Event) {
+  const target = event.target as HTMLImageElement;
+  target.src = 'lost.png'; // Ruta relativa a /public/missing.png
+}
 
   // ==============================================================================================================================================================================================================================================
   // ===== FUNCIONES ==============================================================================================================================================================================================================================
