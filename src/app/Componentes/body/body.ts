@@ -9,6 +9,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { DialogPieza } from '../dialog-pieza/dialog-pieza';
 import { CacheService } from '../../cache-service';
 import { environment } from '../../../environments/environment.local';
+import { envImg } from '../../../environments/environment.img';
 
 @Component({
   selector: 'app-body',
@@ -42,6 +43,8 @@ export class Body {
   activeBelowButton: number = -1;
   activeRightButton: number = -1;
   abrirModal: Boolean = false;
+  imageBasePath = envImg.imageBasePath;
+  modelImages: { [idmod: string]: string } = {};
 
   constructor(private http: HttpClient, private cd: ChangeDetectorRef, private dialog: MatDialog, private cache: CacheService) { }
 
@@ -201,8 +204,13 @@ export class Body {
         this.dataList = result;
         this.cache.set(cacheKey, result);
         this.filtrarPorMaquina(maqStr);
+
+        this.modelImages = {};
+      for (const prenda of result) {
+        // Suponiendo que prenda.idmod es el identificador del modelo
+        this.modelImages[prenda.idmod] = `${envImg.apiUrl}${envImg.imageBasePath}${prenda.idmod}.png`;
+      }
       },
-      //error: (err) => console.error('Error al obtener los datos:', err)
     });
   }
 
