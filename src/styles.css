@@ -32,7 +32,6 @@ body {
   height: 3.5rem;
   border: none;
   cursor: pointer;
-  margin-top: 1.2rem;
   margin-bottom: 1rem;
   transition: all 0.3s ease;
 }
@@ -62,7 +61,7 @@ body {
 .swal-popup {
   border-radius: 2rem !important;
   padding: 1rem 2rem;
-  height: 30rem;
-  width: 40rem;
+  height: 27rem;
+  width: 35rem;
   line-height: 1;
 }

@@ -102,14 +102,13 @@ export class DialogPieza {
     const minutos = String(ahora.getMinutes()).padStart(2, '0');
     const segundos = String(ahora.getSeconds()).padStart(2, '0');
 
-    this.fecha = `${año}-${mes}-${dia} ${horas}:${minutos}:${segundos}`;
+    this.fecha = `${año}-${mes}-${dia}T${horas}:${minutos}:${segundos}`;
     //console.log('Datos recibidos en el diálogo:', data, this.area);
   }
 
   EnviarProduccion() {
     const url = `${environment.apiUrl}/production`;
     const body = {
-      idpr: 0,
       iddh: this.iddh,
       idusr: this.idusr,
       idmaq: this.idmaq,
@@ -129,7 +128,7 @@ export class DialogPieza {
 
     this.http.post(url, body).subscribe({
       next: (response) => {
-        console.log('[EnviarProduccion] Datos enviados con éxito:', response);
+        //console.log('[EnviarProduccion] Datos enviados con éxito:', response);
         this.dialogRef.close({
           success: true,
           recargarPiezas: true,
@@ -142,17 +141,6 @@ export class DialogPieza {
         console.error('[EnviarProduccion] Error al enviar producción:', err);
       }
     });
-  }
-
-  calcularHoras() {
-    if (!this.cantidad || this.cantidad <= 0) {
-      this.horas = 0;
-      return;
-    }
-
-    this.horas = this.cantidad * this.tiempo;
-
-    //console.log(`[DialogPieza] Cálculo de tiempo: ${this.cantidad} × ${this.tiempo} = ${this.horas} horas`);
   }
 
   preventSigns(event: KeyboardEvent) {
@@ -172,6 +160,7 @@ export class DialogPieza {
       event.preventDefault();
       this.cantidad = this.maxPiezas;
       this.mostrarErrorMaximo = true;
+      this.calcularHoras();
       return;
     }
     this.mostrarErrorMaximo = false;
@@ -182,13 +171,17 @@ export class DialogPieza {
     if (value === '' || value === null || value === undefined) {
       this.cantidad = null;
       this.mostrarErrorMaximo = false;
+      this.calcularHoras();
       return;
     }
     this.cantidad = Number(value);
     if (this.cantidad <= this.maxPiezas) {
       this.mostrarErrorMaximo = false;
+      this.calcularHoras();
     } else {
+      this.cantidad = this.maxPiezas;
       this.mostrarErrorMaximo = true;
+      this.calcularHoras(); // Calcula usando el máximo permitido
     }
   }
 
@@ -196,7 +189,17 @@ export class DialogPieza {
     return this.cantidad !== null && this.cantidad > 0;
   }
 
+  calcularHoras() {
+    if (!this.cantidad || this.cantidad <= 0) {
+      this.horas = 0;
+      return;
+    }
+    this.horas = this.cantidad * this.tiempo;
+    //console.log(`[DialogPieza] Cálculo de tiempo: ${this.cantidad} × ${this.tiempo} = ${this.horas} horas`);
+  }
+
   AlertaSwal(): void {
+    const fechaImpresion = this.fecha.replace('T', '<br>');
     /*
     console.log({
       mod: this.mod, cliente: this.cliente, fecha: this.fecha, cantidad: this.cantidad, descripcion: `${this.programador} ${this.tejido} ${this.titulo}`, talla: this.talla, despacho: this.despacho, color: this.color, operario: this.userName
@@ -217,9 +220,9 @@ export class DialogPieza {
             <td style="border:1.5px solid #000; color: #000000ff; padding:6px 14px; text-align:center; width:16.66%;">${this.userName}</td>
           </tr>
           <tr style="font-weight:bold;">
-            <td style="border:1.5px solid #000; color: #000000ff; padding:6px 0px; text-align:center; width:20%;">${this.color}</td>
+            <td style="border:1.5px solid #000; color: #000000ff; padding:6px 0px; text-align:center; width:20%; letter-spacing: 0.4px;">${this.color}</td>
             <td style="border:1.5px solid #000; color: #000000ff; padding:6px 14px; text-align:center; width:16.66%;">${this.cantidad}</td>
-            <td style="border:1.5px solid #000; color: #000000ff; padding:6px 14px; text-align:center; width:16.66%; letter-spacing: 0.8px;">${this.fecha}</td>
+            <td style="border:1.5px solid #000; color: #000000ff; padding:6px 0px; text-align:center; width:16.66%; letter-spacing: 0.4px;">${fechaImpresion}</td>
           </tr>
         </table>
       </div>
@@ -238,34 +241,33 @@ export class DialogPieza {
       }
     }).then(result => {
       if (result.isConfirmed) {
-        imprimirTabla();
+        this.imprimirTabla();
       }
     });
   }
-}
 
-function imprimirTabla(dialogRef?: MatDialogRef<DialogPieza>) {
-  const tabla = document.querySelector('.swal-boleta-label') as HTMLElement;
-  if (!tabla) {
-    console.error('No se encontró la tabla para exportar.');
-    return;
-  }
-  html2canvas(tabla, {
-    scale: 2, // Mejor calidad para impresión térmica
-    backgroundColor: '#fff'
-  }).then(canvas => {
-    const imgData = canvas.toDataURL('image/png');
-    const width = 1250;
-    const height = 1100;
-    const left = window.screenX + (window.outerWidth - width) / 2;
-    const top = window.screenY + (window.outerHeight - height) / 2;
-    const printWindow = window.open(
-      '',
-      '',
-      `width=${width},height=${height},left=${left},top=${top},modal=yes,toolbar=no,location=no,status=no,menubar=no,scrollbars=no,resizable=no`
-    );
-    if (printWindow) {
-      printWindow.document.write(`
+  imprimirTabla(dialogRef?: MatDialogRef<DialogPieza>) {
+    const tabla = document.querySelector('.swal-boleta-label') as HTMLElement;
+    if (!tabla) {
+      console.error('[imprimirTabla] No se encontró la tabla para exportar.');
+      return;
+    }
+    html2canvas(tabla, {
+      scale: 2, // Mejor calidad para impresión térmica
+      backgroundColor: '#fff'
+    }).then(canvas => {
+      const imgData = canvas.toDataURL('image/png');
+      const width = 1450;
+      const height = 1100;
+      const left = window.screenX + (window.outerWidth - width) / 2;
+      const top = window.screenY + (window.outerHeight - height) / 2;
+      const printWindow = window.open(
+        '',
+        '',
+        `width=${width},height=${height},left=${left},top=${top},modal=yes,toolbar=no,location=no,status=no,menubar=no,scrollbars=no,resizable=no`
+      );
+      if (printWindow) {
+        printWindow.document.write(`
         <html>
           <head>
             <title>Imprimir Boleta</title>
@@ -310,18 +312,32 @@ function imprimirTabla(dialogRef?: MatDialogRef<DialogPieza>) {
             <img src="${imgData}" />
             <script>
               window.onload = function() {
+                console.log('[printWindow] onload: Llamando a window.print()');
                 window.print();
+              }
+              window.onafterprint = function() {
+                console.log('[printWindow] onafterprint: Cerrando ventana');
                 window.close();
               }
             <\/script>
           </body>
         </html>
       `);
-      printWindow.document.close();
-      //this.EnviarProduccion();
-    }
-  });
+        printWindow.document.close();
+
+        printWindow.onafterprint = () => {
+          //this.EnviarProduccion();
+        };
+      } else {
+        console.error('[imprimirTabla] No se pudo abrir la ventana de impresión.');
+      }
+    }).catch(err => {
+      console.error('[imprimirTabla] Error en html2canvas:', err);
+    });
+  }
+
 }
+
 
 /*
 generarCodigoBarras(prenda: any) {

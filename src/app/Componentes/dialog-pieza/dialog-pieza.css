@@ -165,7 +165,7 @@ input[matInput]::placeholder {
   transform: translateX(-50%);
   background-color: #F7FAF9;
   padding: 0 0.2rem;
-  font-size: 1.1rem;
+  font-size: 1rem;
   font-weight: 500;
   color: #424242a4;
   letter-spacing: 0.5px;
@@ -230,19 +230,12 @@ button[color="warn"] {
   transition: all 0.25s;
 }
 
-button[color="warn"]:hover {
-  background: rgba(245, 19, 2, 0.808);
-}
-
 button[color="primary"] {
   background: #1976d2;
   color: #ffffff;
   transition: all 0.25s;
 }
 
-button[color="primary"]:hover {
-  background: #1565c0;
-}
 
 /* ===================================================================================== */
 

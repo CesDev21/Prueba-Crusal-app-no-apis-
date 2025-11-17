@@ -6,10 +6,6 @@ import { HttpClient } from '@angular/common/http';
 import { CacheService } from '../../cache-service';
 import { environment } from '../../../environments/environment.local';
 
-interface MenuItem {
-  label: string;
-  path: string;
-}
 
 @Component({
   selector: 'app-barra-lateral',
@@ -57,7 +53,6 @@ export class BarraLateral implements OnInit {
       },
       error: (err) => {
         console.error('Error fetching turno All for sidebar:', err);
-        console.log('No se pudo conectar con la API en /turno/All. Verifique la URL y el servidor.');
       }
     });
   }

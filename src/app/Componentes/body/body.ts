@@ -206,7 +206,6 @@ export class Body {
     });
   }
 
-  // Descomentar tambien la api obtener despacho
   ObtenerDespachos(idmod: string, op: string) {
     const cacheKey = `despacho_${idmod}_${op}`;
     const cached = this.cache.get<any[]>(cacheKey);
@@ -306,7 +305,7 @@ export class Body {
     });
   }
 
-  // OBTENER CANTIDADES RESTAR CNT DE GET
+  // OBTENER CANTIDADES RESTAR CNT DE GET 
   ObtenerCantidades(despacho: any, tcol: string, callback: (data: { cantidadDespacho: number, piezas: any[] }) => void) {
     const cantidadDespacho = despacho[tcol] || 0;
     const url = `${environment.apiUrl}/production/pieza?iddh=${despacho.iddh}&idmod=${despacho.idmod}&talla=${tcol}`;
@@ -452,7 +451,6 @@ export class Body {
     });
   }
 
-
   seleccionarTalla(talla: any, index: number) {
     this.activeExtraButton = index;
 
@@ -472,17 +470,6 @@ export class Body {
     } else {
       console.warn('[seleccionarTalla] No hay despacho seleccionado.');
     }
-  }
-
-  extraerTallas(despacho: any) {
-    const tempTallas: Array<{ cantidad: number, talla: string }> = [];
-    for (let i = 1; i <= 11; i++) {
-      const col = `t${i}`;
-      if (despacho[col] && despacho[col] !== 0) {
-        tempTallas.push({ cantidad: despacho[col], talla: despacho.tll });
-      }
-    }
-    return tempTallas;
   }
 
   // =======================================================================================================================
@@ -563,7 +550,7 @@ export class Body {
     const horas = String(ahora.getHours()).padStart(2, '0');
     const minutos = String(ahora.getMinutes()).padStart(2, '0');
     const segundos = String(ahora.getSeconds()).padStart(2, '0');
-    const fecha = `${año}-${mes}-${dia} ${horas}:${minutos}:${segundos}`;
+    const fecha = `${año}-${mes}-${dia}T${horas}:${minutos}:${segundos}`;
 
 
     this.ObtenerCantidadRestanteDespacho(({ cantidadesRestantes }) => {
@@ -606,10 +593,6 @@ export class Body {
       }
       );
     });
-  }
-
-  seleccionarExtra(numero: number) {
-    console.log('Botón extra seleccionado:', numero);
   }
 }
 
