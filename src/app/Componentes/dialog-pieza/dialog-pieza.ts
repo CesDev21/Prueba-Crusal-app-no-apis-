@@ -205,7 +205,7 @@ export class DialogPieza {
       mod: this.mod, cliente: this.cliente, fecha: this.fecha, cantidad: this.cantidad, descripcion: `${this.programador} ${this.tejido} ${this.titulo}`, talla: this.talla, despacho: this.despacho, color: this.color, operario: this.userName
     });*/
     Swal.fire({
-      title: '¿Deseas Imprimir Boleta?',
+      title: '¿Deseas Guardar datos?',
       html: `
       <div class="swal-boleta-label" style="margin-top:8px; padding:0; border-radius:6px; background:#fff; max-width: 420px; margin: 0 auto;">
         <table style="width:100%; border-collapse:collapse; font-size:1.1em; font-family: Arial, sans-serif; table-layout: fixed; border:3px solid #000;">
@@ -228,7 +228,7 @@ export class DialogPieza {
       </div>
     `,
       showCancelButton: true,
-      confirmButtonText: 'Sí, Imprimir!',
+      confirmButtonText: 'Guardar',
       cancelButtonText: 'Cancelar',
       customClass: {
         popup: 'swal-popup',
@@ -241,7 +241,8 @@ export class DialogPieza {
       }
     }).then(result => {
       if (result.isConfirmed) {
-        this.imprimirTabla();
+        /*this.imprimirTabla();*/
+        this.EnviarProduccion();
       }
     });
   }
@@ -326,7 +327,7 @@ export class DialogPieza {
         printWindow.document.close();
 
         printWindow.onafterprint = () => {
-          this.EnviarProduccion();
+          
         };
       } else {
         console.error('[imprimirTabla] No se pudo abrir la ventana de impresión.');
