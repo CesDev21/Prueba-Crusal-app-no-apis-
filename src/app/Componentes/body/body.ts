@@ -316,7 +316,7 @@ export class Body {
     this.http.get<any[]>(url).subscribe({
       next: (piezas: any[]) => {
         const piezasActualizadas = piezas.map(p => {
-          const cantidadCalculada = Math.max(cantidadDespacho - (p.cnt || 0), 0);
+          const cantidadCalculada = Math.max( (p.cnt), 0);
           return {
             ...p,
             cantidad: cantidadCalculada
@@ -360,7 +360,7 @@ export class Body {
           resultados.push({ columna: col, cantidadOriginal, cntTotal, cantidadRestante });
 
           if (cantidadOriginal > 0) {
-            //console.log(`[ObtenerCantidadRestanteDespacho] ${col} → Original: ${cantidadOriginal}, cnt total: ${cntTotal}, Restante: ${cantidadRestante}`);
+            console.log(`[ObtenerCantidadRestanteDespacho] ${col} → Original: ${cantidadOriginal}, cnt total: ${cntTotal}, Restante: ${cantidadRestante}`);
           }
         }
 
