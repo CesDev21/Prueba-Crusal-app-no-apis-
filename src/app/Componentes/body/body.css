@@ -61,6 +61,26 @@
   color: #474747;
 }
 
+.loader {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #3498db;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  animation: spin 1s linear infinite;
+  margin: auto;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
 .card:hover {
   box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
 }
@@ -1222,12 +1242,12 @@
     width: 100%;
     justify-content: center;
   }
-  
+
   .detalle-info {
     font-size: 0.85rem;
     line-height: 1.3;
     flex: 1;
-    min-width: 0;              
+    min-width: 0;
   }
 
   .detalle-left-title {
@@ -1561,7 +1581,7 @@
     width: 270px;
     height: 250px;
     align-self: center;
-    object-fit: contain;
+    object-fit: fill;
   }
 
   .extra-button {

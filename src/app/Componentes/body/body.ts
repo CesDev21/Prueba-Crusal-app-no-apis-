@@ -59,6 +59,7 @@ export class Body {
   imageBasePath = envImg.imageBasePath;
   modelImages: { [idmod: string]: string } = {};
   private imageCache = new Map<string, string>();
+  isImageLoading: boolean = false;
 
   constructor(private http: HttpClient, private cd: ChangeDetectorRef, private dialog: MatDialog, private cache: CacheService) { }
 
