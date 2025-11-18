@@ -7,10 +7,12 @@ import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { DialogPieza } from '../dialog-pieza/dialog-pieza';
-import { CacheService } from '../../cache-service';
+import { DialogExcel } from '../dialog-excel/dialog-excel';
+import { CacheService } from '../../../core/services/cache-service';
 import { environment } from '../../../environments/environment.local';
 import { envImg } from '../../../environments/environment.img';
 import { envExcel } from '../../../environments/environment.excel';
+import * as XLSX from 'xlsx';
 
 @Component({
   selector: 'app-body',
@@ -21,138 +23,45 @@ import { envExcel } from '../../../environments/environment.excel';
 })
 
 export class Body {
+  // INPUTS
   @Input() maquina: string = '';
-  prendaSeleccionada: any = null;
-  botonDespachoSeleccionado: number | null = null;
 
-  tallasList: { cantidad: number, columnas: string, nombre: string }[] = [];
-  despachosList: any[] = [];
+  // DATOS DE PRENDAS Y DESPACHOS
   dataList: any[] = [];
-
-  piezasListAll: any[] = [];
-  piezasList: { pieza: string; cantidad: number; cantidadDespacho?: number }[] = [];
-  activePiezaButton: number = -1;
-
   filteredPrendas: any[] = [];
   selectedPrenda: any = null;
+  prendaSeleccionada: any = null;
+
+  // DESPACHOS
+  despachosList: any[] = [];
+  botonSeleccionado: number | null = null;
+  botonDespachoSeleccionado: number | null = null;
+
+  // TALLAS
+  tallasList: { cantidad: number, columnas: string, nombre: string }[] = [];
+  activeExtraButton: number = -1;
   mostrarBotonesExtra: boolean = false;
   botonesExtra: number[] = [];
+
+  // PIEZAS
+  piezasListAll: any[] = [];
+  piezasList: { pieza: string; cantidad: number; cantidadDespacho?: number; cantidadRestante?: number }[] = [];
+  activePiezaButton: number = -1;
   mostrarBotones16: boolean = false;
+
+  // ESTADOS Y UI
   selectedMachine: string = '';
-  botonSeleccionado: number | null = null;
-  activeExtraButton: number = -1;
   activeBelowButton: number = -1;
   activeRightButton: number = -1;
   abrirModal: Boolean = false;
+
+  // IMÁGENES Y CACHE
   imageBasePath = envImg.imageBasePath;
   modelImages: { [idmod: string]: string } = {};
   private imageCache = new Map<string, string>();
 
   constructor(private http: HttpClient, private cd: ChangeDetectorRef, private dialog: MatDialog, private cache: CacheService) { }
 
-  /*
-  constructor(private http: HttpClient, private cd: ChangeDetectorRef, private dialog: MatDialog, private cache: CacheService) {
-    this.dataList = [
-      { idmod: '001', op: 'A01', maq: '930', desc: 'Prenda Azul', mod: 'Estilo Marino', prog: 'Yackie Charles' },
-      { idmod: '002', op: 'B02', maq: '502', desc: 'Prenda Roja', mod: 'Pasión Escarlata', prog: 'Yackie Charles' },
-      { idmod: '003', op: 'C03', maq: '933HP', desc: 'Prenda Verde', mod: 'Bosque Vivo', prog: 'Edgar' },
-      { idmod: '004', op: 'D04', maq: '930', desc: 'Prenda Amarilla', mod: 'Sol Dorado', prog: 'Yackie Charles' },
-      { idmod: '005', op: 'E05', maq: '502', desc: 'Prenda Negra', mod: 'Noche Eterna', prog: 'Edgar' },
-      { idmod: '006', op: 'F06', maq: '933HP', desc: 'Prenda Blanca', mod: 'Invierno Puro', prog: 'Yackie Charles' },
-      { idmod: '007', op: 'G07', maq: '930', desc: 'Prenda Celeste', mod: 'Cielo Claro', prog: 'Edgar' },
-      { idmod: '008', op: 'H08', maq: '502', desc: 'Prenda Rosa', mod: 'Sueño Floral', prog: 'Yackie Charles' },
-      { idmod: '009', op: 'I09', maq: '933HP', desc: 'Prenda Naranja', mod: 'Atardecer Cálido', prog: 'Edgar' },
-      { idmod: '010', op: 'J10', maq: '930', desc: 'Prenda Lila', mod: 'Bruma Violeta', prog: 'Yackie Charles' },
-      { idmod: '011', op: 'K11', maq: '502', desc: 'Prenda Marrón', mod: 'Tierra Noble', prog: 'Edgar' },
-      { idmod: '012', op: 'L12', maq: '933HP', desc: 'Prenda Gris', mod: 'Acero Urbano', prog: 'Yackie Charles' }
-    ];
-
-    this.despachosList = [
-      { idmod: '001', op: '741', t1: 3, t2: 17, t3: 28, t4: 9, t5: 2, t6: 12 },
-      { idmod: '001', op: '147', t1: 12, t2: 8, t3: 24, t4: 5 },
-      { idmod: '001', op: '852', t1: 6, t2: 21, t3: 2, t4: 19, t5: 30, t6: 11, t7: 7, t8: 26, t9: 10, t10: 23, t11: 8 },
-      { idmod: '001', op: '258', t1: 26, t2: 9, t3: 4 },
-      { idmod: '001', op: '963', t1: 18, t2: 1, t3: 29, t4: 22, t5: 10 },
-      { idmod: '001', op: '369', t1: 13, t2: 25, t3: 7, t4: 16, t5: 3, t6: 20 },
-
-
-      { idmod: '002', op: 'B02', t1: 0, t2: 8, t3: 3 },
-      { idmod: '003', op: 'C03', t1: 2, t2: 0, t3: 6 },
-    ];
-
-    this.piezasListAll = [
-      {
-        idmod: '001', op: '741', tval: 't1', piezas: [
-          { nombre: 'P1', cantidad: 10 },
-          { nombre: 'P2', cantidad: 5 },
-          { nombre: 'P3', cantidad: 2 },
-          { nombre: 'P4', cantidad: 12 },
-          { nombre: 'P5', cantidad: 7 },
-          { nombre: 'P6', cantidad: 9 },
-          { nombre: 'P7', cantidad: 15 },
-          { nombre: 'P8', cantidad: 3 },
-          { nombre: 'P9', cantidad: 11 },
-          { nombre: 'P10', cantidad: 8 },
-          { nombre: 'P11', cantidad: 6 },
-          { nombre: 'P12', cantidad: 13 },
-          { nombre: 'P13', cantidad: 4 },
-          { nombre: 'P14', cantidad: 16 },
-          { nombre: 'P15', cantidad: 14 },
-          { nombre: 'P16', cantidad: 1 },
-        ]
-      },
-      {
-        idmod: '001', op: '741', tval: 't2', piezas: [
-          { nombre: 'P1', cantidad: 4 },
-          { nombre: 'P2', cantidad: 9 },
-          { nombre: 'P3', cantidad: 11 },
-          { nombre: 'P4', cantidad: 6 },
-          { nombre: 'P5', cantidad: 15 },
-          { nombre: 'P6', cantidad: 3 },
-        ]
-      },
-      {
-        idmod: '001', op: '852', tval: 't6', piezas: [
-          { nombre: 'P1', cantidad: 8 },
-          { nombre: 'P2', cantidad: 14 },
-          { nombre: 'P3', cantidad: 6 },
-          { nombre: 'P4', cantidad: 2 },
-          { nombre: 'P5', cantidad: 10 },
-          { nombre: 'P6', cantidad: 12 },
-          { nombre: 'P7', cantidad: 9 },
-          { nombre: 'P8', cantidad: 3 },
-          { nombre: 'P9', cantidad: 11 },
-          { nombre: 'P10', cantidad: 8 },
-          { nombre: 'P11', cantidad: 6 },
-          { nombre: 'P12', cantidad: 13 },
-          { nombre: 'P13', cantidad: 4 },
-          { nombre: 'P14', cantidad: 16 },
-          { nombre: 'P15', cantidad: 14 },
-          { nombre: 'P16', cantidad: 1 },
-        ]
-      },
-      {
-        idmod: '001', op: '369', tval: 't3', piezas: [
-          { nombre: 'P1', cantidad: 7 },
-          { nombre: 'P2', cantidad: 8 },
-          { nombre: 'P3', cantidad: 4 },
-          { nombre: 'P4', cantidad: 9 },
-          { nombre: 'P5', cantidad: 5 },
-          { nombre: 'P6', cantidad: 3 },
-          { nombre: 'P7', cantidad: 11 },
-          { nombre: 'P8', cantidad: 6 },
-        ]
-      },
-    ];
-
-    this.botonesExtra = Array.from({ length: 11 }, (_, i) => i + 1);
-
-    if (this.maquina) {
-      this.filtrarPorMaquina(this.maquina);
-    } else {
-      this.filteredPrendas = this.dataList;
-    }
-  }*/
 
   // ==============================================================================================================================================================================================================================================
   // ===== CICLOS DE VIDA =========================================================================================================================================================================================================================
@@ -287,7 +196,7 @@ export class Body {
     }
 
     const url = `${environment.apiUrl}/production/pieza?iddh=${iddh}&idmod=${idmod}&tval=${tval}`;
-    console.log('[ObtenerPiezas] URL a consumir:', url);
+    //console.log('[ObtenerPiezas] URL a consumir:', url);
 
     this.http.get<any[]>(url).subscribe({
       next: (result) => {
@@ -309,29 +218,49 @@ export class Body {
     });
   }
 
-  // OBTENER CANTIDADES RESTAR CNT DE GET 
-  ObtenerCantidades(despacho: any, tcol: string, callback: (data: { cantidadDespacho: number, piezas: any[] }) => void) {
+  ObtenerRestaPieza(
+    despacho: any,
+    tcol: string,
+    callback: (data: { cantidadDespacho: number, piezas: any[] }) => void
+  ) {
+    console.log('[ObtenerCantidades] Iniciando - Despacho:', despacho.op, 'Talla:', tcol);
     const cantidadDespacho = despacho[tcol] || 0;
-    const url = `${environment.apiUrl}/production/pieza?iddh=${despacho.iddh}&idmod=${despacho.idmod}&talla=${tcol}`;
+    console.log('[ObtenerCantidades] Cantidad en despacho:', cantidadDespacho);
+
+    // Extrae el número de tcol (por ejemplo, 't3' => 3)
+    const tval = parseInt(tcol.replace('t', ''), 10);
+
+    const url = `${environment.apiUrl}/production/pieza?iddh=${despacho.iddh}&idmod=${despacho.idmod}&tval=${tval}`;
+    console.log('[ObtenerCantidades] URL construida:', url);
+
     this.http.get<any[]>(url).subscribe({
       next: (piezas: any[]) => {
+        console.log('[ObtenerCantidades] Piezas recibidas:', piezas.length);
+
         const piezasActualizadas = piezas.map(p => {
-          const cantidadCalculada = Math.max( (p.cnt), 0);
+          const cntPieza = p.cnt || 0;
+          const cantidadRestante = Math.max(cantidadDespacho - cntPieza, 0);
+
+          console.log(`[ObtenerCantidades] ${p.pieza}: Despacho ${cantidadDespacho} - cnt ${cntPieza} = ${cantidadRestante}`);
+
           return {
             ...p,
-            cantidad: cantidadCalculada
+            cantidadRestante
           };
         });
+
+        this.piezasList = piezasActualizadas;
         callback({ cantidadDespacho, piezas: piezasActualizadas });
       },
       error: (err: any) => {
-        console.error('[ObtenerCantidades] Error al obtener piezas:', err);
+        console.error('[ObtenerCantidades] Error:', err.status, err.message);
+        this.piezasList = [];
         callback({ cantidadDespacho, piezas: [] });
       }
     });
   }
 
-  ObtenerCantidadRestanteDespacho(
+  ObtenerRestaDespacho(
     callback: (data: { cantidadesRestantes: any[] }) => void
   ) {
     if (this.botonSeleccionado === null) {
@@ -360,7 +289,7 @@ export class Body {
           resultados.push({ columna: col, cantidadOriginal, cntTotal, cantidadRestante });
 
           if (cantidadOriginal > 0) {
-            console.log(`[ObtenerCantidadRestanteDespacho] ${col} → Original: ${cantidadOriginal}, cnt total: ${cntTotal}, Restante: ${cantidadRestante}`);
+            //console.log(`[ObtenerCantidadRestanteDespacho] ${col} → Original: ${cantidadOriginal}, cnt total: ${cntTotal}, Restante: ${cantidadRestante}`);
           }
         }
 
@@ -373,60 +302,45 @@ export class Body {
     });
   }
 
-  getModelImageUrl(prenda: any): string {
-    const url = `${envImg.apiUrl}${envImg.imageBasePath}${prenda.mod}/${prenda.mod}.png`;
+  ObtenerImagenes(prenda: any): string {
+    const url = `${envImg.apiUrl}${envImg.imageBasePath}${prenda.mod}/${prenda.mod}.png?size=small`;
     if (this.imageCache.has(url)) {
       return this.imageCache.get(url)!;
     }
+    this.imageCache.set(url, url);
     return url;
   }
 
-  onImgError(event: Event) {
+  ErrorImagen(event: Event) {
     const target = event.target as HTMLImageElement;
     this.imageCache.set(target.src, 'notfound.png');
     target.src = 'notfound.png';
   }
 
-  descargarExcel() {
-  if (!this.selectedPrenda) {
-    console.warn('[descargarExcel] No hay prenda seleccionada');
-    return;
+  verExcel() {
+    const mod = this.selectedPrenda.mod;
+    const url = `${envExcel.apiUrl}${envExcel.ExcelBasePath}/${mod}/Produccion/${mod}.xlsx`;
+    console.log('[verExcel] Modelo seleccionado:', mod);
+    console.log('[verExcel] URL construida:', url);
+
+    fetch(url)
+      .then(res => {
+        console.log('[verExcel] Respuesta fetch status:', res.status);
+        return res.arrayBuffer();
+      })
+      .then(buffer => {
+        console.log('[verExcel] Buffer recibido, tamaño:', buffer.byteLength);
+        const workbook = XLSX.read(buffer, { type: 'array' });
+        const sheetName = workbook.SheetNames[0];
+        console.log('[verExcel] Nombre de la hoja:', sheetName);
+        const data = XLSX.utils.sheet_to_json(workbook.Sheets[sheetName], { header: 1 });
+        console.log('[verExcel] Datos extraídos:', data);
+        this.dialog.open(DialogExcel, { data });
+      })
+      .catch(error => {
+        console.error('[verExcel] Error al cargar el Excel:', error);
+      });
   }
-
-  const mod = this.selectedPrenda.mod;
-  if (!mod) {
-    console.error('[descargarExcel] El modelo (mod) está vacío o no definido');
-    return;
-  }
-
-  // Construye la URL con la ruta completa
-  const url = `${envExcel.apiUrl}${envExcel.ExcelBasePath}/${mod}/Produccion/${mod}.xlsx`;
-
-  // Descarga usando fetch para manejar errores
-  fetch(url)
-    .then(response => {
-      console.log('[descargarExcel] Response status:', response.status);
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
-      return response.blob();
-    })
-    .then(blob => {
-      console.log('[descargarExcel] Blob recibido, tamaño:', blob.size);
-      const link = document.createElement('a');
-      link.href = window.URL.createObjectURL(blob);
-      link.download = `${mod}.xlsx`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      window.URL.revokeObjectURL(link.href);
-      console.log('[descargarExcel] Descarga iniciada correctamente');
-    })
-    .catch(error => {
-      console.error('[descargarExcel] Error al descargar:', error);
-      alert(`No se pudo descargar el archivo para el modelo ${mod}. Verifique que el archivo existe en el servidor.`);
-    });
-}
 
   // ==============================================================================================================================================================================================================================================
   // ===== FUNCIONES ==============================================================================================================================================================================================================================
@@ -497,7 +411,7 @@ export class Body {
     }
     this.ObtenerTalla(despacho.tll);
 
-    this.ObtenerCantidadRestanteDespacho(({ cantidadesRestantes }) => {
+    this.ObtenerRestaDespacho(({ cantidadesRestantes }) => {
       //console.log('[seleccionarDespacho] Resultados de todas las tallas:', cantidadesRestantes);
 
       // Opcional: actualizar la lista de tallas con los valores restantes
@@ -517,7 +431,7 @@ export class Body {
       const despacho = this.despachosList[this.botonSeleccionado];
       const tcol = this.tallasList[this.activeExtraButton].columnas;
 
-      this.ObtenerCantidades(despacho, tcol, ({ cantidadDespacho, piezas }) => {
+      this.ObtenerRestaPieza(despacho, tcol, ({ cantidadDespacho, piezas }) => {
         const piezasActualizadas = piezas.map(p => ({
           ...p,
           cantidad: Math.max(cantidadDespacho - (p.cnt || 0), 0)
@@ -562,8 +476,8 @@ export class Body {
     this.mostrarBotones16 = false;
   }
 
-  // ===== Botones Grid 11 ===============================================================================================
-  toggleBotonesExtra(index: number) {
+  // ===== Botones talla Verdes ===============================================================================================
+  MostrarBotonesTalla(index: number) {
     if (this.botonSeleccionado === index && this.mostrarBotonesExtra) {
       this.mostrarBotonesExtra = false;
       this.mostrarBotones16 = false;
@@ -575,8 +489,8 @@ export class Body {
     }
   }
 
-  // ===== Botones Abajo 16 ==============================================================================================
-  mostrarBotonesPiezas(index?: number) {
+  // ===== Botones Piezas Naranja ==============================================================================================
+  MostrarBotonesPieza(index?: number) {
     if (this.mostrarBotones16) {
       this.mostrarBotones16 = false;
     } else {
@@ -585,7 +499,6 @@ export class Body {
   }
 
   abrirDialog(pieza: any) {
-
     const sidebarUser = this.cache.get<any>('sidebarUser');
     const usuario = sidebarUser?.userId ?? 0;
     const userName = sidebarUser?.userName ?? '';
@@ -601,7 +514,6 @@ export class Body {
 
     const turno = new Date().getHours() < 15 ? 480 : 720;
 
-    // Fecha y hora local exacta en formato ISO (sin zona UTC)
     const ahora = new Date();
     const año = ahora.getFullYear();
     const mes = String(ahora.getMonth() + 1).padStart(2, '0');
@@ -611,11 +523,11 @@ export class Body {
     const segundos = String(ahora.getSeconds()).padStart(2, '0');
     const fecha = `${año}-${mes}-${dia}T${horas}:${minutos}:${segundos}`;
 
-
-    this.ObtenerCantidadRestanteDespacho(({ cantidadesRestantes }) => {
+    this.ObtenerRestaDespacho(({ cantidadesRestantes }) => {
       const tallaColumna = talla?.columnas || '';
       const tvalor = parseInt(tallaColumna.replace('t', '')) || 0;
       const cantidadRestante = cantidadesRestantes.find(r => r.columna === tallaColumna);
+
       const dialogRef = this.dialog.open(DialogPieza, {
         width: 'auto',
         height: 'auto',
@@ -623,7 +535,7 @@ export class Body {
         data: {
           pieza: {
             nombre: pieza.pieza,
-            cantidad: pieza.cantidad,
+            cantidad: pieza.cantidadRestante ?? pieza.cantidad,
             tiempo: pieza.tiempo
           },
           prenda: despacho ? {
@@ -645,51 +557,29 @@ export class Body {
           turno: turno,
           fecha: fecha,
           estado: "TEJIDO",
-
           tvalor: tvalor,
           cantidadRestante: cantidadRestante
         }
-      }
-      );
+      });
+
+      // Escuchar el cierre del diálogo
+      dialogRef.afterClosed().subscribe(result => {
+        if (result?.success && result?.recargarPiezas) {
+          console.log('[abrirDialog] Diálogo cerrado con éxito, actualizando cantidades...');
+
+          // Actualizar las cantidades restantes
+          if (despacho && talla) {
+            this.ObtenerRestaPieza(despacho, talla.columnas, ({ cantidadDespacho, piezas }) => {
+              this.piezasList = piezas;
+              this.cd.detectChanges();
+              console.log('[abrirDialog] Piezas actualizadas:', this.piezasList);
+            });
+          }
+        }
+      });
     });
   }
 }
-
-/*
-ObtenerPiezas(iddh: string, idmod: string, tval: string) {
-    const cacheKey = `pieza_${iddh}_${idmod}_${tval}`;
-    const cached = this.cache.get<any[]>(cacheKey);
-    if (cached) {
-      console.log(`[Cache] Piezas ${iddh}-${idmod}-${tval} desde caché`);
-      this.piezasList = cached;
-      this.mostrarBotonesExtra = true;
-      this.activePiezaButton = -1;
-      return;
-    }
-
-    const url = `https://192.168.2.119:8080/api/production/pieza?iddh=${iddh}&idmod=${idmod}&tval=${tval}`;
-    console.log('[ObtenerPiezas] URL a consumir:', url);
-
-    this.http.get<any[]>(url).subscribe({
-      next: (result) => {
-
-        // Guardamos la lista completa por si la necesitamos
-        this.piezasListAll = result;
-
-        // Mapear a la estructura { piezas, cantidad }
-        this.piezasList = result.map(p => {
-          const pieza = p.pieza || p.nombre || 'N/A';
-          const cantidad = p.cantidad || p.cnt || 0;
-          return { pieza, cantidad };
-        });
-
-        this.mostrarBotonesExtra = true;
-        this.activePiezaButton = -1;
-      },
-      error: (err) => console.error('[ObtenerPiezas] Error al obtener piezas:', err),
-    });
-  }
-*/
 
 /*
 seleccionarDespacho(despacho: any, index: number) {
@@ -816,7 +706,109 @@ seleccionarDespacho(despacho: any, index: number) {
     }
   }*/
 
+/*
+constructor(private http: HttpClient, private cd: ChangeDetectorRef, private dialog: MatDialog, private cache: CacheService) {
+  this.dataList = [
+    { idmod: '001', op: 'A01', maq: '930', desc: 'Prenda Azul', mod: 'Estilo Marino', prog: 'Yackie Charles' },
+    { idmod: '002', op: 'B02', maq: '502', desc: 'Prenda Roja', mod: 'Pasión Escarlata', prog: 'Yackie Charles' },
+    { idmod: '003', op: 'C03', maq: '933HP', desc: 'Prenda Verde', mod: 'Bosque Vivo', prog: 'Edgar' },
+    { idmod: '004', op: 'D04', maq: '930', desc: 'Prenda Amarilla', mod: 'Sol Dorado', prog: 'Yackie Charles' },
+    { idmod: '005', op: 'E05', maq: '502', desc: 'Prenda Negra', mod: 'Noche Eterna', prog: 'Edgar' },
+    { idmod: '006', op: 'F06', maq: '933HP', desc: 'Prenda Blanca', mod: 'Invierno Puro', prog: 'Yackie Charles' },
+    { idmod: '007', op: 'G07', maq: '930', desc: 'Prenda Celeste', mod: 'Cielo Claro', prog: 'Edgar' },
+    { idmod: '008', op: 'H08', maq: '502', desc: 'Prenda Rosa', mod: 'Sueño Floral', prog: 'Yackie Charles' },
+    { idmod: '009', op: 'I09', maq: '933HP', desc: 'Prenda Naranja', mod: 'Atardecer Cálido', prog: 'Edgar' },
+    { idmod: '010', op: 'J10', maq: '930', desc: 'Prenda Lila', mod: 'Bruma Violeta', prog: 'Yackie Charles' },
+    { idmod: '011', op: 'K11', maq: '502', desc: 'Prenda Marrón', mod: 'Tierra Noble', prog: 'Edgar' },
+    { idmod: '012', op: 'L12', maq: '933HP', desc: 'Prenda Gris', mod: 'Acero Urbano', prog: 'Yackie Charles' }
+  ];
 
+  this.despachosList = [
+    { idmod: '001', op: '741', t1: 3, t2: 17, t3: 28, t4: 9, t5: 2, t6: 12 },
+    { idmod: '001', op: '147', t1: 12, t2: 8, t3: 24, t4: 5 },
+    { idmod: '001', op: '852', t1: 6, t2: 21, t3: 2, t4: 19, t5: 30, t6: 11, t7: 7, t8: 26, t9: 10, t10: 23, t11: 8 },
+    { idmod: '001', op: '258', t1: 26, t2: 9, t3: 4 },
+    { idmod: '001', op: '963', t1: 18, t2: 1, t3: 29, t4: 22, t5: 10 },
+    { idmod: '001', op: '369', t1: 13, t2: 25, t3: 7, t4: 16, t5: 3, t6: 20 },
+
+
+    { idmod: '002', op: 'B02', t1: 0, t2: 8, t3: 3 },
+    { idmod: '003', op: 'C03', t1: 2, t2: 0, t3: 6 },
+  ];
+
+  this.piezasListAll = [
+    {
+      idmod: '001', op: '741', tval: 't1', piezas: [
+        { nombre: 'P1', cantidad: 10 },
+        { nombre: 'P2', cantidad: 5 },
+        { nombre: 'P3', cantidad: 2 },
+        { nombre: 'P4', cantidad: 12 },
+        { nombre: 'P5', cantidad: 7 },
+        { nombre: 'P6', cantidad: 9 },
+        { nombre: 'P7', cantidad: 15 },
+        { nombre: 'P8', cantidad: 3 },
+        { nombre: 'P9', cantidad: 11 },
+        { nombre: 'P10', cantidad: 8 },
+        { nombre: 'P11', cantidad: 6 },
+        { nombre: 'P12', cantidad: 13 },
+        { nombre: 'P13', cantidad: 4 },
+        { nombre: 'P14', cantidad: 16 },
+        { nombre: 'P15', cantidad: 14 },
+        { nombre: 'P16', cantidad: 1 },
+      ]
+    },
+    {
+      idmod: '001', op: '741', tval: 't2', piezas: [
+        { nombre: 'P1', cantidad: 4 },
+        { nombre: 'P2', cantidad: 9 },
+        { nombre: 'P3', cantidad: 11 },
+        { nombre: 'P4', cantidad: 6 },
+        { nombre: 'P5', cantidad: 15 },
+        { nombre: 'P6', cantidad: 3 },
+      ]
+    },
+    {
+      idmod: '001', op: '852', tval: 't6', piezas: [
+        { nombre: 'P1', cantidad: 8 },
+        { nombre: 'P2', cantidad: 14 },
+        { nombre: 'P3', cantidad: 6 },
+        { nombre: 'P4', cantidad: 2 },
+        { nombre: 'P5', cantidad: 10 },
+        { nombre: 'P6', cantidad: 12 },
+        { nombre: 'P7', cantidad: 9 },
+        { nombre: 'P8', cantidad: 3 },
+        { nombre: 'P9', cantidad: 11 },
+        { nombre: 'P10', cantidad: 8 },
+        { nombre: 'P11', cantidad: 6 },
+        { nombre: 'P12', cantidad: 13 },
+        { nombre: 'P13', cantidad: 4 },
+        { nombre: 'P14', cantidad: 16 },
+        { nombre: 'P15', cantidad: 14 },
+        { nombre: 'P16', cantidad: 1 },
+      ]
+    },
+    {
+      idmod: '001', op: '369', tval: 't3', piezas: [
+        { nombre: 'P1', cantidad: 7 },
+        { nombre: 'P2', cantidad: 8 },
+        { nombre: 'P3', cantidad: 4 },
+        { nombre: 'P4', cantidad: 9 },
+        { nombre: 'P5', cantidad: 5 },
+        { nombre: 'P6', cantidad: 3 },
+        { nombre: 'P7', cantidad: 11 },
+        { nombre: 'P8', cantidad: 6 },
+      ]
+    },
+  ];
+
+  this.botonesExtra = Array.from({ length: 11 }, (_, i) => i + 1);
+
+  if (this.maquina) {
+    this.filtrarPorMaquina(this.maquina);
+  } else {
+    this.filteredPrendas = this.dataList;
+  }
+}*/
 
 
 

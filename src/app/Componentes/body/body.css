@@ -485,8 +485,7 @@
   min-width: 3.5rem;
   padding: 0.5rem 0.2rem;
   border-radius: 1.5rem;
-  background: #f5f7fa;
-  box-shadow: 0 2px 8px rgba(60, 60, 60, 0.07);
+  background: #FEFEFE;
 }
 
 .detalle-inner-buttons button {
@@ -501,10 +500,8 @@
   align-items: center;
   justify-content: center;
   font-size: 1.3rem;
-  background: #e3e7ee;
+  background: #FEFEFE;
   color: #1976d2;
-  border: none;
-  box-shadow: 0 1px 4px rgba(60, 60, 60, 0.09);
   transition: background 0.2s, color 0.2s;
   cursor: pointer;
 }
@@ -1083,15 +1080,13 @@
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
-    width: 5rem;
+    width: 4.6rem;
     height: 15.6rem;
     min-width: 1rem;
     padding: 0rem 0rem;
     border-radius: 1rem;
     margin-top: -6.4rem;
-    background: #ffffff;
-    border: 2px solid rgba(180, 180, 180, 0.4);
-    box-shadow: 0 2px 8px rgba(60, 60, 60, 0.07);
+    background: #fefefe;
     align-items: center;
     justify-content: center;
   }
@@ -1109,9 +1104,8 @@
     justify-content: center;
     flex-direction: column;
     font-size: 0.5rem;
-    background: #e3e7ee;
+    background: #F6F6F7;
     color: #1976d2;
-    box-shadow: 0 1px 4px rgba(60, 60, 60, 0.09);
     transition: background 0.2s, color 0.2s;
     cursor: pointer;
     padding: 0.6rem;
@@ -1249,7 +1243,7 @@
 
   .detalle-imagen img.card-image-large {
     width: 240px;
-    height: 250px;
+    height: 255px;
     object-fit: fill;
     display: block;
     margin-left: 0rem;
@@ -1299,8 +1293,7 @@
     border-radius: 1rem;
     margin-top: 0rem;
     margin-right: 0rem;
-    background: #ffffff;
-    box-shadow: 0 2px 8px rgba(60, 60, 60, 0.07);
+    background: #FEFEFE;
     align-items: center;
     justify-content: center;
   }
@@ -1318,9 +1311,8 @@
     justify-content: center;
     flex-direction: column;
     font-size: 0.5rem;
-    background: #e3e7ee;
+    background: #FEFEFE;
     color: #1976d2;
-    box-shadow: 0 1px 4px rgba(60, 60, 60, 0.09);
     transition: background 0.2s, color 0.2s;
     cursor: pointer;
     padding: 0.6rem;
@@ -1538,12 +1530,13 @@
     /* bomberman */
     font-size: 1rem;
     line-height: 1.2;
-    margin-top: -0.5rem;
+    margin-top: -1rem;
+    margin-left: -1.6rem;
   }
 
   .detalle-left-title {
     margin-left: 1rem;
-    margin-top: -0.5rem;
+    margin-top: -2rem;
     margin-bottom: 0.6rem;
     font-weight: 700;
     font-size: 1.2rem;
@@ -1565,8 +1558,8 @@
   }
 
   .detalle-imagen img.card-image-large {
-    width: 290px;
-    height: 260px;
+    width: 270px;
+    height: 250px;
     align-self: center;
     object-fit: contain;
   }

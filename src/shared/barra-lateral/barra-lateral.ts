@@ -3,8 +3,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
-import { CacheService } from '../../cache-service';
-import { environment } from '../../../environments/environment.local';
+import { CacheService } from '../../core/services/cache-service';
+import { environment } from '../../environments/environment.local';
 
 
 @Component({
@@ -58,10 +58,7 @@ export class BarraLateral implements OnInit {
   }
 
   onClickMachine(machine: string) {
-    //console.log('onClickMachine llamado. Máquina clickeada:', machine, 'Máquina seleccionada actualmente:', this.selectedMachine);
-    // Siempre emite el evento con los datos de la máquina
     this.selectedMachine = machine;
     this.machineSelected.emit({ machine, idusr: this.userId, userName: this.userName, idmaq: this.maqId });
-    //console.log('Evento emitido para mostrar cards de la máquina:', machine);
   }
 }

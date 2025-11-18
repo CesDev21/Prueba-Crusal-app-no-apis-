@@ -20,7 +20,7 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 export class Header {
   @Output() onToggle = new EventEmitter<void>();
 
-  userName = 'Cesar Valentin';
+  
   //userAvatar = '';
   darkMode = false;
   menuOpened = false;

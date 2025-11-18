@@ -12,8 +12,8 @@
       <div class="loader"></div>
     </div>
     <mat-card *ngFor="let prenda of filteredPrendas" class="card" appearance="outlined">
-      <img mat-card-image [src]="getModelImageUrl(prenda)" alt="{{ prenda.desc }}" class="card-image"
-        (error)="onImgError($event)" loading="lazy">
+      <img mat-card-image [src]="ObtenerImagenes(prenda)" alt="{{ prenda.desc }}" class="card-image"
+        (error)="ErrorImagen($event)" loading="lazy">
       <mat-card-content>
         <h3 class="card-title">{{ prenda.mod }}</h3>
         <p><strong>Programador:</strong> {{ prenda.prog | titlecase}} </p>
@@ -34,15 +34,29 @@
 
       <div class="detalle-row">
         <div class="detalle-imagen">
-          <img [src]="getModelImageUrl(selectedPrenda)" alt="{{ selectedPrenda.mod }}" class="card-image-large"
-            (error)="onImgError($event)" loading="lazy" />
+          <img [src]="ObtenerImagenes(selectedPrenda)" alt="{{ selectedPrenda.mod }}" class="card-image-large"
+            (error)="ErrorImagen($event)" loading="lazy" />
           <!-- AAPW22-09B -->
         </div>
 
         <div class="detalle-inner-buttons">
-          <button mat-raised-button class="detalle-action-btn excel-btn">
-            <img src="excel.png" alt="Excel" class="btn-icon" (click)="descargarExcel()">
-          </button>
+          <div class="detalle-inner-buttons">
+            <button mat-raised-button class="detalle-action-btn excel-btn">
+              <img src="pdf.png" alt="Pdf" class="btn-icon" (click)="verExcel()">
+            </button>
+            <button mat-raised-button class="detalle-action-btn pdf-btn">
+              <img src="timer.png" alt="Timer" class="btn-icon">
+            </button>
+            <button mat-raised-button class="detalle-action-btn print-btn">
+              <img src="file.png" alt="File" class="btn-icon">
+            </button>
+            <button mat-raised-button class="detalle-action-btn info-btn">
+              <img src="balanza.png" alt="Balanza" class="btn-icon">
+            </button>
+            <button mat-raised-button class="detalle-action-btn refresh-btn">
+              <img src="sueter.png" alt="Sueter" class="btn-icon">
+            </button>
+          </div>
         </div>
       </div>
       <div class="detalle-info-box">
@@ -77,7 +91,7 @@
     <div class="botones-abajo" *ngIf="piezasList.length > 0">
       <button *ngFor="let pieza of piezasList; let k = index" class="boton-abajo"
         [class.active]="k === activePiezaButton" (click)="abrirDialog(pieza)">
-        {{ pieza.pieza }}<br>({{ pieza.cantidad }})
+        {{ pieza.pieza }}<br>({{ pieza.cantidadRestante }})
       </button>
     </div>
   </div>

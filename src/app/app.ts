@@ -2,7 +2,7 @@ import { Component, signal, computed } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { Header } from './Componentes/header/header';
-import { BarraLateral } from './Componentes/barra-lateral/barra-lateral';
+import { BarraLateral } from '../shared/barra-lateral/barra-lateral';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { Body } from './Componentes/body/body';

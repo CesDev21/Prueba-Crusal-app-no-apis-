@@ -124,17 +124,23 @@ export class DialogPieza {
       estado: "TEJIDO"
     };
 
-    //console.log('[EnviarProduccion] Enviando datos:', body);
+    console.log('[EnviarProduccion] Enviando datos:', body);
 
     this.http.post(url, body).subscribe({
       next: (response) => {
-        //console.log('[EnviarProduccion] Datos enviados con éxito:', response);
+        console.log('[EnviarProduccion] Datos enviados con éxito:', response);
+
+        // Imprimir boleta
+        this.imprimirTabla();
+
+        // Cerrar diálogo y enviar señal para actualizar
         this.dialogRef.close({
           success: true,
           recargarPiezas: true,
           iddh: this.iddh,
           idmod: this.data.prenda?.idmod,
-          tvalor: this.tvalor
+          tvalor: this.tvalor,
+          tcol: this.data.talla?.columnas  // Agregamos la columna de talla
         });
       },
       error: (err) => {
@@ -327,7 +333,7 @@ export class DialogPieza {
         printWindow.document.close();
 
         printWindow.onafterprint = () => {
-          
+
         };
       } else {
         console.error('[imprimirTabla] No se pudo abrir la ventana de impresión.');
