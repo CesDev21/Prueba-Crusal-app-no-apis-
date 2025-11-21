@@ -41,12 +41,12 @@
 
         <div class="detalle-inner-buttons">
           <div class="detalle-inner-buttons">
-            <button mat-raised-button class="detalle-action-btn excel-btn">
-              <img src="pdf.png" alt="Pdf" class="btn-icon" (click)="verExcel()">
+            <button mat-raised-button class="detalle-action-btn excel-btn" (click)="abrirModalExcel()">
+              <img src="excel.png" alt="Excel" class="btn-icon">
             </button>
             <button mat-raised-button class="detalle-action-btn pdf-btn">
               <img src="timer.png" alt="Timer" class="btn-icon">
-            </button>
+            </button> 
             <button mat-raised-button class="detalle-action-btn print-btn">
               <img src="file.png" alt="File" class="btn-icon">
             </button>
@@ -96,8 +96,6 @@
     </div>
   </div>
 </div>
-
-
 
 <!-- Botones Abajo (16) 
     <div class="below-buttons-title">Piezas por prenda</div>

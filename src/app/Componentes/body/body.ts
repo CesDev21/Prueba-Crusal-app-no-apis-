@@ -7,12 +7,11 @@ import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { DialogPieza } from '../dialog-pieza/dialog-pieza';
-import { DialogExcel } from '../dialog-excel/dialog-excel';
 import { CacheService } from '../../../core/services/cache-service';
 import { environment } from '../../../environments/environment.local';
 import { envImg } from '../../../environments/environment.img';
 import { envExcel } from '../../../environments/environment.excel';
-import * as XLSX from 'xlsx';
+import { DialogExcel } from '../dialog-excel/dialog-excel';
 
 @Component({
   selector: 'app-body',
@@ -224,25 +223,24 @@ export class Body {
     tcol: string,
     callback: (data: { cantidadDespacho: number, piezas: any[] }) => void
   ) {
-    console.log('[ObtenerCantidades] Iniciando - Despacho:', despacho.op, 'Talla:', tcol);
+    //console.log('[ObtenerCantidades] Iniciando - Despacho:', despacho.op, 'Talla:', tcol);
     const cantidadDespacho = despacho[tcol] || 0;
-    console.log('[ObtenerCantidades] Cantidad en despacho:', cantidadDespacho);
+    //console.log('[ObtenerCantidades] Cantidad en despacho:', cantidadDespacho);
 
-    // Extrae el número de tcol (por ejemplo, 't3' => 3)
     const tval = parseInt(tcol.replace('t', ''), 10);
 
     const url = `${environment.apiUrl}/production/pieza?iddh=${despacho.iddh}&idmod=${despacho.idmod}&tval=${tval}`;
-    console.log('[ObtenerCantidades] URL construida:', url);
+    //console.log('[ObtenerCantidades] URL construida:', url);
 
     this.http.get<any[]>(url).subscribe({
       next: (piezas: any[]) => {
-        console.log('[ObtenerCantidades] Piezas recibidas:', piezas.length);
+        //console.log('[ObtenerCantidades] Piezas recibidas:', piezas.length);
 
         const piezasActualizadas = piezas.map(p => {
           const cntPieza = p.cnt || 0;
           const cantidadRestante = Math.max(cantidadDespacho - cntPieza, 0);
 
-          console.log(`[ObtenerCantidades] ${p.pieza}: Despacho ${cantidadDespacho} - cnt ${cntPieza} = ${cantidadRestante}`);
+          //console.log(`[ObtenerCantidades] ${p.pieza}: Despacho ${cantidadDespacho} - cnt ${cntPieza} = ${cantidadRestante}`);
 
           return {
             ...p,
@@ -277,12 +275,10 @@ export class Body {
       next: (producciones: any[]) => {
         const resultados: { columna: string; cantidadOriginal: number; cntTotal: number; cantidadRestante: number }[] = [];
 
-        // Recorremos todas las columnas t1...t11
         for (let i = 1; i <= 11; i++) {
           const col = `t${i}`;
           const cantidadOriginal = despacho[col] || 0;
 
-          // Filtrar producciones con el mismo tvalor
           const produccionesFiltradas = producciones.filter(p => p.tvalor === i);
           const cntTotal = produccionesFiltradas.reduce((sum, p) => sum + (p.cnt || 0), 0);
           const cantidadRestante = Math.max(cantidadOriginal - cntTotal, 0);
@@ -303,13 +299,43 @@ export class Body {
     });
   }
 
-  ObtenerImagenes(prenda: any): string {
+  ObtenerImagenes(prenda: any, reducirCalidad: boolean = false, calidad: number = 0.5): string | Promise<string> {
     const url = `${envImg.apiUrl}${envImg.imageBasePath}${prenda.mod}/${prenda.mod}.png?size=small`;
     if (this.imageCache.has(url)) {
       return this.imageCache.get(url)!;
     }
     this.imageCache.set(url, url);
+
+    if (reducirCalidad) {
+      return this.reducirCalidadImagen(url, calidad).then(dataUrl => {
+        this.imageCache.set(url, dataUrl);
+        return dataUrl;
+      });
+    }
+
     return url;
+  }
+
+  async reducirCalidadImagen(imageUrl: string, quality: number = 0.5): Promise<string> {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.crossOrigin = 'Anonymous';
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = img.width;
+        canvas.height = img.height;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          reject('No se pudo obtener el contexto del canvas');
+          return;
+        }
+        ctx.drawImage(img, 0, 0);
+        const dataUrl = canvas.toDataURL('image/jpeg', quality);
+        resolve(dataUrl);
+      };
+      img.onerror = (err) => reject(err);
+      img.src = imageUrl;
+    });
   }
 
   ErrorImagen(event: Event) {
@@ -318,30 +344,6 @@ export class Body {
     target.src = 'notfound.png';
   }
 
-  verExcel() {
-    const mod = this.selectedPrenda.mod;
-    const url = `${envExcel.apiUrl}${envExcel.ExcelBasePath}/${mod}/Produccion/${mod}.xlsx`;
-    console.log('[verExcel] Modelo seleccionado:', mod);
-    console.log('[verExcel] URL construida:', url);
-
-    fetch(url)
-      .then(res => {
-        console.log('[verExcel] Respuesta fetch status:', res.status);
-        return res.arrayBuffer();
-      })
-      .then(buffer => {
-        console.log('[verExcel] Buffer recibido, tamaño:', buffer.byteLength);
-        const workbook = XLSX.read(buffer, { type: 'array' });
-        const sheetName = workbook.SheetNames[0];
-        console.log('[verExcel] Nombre de la hoja:', sheetName);
-        const data = XLSX.utils.sheet_to_json(workbook.Sheets[sheetName], { header: 1 });
-        console.log('[verExcel] Datos extraídos:', data);
-        this.dialog.open(DialogExcel, { data });
-      })
-      .catch(error => {
-        console.error('[verExcel] Error al cargar el Excel:', error);
-      });
-  }
 
   // ==============================================================================================================================================================================================================================================
   // ===== FUNCIONES ==============================================================================================================================================================================================================================
@@ -444,6 +446,16 @@ export class Body {
     } else {
       console.warn('[seleccionarTalla] No hay despacho seleccionado.');
     }
+  }
+
+  abrirModalExcel() {
+    const mod = this.selectedPrenda.mod;
+    const url = `${envExcel.apiUrl}${envExcel.ExcelBasePath}${mod}/Produccion/${mod}.xlsx`;
+    this.dialog.open(DialogExcel, {
+      width: '90vw',
+      height: '80vh',
+      data: { url }
+    });
   }
 
   // =======================================================================================================================
