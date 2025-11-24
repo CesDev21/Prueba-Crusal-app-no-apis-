@@ -30,7 +30,7 @@ export class BarraLateral implements OnInit {
     this.isBrowser = typeof window !== 'undefined';
   } ngOnInit(): void {
     if (!this.isBrowser) {
-      console.warn('[BarraLateral] Ejecutando en servidor — llamada HTTP omitida.');
+     //console.warn('[BarraLateral] Ejecutando en servidor — llamada HTTP omitida.');
       return;
     }
     const url = `${environment.apiUrl}/turno/All`;
