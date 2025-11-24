@@ -31,28 +31,16 @@ export class WebusbService {
   private async ensureOpened(): Promise<void> {
     if (!this.device) throw new Error('No device');
     try {
-      
       await this.device.open();
     } catch (e) {
-      throw new Error('Failed to open USB device: ' + (e && (e as Error).message ? (e as Error).message : e));
+      // Mensaje claro para el usuario
+      throw new Error(
+        'Failed to open USB device: ' +
+        (e && (e as Error).message ? (e as Error).message : e) +
+        '. Esto suele ocurrir si el dispositivo está bloqueado por otra aplicación, driver o pestaña. Cierra todas las aplicaciones que puedan usar la impresora, desconéctala y vuelve a conectarla, y reinicia el navegador si es necesario.'
+      );
     }
-
-    
-    try {
-      if (!this.device.configuration) {
-        await this.device.selectConfiguration(1);
-      }
-    } catch { /* ignore */ }
-
-    try {
-      if (this.iface !== null) {
-        await (this.device as any).claimInterface(this.iface);
-      } else {
-        try { await (this.device as any).claimInterface(0); this.iface = 0; } catch { /* ignore */ }
-      }
-    } catch (e) {
-      console.warn('claimInterface failed:', e);
-    }
+    // ...existing code...
   }
 
   async connectDevice(device: USBDevice): Promise<void> {
@@ -92,6 +80,14 @@ export class WebusbService {
             this.iface = ifaceNum;
             this.outEndpoint = out.endpointNumber ?? out.endpoint ?? this.outEndpoint;
             try {
+              if ((this.device as any).detachKernelDriver) {
+                await (this.device as any).detachKernelDriver(ifaceNum);
+                console.log(`[WebUSB] Kernel driver detach en interfaz ${ifaceNum}.`);
+              }
+            } catch (detachErr) {
+              console.warn(`[WebUSB] No se pudo detach kernel driver en interfaz ${ifaceNum}:`, detachErr);
+            }
+            try {
               await (this.device as any).claimInterface(ifaceNum);
               console.log(`[WebUSB] Interfaz ${ifaceNum} reclamada. Endpoint OUT: ${this.outEndpoint}`);
             } catch (claimErr) {
@@ -107,6 +103,7 @@ export class WebusbService {
         // fallback: try claim interface 0
         const fallbackIface = 0;
         this.iface = fallbackIface;
+
         try {
           await (this.device as any).claimInterface(fallbackIface);
           console.log('[WebUSB] Interfaz 0 reclamada como fallback.');
@@ -153,7 +150,7 @@ export class WebusbService {
   }
 
   async sendBase64(base64: string, endpoint?: number): Promise<void> {
-    
+
     const match = base64.match(/data:.*;base64,(.*)$/);
     const b64 = match ? match[1] : base64;
     const raw = atob(b64);

@@ -90,27 +90,32 @@ export class QzService {
 
   async ensureQz(): Promise<void> {
     if (typeof (window as any).qz !== 'undefined') return;
-    // Intentar localhost (QZ Tray) primero.
+
+    // 1. Intentar cargar desde /assets local (el que ya tienes)
     try {
-      await this.loadScript('https://localhost:8181/qz-tray.js');
-      // damos más tiempo a la inicialización local
-      const okLocal = await this.waitForQz(10000, 200);
-      if (okLocal) return;
-      // si el script se cargó (onload) pero qz no se definió, avisar y esperar al usuario
-      console.warn('[QzService] qz script loaded from localhost but window.qz not defined yet. Asegúrate de que la app QZ Tray esté ejecutándose y su certificado fue aceptado.');
+      await this.loadScript('/assets/qz-tray.js');
+      const okLocal = await this.waitForQz(5000, 200);
+      if (okLocal) {
+        console.log('[QzService] qz cargado desde /assets/qz-tray.js');
+        return;
+      }
+    } catch (err) {
+      console.warn('[QzService] fallo al cargar qz desde /assets:', err);
+    }
+
+    // 2. Intentar localhost (QZ Tray)
+    try {
+      await this.loadScript('https://localhost:8181/assets/qz-tray.js');
+      const okLocalhost = await this.waitForQz(10000, 200);
+      if (okLocalhost) {
+        console.log('[QzService] qz cargado desde localhost:8181');
+        return;
+      }
     } catch (err) {
       console.warn('[QzService] fallo al cargar qz desde localhost:', err);
     }
 
-    // Fallback CDN (solo si quieres permitir CDN en CSP)
-     try {
-      await this.loadScript('https://qz.io/js/qz-tray.js');
-      if (await this.waitForQz(5000, 200)) return;
-    } catch (err) {
-      console.warn('[QzService] fallo al cargar qz desde qz.io:', err);
-    }
-
-    throw new Error('qz-tray script not available. Asegúrate de QZ Tray en el cliente (https://localhost:8181), haber aceptado el certificado, o de tener /assets/qz-tray.js en tu app.');
+    throw new Error('qz-tray script not available. Asegúrate de tener /assets/qz-tray.js en tu app o QZ Tray corriendo en https://localhost:8181.');
   }
 
   async connect(): Promise<void> {
