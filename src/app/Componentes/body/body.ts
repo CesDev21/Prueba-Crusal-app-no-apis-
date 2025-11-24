@@ -448,6 +448,7 @@ export class Body {
     }
   }
 
+  //PENDIENTE 
   abrirModalExcel() {
     const mod = this.selectedPrenda.mod;
     const url = `${envExcel.apiUrl}${envExcel.ExcelBasePath}${mod}/Produccion/${mod}.xlsx`;

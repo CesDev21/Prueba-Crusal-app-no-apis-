@@ -16,3 +16,48 @@
     <p class="user-message">Bienvenido {{ userName | titlecase }}</p>
   </div>
 </ul>
+
+
+<!-- 
+<ul
+  class="flex flex-col justify-center items-center h-screen w-full p-4 gap-4 bg-white min-w-[70px] max-w-[350px] select-none overflow-y-hidden">
+  <div class="flex justify-center items-center w-full pt-28 mt-6 mb-0 bg-transparent overflow-visible">
+    <mat-icon class="
+    text-gray-700
+    w-20 h-20         
+    md:w-32 md:h-32   
+    md:text-[8rem]    
+    lg:w-40 lg:h-40   
+    lg:text-[10rem]
+    xl:w-48 xl:h-48   
+    xl:text-[12rem]
+    2xl:w-56 2xl:h-56 
+    2xl:text-[14rem]
+  "> account_circle
+    </mat-icon>
+  </div>
+
+ 
+  <li *ngFor="let machine of machines">
+    <button type="button" class="w-35 md:w-50 md:h-13 
+             lg:w-50 lg:h-14 
+             xl:w-59 xl:h-16
+             2xl:w-64 h-10 2xl:h-16
+             flex items-center justify-center gap-2 rounded-full border-4 border-gray-800 bg-transparent
+             transition-colors duration-300 font-semibold text-gray-700 text-base sm:text-lg md:text-xl lg:text-xl xl:text-xl 2xl:text-2xl mx-auto text-center
+             hover:bg-gray-800 hover:text-white hover:scale-105" [class.active]="machine === selectedMachine"
+      [ngClass]="{'bg-gray-800 text-white': machine === selectedMachine}" (click)="onClickMachine(machine)">
+      <span>{{ machine }}</span>
+    </button>
+  </li>
+
+  <div class="mt-auto text-center py-4 bg-white relative bottom-0 z-10 select-none">
+    <img class="w-4/5 max-w-[350px] h-auto mx-auto mb-2 md:w-[170px] lg:w-[200px] xl:w-[210px] 2xl:w-[150px]"
+      src="cms+530.png" alt="cms530-image" />
+    <p
+      class="capitalize font-roboto font-medium text-gray-700 py-4 bg-white text-base sm:text-lg md:text-xl lg:text-xl xl:text-xl 2xl:text-2xl">
+      Bienvenido {{ userName | titlecase }}
+    </p>
+  </div>
+</ul>
+-->

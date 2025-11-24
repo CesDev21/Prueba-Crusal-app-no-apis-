@@ -108,6 +108,7 @@ mat-sidenav-content {
 
 /* ============================================= */
 /* 📱 Pantallas pequeñas (hasta 900px) */
+
 @media (max-width: 900px) {
   mat-sidenav {
     width: 18vw;
@@ -118,6 +119,7 @@ mat-sidenav-content {
 
 /* ============================================= */
 /* 💻 Pantallas medianas (hasta 1200px) */
+
 @media (max-width: 1200px) {
   mat-sidenav {
     width: 20vw;
@@ -128,6 +130,7 @@ mat-sidenav-content {
 
 /* ============================================= */
 /* 💻 Pantallas intermedias (hasta 1320px) */
+
 @media (max-width: 1320px) {
   mat-sidenav {
     width: 22vw;
@@ -138,6 +141,7 @@ mat-sidenav-content {
 
 /* ============================================= */
 /* 🖥️ Pantallas grandes (más de 1400px) */
+
 @media (min-width: 1400px) {
   mat-sidenav {
     width: 24vw;

@@ -11,6 +11,10 @@ import { MatDialog } from '@angular/material/dialog';
 import { environment } from '../../../environments/environment.local';
 import Swal from 'sweetalert2';
 import html2canvas from 'html2canvas';
+import { QzService } from '../../../core/services/qz-service';
+import { WebusbService } from '../../../core/services/webusb-service';
+import EscPosEncoder from 'escpos-buffer';
+
 
 @Component({
   selector: 'app-dialog-pieza',
@@ -18,6 +22,7 @@ import html2canvas from 'html2canvas';
   standalone: true,
   templateUrl: './dialog-pieza.html',
   styleUrl: './dialog-pieza.css',
+  providers: [QzService]
 })
 
 export class DialogPieza {
@@ -52,7 +57,7 @@ export class DialogPieza {
   impresionDialogRef: any;
 
   constructor(
-    public dialogRef: MatDialogRef<DialogPieza>, private http: HttpClient, private dialog: MatDialog,
+    public dialogRef: MatDialogRef<DialogPieza>, private http: HttpClient, private dialog: MatDialog, private qzService: QzService, private webusbService: WebusbService,
     @Inject(MAT_DIALOG_DATA) public data: any
   ) {
     //PIEZA
@@ -131,7 +136,7 @@ export class DialogPieza {
         console.log('[EnviarProduccion] Datos enviados con éxito:', response);
 
         // Imprimir boleta
-        this.imprimirTabla();
+        //this.imprimirTablaPc();
 
         // Cerrar diálogo y enviar señal para actualizar
         this.dialogRef.close({
@@ -247,103 +252,52 @@ export class DialogPieza {
       }
     }).then(result => {
       if (result.isConfirmed) {
-        this.imprimirTabla();
+        this.imprimirTablaPc();
         //this.EnviarProduccion();
       }
     });
   }
 
-  imprimirTabla(dialogRef?: MatDialogRef<DialogPieza>) {
+  async imprimirTablaPc(dialogRef?: MatDialogRef<DialogPieza>) {
     const tabla = document.querySelector('.swal-boleta-label') as HTMLElement;
     if (!tabla) {
       console.error('[imprimirTabla] No se encontró la tabla para exportar.');
       return;
     }
-    html2canvas(tabla, {
-      scale: 2, // Mejor calidad para impresión térmica
-      backgroundColor: '#fff'
-    }).then(canvas => {
-      const imgData = canvas.toDataURL('image/png');
-      const width = 1450;
-      const height = 1100;
-      const left = window.screenX + (window.outerWidth - width) / 2;
-      const top = window.screenY + (window.outerHeight - height) / 2;
-      const printWindow = window.open(
-        '',
-        '',
-        `width=${width},height=${height},left=${left},top=${top},modal=yes,toolbar=no,location=no,status=no,menubar=no,scrollbars=no,resizable=no`
-      );
-      if (printWindow) {
-        printWindow.document.write(`
-        <html>
-          <head>
-            <title>Imprimir Boleta</title>
-            <style>
-              @media print {
-                body {
-                  margin: 0;
-                  width: 76mm;
-                  height: 52mm;
-                  display: flex;
-                  justify-content: center;
-                  align-items: center;
-                  background: #fff;
-                }
-                img {
-                  width: 76mm !important;
-                  height: 52mm;
-                  max-height: 52mm;
-                  display: block;
-                  margin: 0 auto;
-                }
-              }
-              body {
-                margin: 0;
-                width: 76mm;
-                height: 52mm;
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                background: #fff;
-              }
-              img {
-                width: 76mm !important;
-                height: 52mm;
-                max-height: 52mm;
-                display: block;
-                margin: 0 auto;
-              }
-            </style>
-          </head>
-          <body>
-            <img src="${imgData}" />
-            <script>
-              window.onload = function() {
-                console.log('[printWindow] onload: Llamando a window.print()');
-                window.print();
-              }
-              window.onafterprint = function() {
-                console.log('[printWindow] onafterprint: Cerrando ventana');
-                window.close();
-              }
-            <\/script>
-          </body>
-        </html>
-      `);
-        printWindow.document.close();
+    try {
+      //Convertir tabla a imagen
+      const canvas = await html2canvas(tabla, { scale: 2, backgroundColor: '#fff' });
+      const imgBase64 = canvas.toDataURL('image/png');
+      console.log("[imprimirTabla] Imagen generada", imgBase64.substring(0, 50));
 
-        printWindow.onafterprint = () => {
+      //Conectar QZ Tray
+      await this.qzService.connect();
+      console.log("[imprimirTabla] QZ Tray conectado");
 
-        };
-      } else {
-        console.error('[imprimirTabla] No se pudo abrir la ventana de impresión.');
-        //this.EnviarProduccion();
-      }
-    }).catch(err => {
-      console.error('[imprimirTabla] Error en html2canvas:', err);
-    });
+      //Obtener impresoras disponibles
+      const printers = await this.qzService.getPrinters();
+      console.log("[imprimirTabla] Impresoras detectadas:", printers);
+
+      //Seleccionar impresora automáticamente
+      const printerName =
+        printers.find(p =>
+          p.toLowerCase().includes("xp") ||
+          p.toLowerCase().includes("xprinter") ||
+          p.toLowerCase().includes("420")
+        ) ?? printers[0];
+      console.log("[imprimirTabla] Impresora seleccionada:", printerName);
+
+      //Imprimir usando el servicio (no usar qz directamente)
+      await this.qzService.printImage(printerName, imgBase64);
+
+      console.log("[imprimirTabla] Impresión completada");
+
+      // dialogRef?.close(); // si quieres cerrar el diálogo después de imprimir
+
+    } catch (err) {
+      console.error("[imprimirTabla] Error:", err);
+    }
   }
-
 }
 
 
@@ -415,3 +369,23 @@ generarCodigoBarras(prenda: any) {
   }, 100);
 }*/
 
+/*
+async imprimirTablaWebUsb() {
+  const tabla = document.querySelector('.swal-boleta-label') as HTMLElement;
+  if (!tabla) return;
+
+  const canvas = await html2canvas(tabla, { scale: 2, backgroundColor: '#fff' });
+  const imgDataUrl = canvas.toDataURL('image/png');
+
+  await this.webusbService.requestDevice(0x2D37, 0x83D7);
+
+  const encoder = EscPosEncoder(); 
+  encoder.initialize();
+  encoder.image(imgDataUrl);
+  encoder.cut();
+
+  const bytes = encoder.encode();
+  await this.webusbService.sendData(bytes);
+
+  console.log('Impresión completada');
+}*/
