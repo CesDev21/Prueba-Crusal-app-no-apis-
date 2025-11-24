@@ -20,7 +20,6 @@ import { DialogExcel } from '../dialog-excel/dialog-excel';
   templateUrl: './body.html',
   styleUrl: './body.css',
 })
-
 export class Body {
   // INPUTS
   @Input() maquina: string = '';
@@ -60,7 +59,13 @@ export class Body {
   private imageCache = new Map<string, string>();
   isImageLoading: boolean = false;
 
-  constructor(private http: HttpClient, private cd: ChangeDetectorRef, private dialog: MatDialog, private cache: CacheService) { }
+  // Nuevo flag para saber si se está en el navegador
+  isBrowser: boolean = typeof window !== 'undefined';
+
+  constructor(private http: HttpClient, private cd: ChangeDetectorRef, private dialog: MatDialog, private cache: CacheService) {
+    // ...existing code...
+    this.isBrowser = typeof window !== 'undefined';
+  }
 
 
   // ==============================================================================================================================================================================================================================================
@@ -68,6 +73,11 @@ export class Body {
   // ==============================================================================================================================================================================================================================================
 
   ngOnChanges(changes: SimpleChanges) {
+    if (!this.isBrowser) {
+      // Evitar ejecutar lógica que hace llamadas HTTP durante la prerenderización/SSR
+      return;
+    }
+
     if (changes['maquina'] && this.maquina) {
       this.ObtenerMaquina(this.maquina);
     }
@@ -94,6 +104,10 @@ export class Body {
   // ==============================================================================================================================================================================================================================================
 
   ObtenerMaquina(maq: any) {
+    if (!this.isBrowser) {
+      console.warn('[ObtenerMaquina] Ejecutando en servidor — llamada HTTP omitida.');
+      return;
+    }
     const maqStr = (maq ?? '').toString().trim();
     if (!maqStr) {
       console.warn('[ObtenerMaquina] Máquina vacía, no se realizará la llamada.');
