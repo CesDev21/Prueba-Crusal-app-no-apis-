@@ -1,4 +1,4 @@
-import { Component, Inject, ViewChild } from '@angular/core';
+import { Component, Inject, ViewChild, OnDestroy } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { CommonModule } from '@angular/common';
 import { MatDialogModule } from '@angular/material/dialog';
@@ -212,10 +212,7 @@ export class DialogPieza {
 
   AlertaSwal(): void {
     const fechaImpresion = this.fecha.replace('T', '<br>');
-    /*
-    console.log({
-      mod: this.mod, cliente: this.cliente, fecha: this.fecha, cantidad: this.cantidad, descripcion: `${this.programador} ${this.tejido} ${this.titulo}`, talla: this.talla, despacho: this.despacho, color: this.color, operario: this.userName
-    });*/
+
     Swal.fire({
       title: '¿Deseas Imprimir datos?',
       html: `
@@ -248,30 +245,223 @@ export class DialogPieza {
         cancelButton: 'btn-cancelar'
       },
       buttonsStyling: false,
-      didOpen: () => {
-        //document.querySelector('.btn-confirmar')?.addEventListener('click', imprimirSoloTablaSwal);
-      }
-    }).then(result => {
-      if (result.isConfirmed) {
-        this.cerrarDriverUsb();
-        this.imprimirTablaQZ();
-        //this.EnviarProduccion();
+      preConfirm: async () => {
+        try {
+          // 1. Enviar producción primero
+          await this.EnviarProduccionPromise();
+
+          // 2. Imprimir automáticamente
+          await this.imprimirTablaQZ();
+
+          return { success: true };
+        } catch (error) {
+          Swal.showValidationMessage(`Error: ${error}`);
+          return { success: false };
+        }
+      },
+      allowOutsideClick: () => !Swal.isLoading()
+    }).then((result) => {
+      if (result.isConfirmed && result.value?.success) {
+        Swal.fire({
+          icon: 'success',
+          title: '¡Éxito!',
+          text: 'Datos enviados e impresos correctamente',
+          timer: 2000,
+          showConfirmButton: false
+        });
+
+        // Cerrar el diálogo principal
+        this.dialogRef.close({
+          success: true,
+          recargarPiezas: true,
+          iddh: this.iddh,
+          idmod: this.data.prenda?.idmod,
+          tvalor: this.tvalor,
+          tcol: this.data.talla?.columnas
+        });
       }
     });
   }
 
-  async cerrarDriverUsb() {
-    if (this.usbDevice) {
-      try {
-        await this.webusbService.closeDevice();
-        this.usbDevice = null;
-        console.log('[WebUSB] Dispositivo USB cerrado y liberado.');
-      } catch (err) {
-        console.error('[WebUSB] Error al cerrar el dispositivo:', err);
+  private EnviarProduccionPromise(): Promise<void> {
+    return new Promise((resolve, reject) => {
+      const url = `${environment.apiUrl}/production`;
+      const body = {
+        iddh: this.iddh,
+        idusr: this.idusr,
+        idmaq: this.idmaq,
+        turno: this.turno,
+        area: this.area,
+        operacion: this.pieza,
+        tvalor: this.tvalor,
+        cantidad: this.cantidad,
+        talla: this.talla,
+        arreglo: this.arreglo,
+        fallo: this.fallo,
+        fecha: this.fecha,
+        estado: "TEJIDO"
+      };
+
+      this.http.post(url, body).subscribe({
+        next: (response) => {
+          console.log('[EnviarProduccion] Datos enviados con éxito:', response);
+          resolve();
+        },
+        error: (err) => {
+          console.error('[EnviarProduccion] Error:', err);
+          reject(err);
+        }
+      });
+    });
+  }
+
+  async imprimirTablaQZ(): Promise<void> {
+    const tabla = document.querySelector('.swal-boleta-label') as HTMLElement;
+    if (!tabla) {
+      throw new Error('No se encontró la tabla para exportar.');
+    }
+
+    try {
+      console.log("[imprimirTabla] Generando imagen de la tabla...");
+
+      // Convertir tabla a imagen con configuración optimizada
+      const canvas = await html2canvas(tabla, {
+        scale: 2,
+        backgroundColor: '#fff',
+        logging: false,
+        useCORS: true
+      });
+
+      const imgBase64 = canvas.toDataURL('image/png');
+      console.log("[imprimirTabla] Imagen generada:", imgBase64.substring(0, 100) + '...');
+
+      // Conectar QZ Tray
+      console.log("[imprimirTabla] Conectando a QZ Tray...");
+      await this.qzService.connect();
+      console.log("[imprimirTabla] ✅ QZ Tray conectado");
+
+      // Obtener impresoras disponibles
+      const printers = await this.qzService.getPrinters();
+      console.log("[imprimirTabla] Impresoras detectadas:", printers);
+
+      // Seleccionar impresora Xprinter automáticamente
+      const printerName = printers.find(p =>
+        p.toLowerCase().includes("xp-420b") ||
+        p.toLowerCase().includes("xprinter")
+      ) ?? printers[0];
+
+      if (!printerName) {
+        throw new Error('No se encontró ninguna impresora disponible.');
       }
+
+      console.log("[imprimirTabla] 🖨️ Impresora seleccionada:", printerName);
+
+      // Imprimir
+      await this.qzService.printImage(printerName, imgBase64);
+      console.log("[imprimirTabla] ✅ Impresión completada exitosamente");
+
+    } catch (error) {
+      console.error("[imprimirTabla] ❌ Error al imprimir:", error);
+
+      // Mostrar error al usuario
+      Swal.fire({
+        icon: 'error',
+        title: 'Error de Impresión',
+        text: `No se pudo imprimir: ${error}`,
+        confirmButtonText: 'Entendido'
+      });
+
+      throw error;
     }
   }
 
+  // ngOnDestroy(): void {
+  //   this.qzService.disconnect().catch(err => 
+  //     console.warn('[DialogPieza] Error al desconectar QZ Tray:', err)
+  //   );
+  // }
+
+
+}
+
+/*
+  async imprimirTablaWebUsb() {
+    if (document.querySelector('meta[http-equiv="Content-Security-Policy"]')) {
+      console.log('[CSP] Meta Content-Security-Policy detectada:', document.querySelector('meta[http-equiv="Content-Security-Policy"]')?.getAttribute('content'));
+    } else {
+      console.log('[CSP] No se detectó meta Content-Security-Policy.');
+    }
+
+    if (!this.webusbService.isSupported()) {
+      console.warn('[WebUSB] El navegador no soporta WebUSB.');
+      return;
+    } else {
+      console.log('[WebUSB] El navegador soporta WebUSB.');
+    }
+
+    const tabla = document.querySelector('.swal-boleta-label') as HTMLElement;
+    if (!tabla) {
+      console.error('[imprimirTablaWebUsb] No se encontró la tabla para exportar.');
+      return;
+    }
+
+    try {
+      const canvas = await html2canvas(tabla, { scale: 2, backgroundColor: '#fff' });
+      const imgBase64 = canvas.toDataURL('image/png');
+      console.log('[imprimirTablaWebUsb] Imagen generada:', imgBase64.substring(0, 50));
+
+      const VENDOR_ID = 0x2D37;
+
+      if (!this.usbDevice) {
+        this.usbDevice = await this.webusbService.requestDevice(VENDOR_ID);
+      }
+
+      if (!this.usbDevice) {
+        console.error('[imprimirTablaWebUsb] Usuario no seleccionó dispositivo WebUSB.');
+        return;
+      }
+
+      if ((this.usbDevice as any).opened) {
+        console.log('[imprimirTablaWebUsb] El dispositivo ya está abierto.');
+      } else {
+        try {
+          await this.webusbService.connectDevice(this.usbDevice);
+          console.log('[imprimirTablaWebUsb] Dispositivo USB abierto correctamente.');
+        } catch (err: any) {
+          console.error('[imprimirTablaWebUsb] Error al conectar dispositivo:', err);
+          this.usbDevice = null;
+          Swal.fire({
+            icon: 'error',
+            title: 'Acceso denegado a la impresora',
+            text: 'La impresora está bloqueada por otra aplicación, pestaña o driver. Cierra otras apps, desconecta y vuelve a conectar la impresora, y recarga la página.'
+          });
+          return;
+        }
+      }
+
+      if (!this.usbDevice) {
+        console.error('[imprimirTablaWebUsb] Usuario no seleccionó dispositivo WebUSB.');
+        return;
+      } else {
+        console.log('[imprimirTablaWebUsb] Dispositivo USB seleccionado:', this.usbDevice.productName, this.usbDevice.manufacturerName, this.usbDevice.serialNumber);
+      }
+
+      try {
+        await this.webusbService.connectDevice(this.usbDevice);
+        console.log('[imprimirTablaWebUsb] Dispositivo USB abierto correctamente.');
+      } catch (err: any) {
+        console.error('[imprimirTablaWebUsb] Error al conectar dispositivo:', err);
+        this.usbDevice = null;
+        return;
+      }
+
+    } catch (err) {
+      console.error('[imprimirTablaWebUsb] Error:', err);
+      try { await this.webusbService.closeDevice(); } catch {  }
+    }
+  }*/
+
+/*
   async imprimirTablaQZ(dialogRef?: MatDialogRef<DialogPieza>) {
     const tabla = document.querySelector('.swal-boleta-label') as HTMLElement;
     if (!tabla) {
@@ -311,10 +501,7 @@ export class DialogPieza {
     } catch (err) {
       console.error("[imprimirTabla] Error:", err);
     }
-  }
-
-}
-
+  }*/
 
 /*
   async imprimirTablaWebUsb() {

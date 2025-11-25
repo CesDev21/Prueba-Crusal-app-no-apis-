@@ -130,14 +130,67 @@ export class QzService {
     return qz.printers.find();
   }
 
-  printImage(printerName: string, imgBase64: string): Promise<void> {
-    const config = qz.configs.create(printerName, {
-      scaleContent: false,
-      rasterize: true,
-      size: { width: 76, height: 52, units: 'mm' }
-    });
-    return qz.print(config, [
-      { type: 'image', format: 'png', data: imgBase64 }
-    ]);
+  async printImage(printerName: string, imgBase64: string): Promise<void> {
+    try {
+      // Opción 1: Intentar con comandos ESC/POS
+      const config = qz.configs.create(printerName);
+
+      await qz.print(config, [
+        {
+          type: 'pixel',
+          format: 'image',
+          flavor: 'base64',
+          data: imgBase64,
+          options: {
+            language: 'ESCPOS',
+            dotDensity: 'double'
+          }
+        },
+        '\x1D\x56\x00' // Comando de corte
+      ]);
+
+      console.log('[QzService] Impresión completada con ESCPOS');
+    } catch (error) {
+      console.warn('[QzService] Fallo con ESCPOS, intentando método alternativo:', error);
+
+      // Opción 2: Método alternativo sin comandos especiales
+      const configAlt = qz.configs.create(printerName, {
+        scaleContent: true,
+        rasterize: true,
+        colorType: 'grayscale',
+        size: { width: 3, height: 2, units: 'in' }
+      });
+
+      await qz.print(configAlt, [
+        {
+          type: 'pixel',
+          format: 'image',
+          flavor: 'base64',
+          data: imgBase64
+        }
+      ]);
+
+      console.log('[QzService] Impresión completada con método alternativo');
+    }
   }
+
+  async isQzRunning(): Promise<boolean> {
+    try {
+      await this.connect();
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  async checkAndStartQz(): Promise<void> {
+    const isRunning = await this.isQzRunning();
+    if (!isRunning) {
+      throw new Error(
+        'QZ Tray no está ejecutándose. Por favor, inicia QZ Tray desde el menú de aplicaciones o la bandeja del sistema.'
+      );
+    }
+  }
+
+  
 }
