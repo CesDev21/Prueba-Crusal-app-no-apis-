@@ -128,7 +128,7 @@ input[matInput]::placeholder {
 .pieza-container::after {
   content: attr(pieza-nombre);
   position: absolute;
-  top: -0.9rem;
+  top: -0.8rem;
   left: 25%;
   transform: translateX(-50%);
   background-color: #F7FAF9;
@@ -147,7 +147,7 @@ input[matInput]::placeholder {
   border: 2px solid rgba(163, 163, 163, 0.5);
   box-shadow: #5d5f61;
   height: 5rem;
-  width: 17.8rem;
+  width: 18rem;
   max-width: 100%;
   display: flex;
   padding: 0.5rem;
