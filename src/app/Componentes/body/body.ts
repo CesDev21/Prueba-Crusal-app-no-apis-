@@ -579,14 +579,14 @@ export class Body {
       // Escuchar el cierre del diálogo
       dialogRef.afterClosed().subscribe(result => {
         if (result?.success && result?.recargarPiezas) {
-          console.log('[abrirDialog] Diálogo cerrado con éxito, actualizando cantidades...');
+          //console.log('[abrirDialog] Diálogo cerrado con éxito, actualizando cantidades...');
 
           // Actualizar las cantidades restantes
           if (despacho && talla) {
             this.ObtenerRestaPieza(despacho, talla.columnas, ({ cantidadDespacho, piezas }) => {
               this.piezasList = piezas;
               this.cd.detectChanges();
-              console.log('[abrirDialog] Piezas actualizadas:', this.piezasList);
+              //console.log('[abrirDialog] Piezas actualizadas:', this.piezasList);
             });
           }
         }

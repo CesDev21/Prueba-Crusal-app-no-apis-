@@ -247,11 +247,19 @@ export class DialogPieza {
       buttonsStyling: false,
       preConfirm: async () => {
         try {
-          // 1. Enviar producción primero
-          await this.EnviarProduccionPromise();
+          //await this.EnviarProduccionPromise();
 
-          // 2. Imprimir automáticamente
-          await this.imprimirTablaQZ();
+          console.log('[User Agent]', navigator.userAgent);
+          console.log('[Plataforma]', navigator.platform);
+
+          const isAndroid = /android/i.test(navigator.userAgent);
+          console.log('[isAndroid]', isAndroid);
+
+          if (isAndroid) {
+            await this.imprimirTablaAndroid();   //  ANDROID → RAWBT
+          } else {
+            await this.imprimirTablaPC();        //  PC → IDPrint
+          }
 
           return { success: true };
         } catch (error) {
@@ -270,7 +278,6 @@ export class DialogPieza {
           showConfirmButton: false
         });
 
-        // Cerrar el diálogo principal
         this.dialogRef.close({
           success: true,
           recargarPiezas: true,
@@ -283,106 +290,116 @@ export class DialogPieza {
     });
   }
 
-  private EnviarProduccionPromise(): Promise<void> {
-    return new Promise((resolve, reject) => {
-      const url = `${environment.apiUrl}/production`;
-      const body = {
-        iddh: this.iddh,
-        idusr: this.idusr,
-        idmaq: this.idmaq,
-        turno: this.turno,
-        area: this.area,
-        operacion: this.pieza,
-        tvalor: this.tvalor,
-        cantidad: this.cantidad,
-        talla: this.talla,
-        arreglo: this.arreglo,
-        fallo: this.fallo,
-        fecha: this.fecha,
-        estado: "TEJIDO"
-      };
-
-      this.http.post(url, body).subscribe({
-        next: (response) => {
-          console.log('[EnviarProduccion] Datos enviados con éxito:', response);
-          resolve();
-        },
-        error: (err) => {
-          console.error('[EnviarProduccion] Error:', err);
-          reject(err);
-        }
-      });
-    });
-  }
-
-  async imprimirTablaQZ(): Promise<void> {
+  async imprimirTablaPC(): Promise<void> {
     const tabla = document.querySelector('.swal-boleta-label') as HTMLElement;
-    if (!tabla) {
-      throw new Error('No se encontró la tabla para exportar.');
-    }
+    if (!tabla) throw new Error('No se encontró la tabla.');
+
+    const canvas = await html2canvas(tabla, {
+      scale: 2,
+      backgroundColor: '#fff'
+    });
+
+    const imgBase64 = canvas.toDataURL('image/png');
 
     try {
-      console.log("[imprimirTabla] Generando imagen de la tabla...");
+      await this.http.post("http://localhost:8000/print", {  // ✅ Ahora permitido por CSP
+        type: "image",
+        base64: imgBase64
+      }).toPromise();
 
-      // Convertir tabla a imagen con configuración optimizada
-      const canvas = await html2canvas(tabla, {
-        scale: 2,
-        backgroundColor: '#fff',
-        logging: false,
-        useCORS: true
-      });
-
-      const imgBase64 = canvas.toDataURL('image/png');
-      console.log("[imprimirTabla] Imagen generada:", imgBase64.substring(0, 100) + '...');
-
-      // Conectar QZ Tray
-      console.log("[imprimirTabla] Conectando a QZ Tray...");
-      await this.qzService.connect();
-      console.log("[imprimirTabla] ✅ QZ Tray conectado");
-
-      // Obtener impresoras disponibles
-      const printers = await this.qzService.getPrinters();
-      console.log("[imprimirTabla] Impresoras detectadas:", printers);
-
-      // Seleccionar impresora Xprinter automáticamente
-      const printerName = printers.find(p =>
-        p.toLowerCase().includes("xp-420b") ||
-        p.toLowerCase().includes("xprinter")
-      ) ?? printers[0];
-
-      if (!printerName) {
-        throw new Error('No se encontró ninguna impresora disponible.');
-      }
-
-      console.log("[imprimirTabla] 🖨️ Impresora seleccionada:", printerName);
-
-      // Imprimir
-      await this.qzService.printImage(printerName, imgBase64);
-      console.log("[imprimirTabla] ✅ Impresión completada exitosamente");
-
+      console.log("✅ Impresión enviada a IDPrint");
     } catch (error) {
-      console.error("[imprimirTabla] ❌ Error al imprimir:", error);
-
-      // Mostrar error al usuario
-      Swal.fire({
-        icon: 'error',
-        title: 'Error de Impresión',
-        text: `No se pudo imprimir: ${error}`,
-        confirmButtonText: 'Entendido'
-      });
-
-      throw error;
+      console.error("❌ Error IDPrint:", error);
+      throw new Error("IDPrint no está ejecutándose en este PC");
     }
   }
 
-  // ngOnDestroy(): void {
-  //   this.qzService.disconnect().catch(err => 
-  //     console.warn('[DialogPieza] Error al desconectar QZ Tray:', err)
-  //   );
-  // }
+  imprimirConRawBT(imgBase64: string) {
+    const raw = imgBase64.replace("data:image/png;base64,", "");
 
+    const url = "rawbt://print?base64=" + encodeURIComponent(raw);
 
+    const a = document.createElement("a");
+    a.href = url;
+    a.click();
+  }
+
+  async imprimirTablaAndroid(): Promise<void> {
+    const tabla = document.querySelector('.swal-boleta-label') as HTMLElement;
+    if (!tabla) throw new Error('No se encontró la tabla.');
+
+    const canvas = await html2canvas(tabla, {
+      scale: 2,
+      backgroundColor: '#fff'
+    });
+
+    const imgBase64 = canvas.toDataURL('image/png');
+
+    // Imprimir con RawBT
+    this.imprimirConRawBT(imgBase64);
+  }
 }
+
+/*
+async imprimirTablaQZ(): Promise<void> {
+  const tabla = document.querySelector('.swal-boleta-label') as HTMLElement;
+  if (!tabla) {
+    throw new Error('No se encontró la tabla para exportar.');
+  }
+
+  try {
+    console.log("[imprimirTabla] Generando imagen de la tabla...");
+
+    // Convertir tabla a imagen con configuración optimizada
+    const canvas = await html2canvas(tabla, {
+      scale: 2,
+      backgroundColor: '#fff',
+      logging: false,
+      useCORS: true
+    });
+
+    const imgBase64 = canvas.toDataURL('image/png');
+    console.log("[imprimirTabla] Imagen generada:", imgBase64.substring(0, 100) + '...');
+
+    // Conectar QZ Tray
+    console.log("[imprimirTabla] Conectando a QZ Tray...");
+    await this.qzService.connect();
+    console.log("[imprimirTabla] ✅ QZ Tray conectado");
+
+    // Obtener impresoras disponibles
+    const printers = await this.qzService.getPrinters();
+    console.log("[imprimirTabla] Impresoras detectadas:", printers);
+
+    // Seleccionar impresora Xprinter automáticamente
+    const printerName = printers.find(p =>
+      p.toLowerCase().includes("xp-420b") ||
+      p.toLowerCase().includes("xprinter")
+    ) ?? printers[0];
+
+    if (!printerName) {
+      throw new Error('No se encontró ninguna impresora disponible.');
+    }
+
+    console.log("[imprimirTabla] 🖨️ Impresora seleccionada:", printerName);
+
+    // Imprimir
+    await this.qzService.printImage(printerName, imgBase64);
+    console.log("[imprimirTabla] ✅ Impresión completada exitosamente");
+
+  } catch (error) {
+    console.error("[imprimirTabla] ❌ Error al imprimir:", error);
+
+    // Mostrar error al usuario
+    Swal.fire({
+      icon: 'error',
+      title: 'Error de Impresión',
+      text: `No se pudo imprimir: ${error}`,
+      confirmButtonText: 'Entendido'
+    });
+
+    throw error;
+  }
+}*/
 
 /*
   async imprimirTablaWebUsb() {

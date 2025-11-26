@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
-import { QzService } from '../../app/qz-service';
+import { QzService } from './qz-service';
 
 describe('QzService', () => {
   let service: QzService;
