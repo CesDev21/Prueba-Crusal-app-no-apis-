@@ -290,6 +290,7 @@ export class DialogPieza {
     });
   }
 
+
   async imprimirTablaPC(): Promise<void> {
     const tabla = document.querySelector('.swal-boleta-label') as HTMLElement;
     if (!tabla) throw new Error('No se encontró la tabla.');
