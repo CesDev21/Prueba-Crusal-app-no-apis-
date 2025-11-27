@@ -212,7 +212,6 @@ export class DialogPieza {
 
   AlertaSwal(): void {
     const fechaImpresion = this.fecha.replace('T', '<br>');
-
     Swal.fire({
       title: '¿Deseas Imprimir datos?',
       html: `
@@ -301,18 +300,22 @@ export class DialogPieza {
 
     const imgBase64 = canvas.toDataURL('image/png');
 
+    // 🔥 Usar siempre ngrok porque las subredes son diferentes
+    const NGROK_URL = 'https://january-multisonic-joan.ngrok-free.dev/print';
+
     try {
-      await this.http.post("http://localhost:8000/print", {  // ✅ Ahora permitido por CSP
-        type: "image",
-        base64: imgBase64
+      await this.http.post(NGROK_URL, {
+        base64: imgBase64,
+        printer: "USB"
       }).toPromise();
 
-      console.log("✅ Impresión enviada a IDPrint");
+      console.log("✅ Impresión enviada correctamente");
     } catch (error) {
-      console.error("❌ Error IDPrint:", error);
-      throw new Error("IDPrint no está ejecutándose en este PC");
+      console.error("❌ Error al conectar con el servidor de impresión:", error);
+      throw new Error("No se pudo conectar con el servidor de impresión");
     }
-  }
+}
+
 
   imprimirConRawBT(imgBase64: string) {
     const raw = imgBase64.replace("data:image/png;base64,", "");
@@ -326,6 +329,7 @@ export class DialogPieza {
 
   async imprimirTablaAndroid(): Promise<void> {
     const tabla = document.querySelector('.swal-boleta-label') as HTMLElement;
+
     if (!tabla) throw new Error('No se encontró la tabla.');
 
     const canvas = await html2canvas(tabla, {
@@ -339,6 +343,7 @@ export class DialogPieza {
     this.imprimirConRawBT(imgBase64);
   }
 }
+
 
 /*
 async imprimirTablaQZ(): Promise<void> {
