@@ -286,7 +286,7 @@ export class DialogPieza {
 
         try {
           // 🔥 PASO 1: IMPRIMIR (PC y Tablet usan ngrok)
-          console.log('[AlertaSwal] 🖨️ Iniciando proceso de impresión vía ngrok...');
+          //console.log('[AlertaSwal] 🖨️ Iniciando proceso de impresión vía ngrok...');
           
           await this.imprimirTablaPC(); // Ahora se usa para todos los dispositivos
           
@@ -308,19 +308,19 @@ export class DialogPieza {
 
         // 🔥 PASO 2: SOLO SI LA IMPRESIÓN FUE EXITOSA, GUARDAR EN LA BD
         if (!impresionExitosa) {
-          console.log('[AlertaSwal] ⚠️ Impresión no exitosa, no se guardará en BD');
+          //console.log('[AlertaSwal] ⚠️ Impresión no exitosa, no se guardará en BD');
           return { success: false, printed: false };
         }
 
         try {
-          console.log('[AlertaSwal] 💾 Impresión exitosa, procediendo a guardar en BD...');
+          //console.log('[AlertaSwal] 💾 Impresión exitosa, procediendo a guardar en BD...');
           //await this.EnviarProduccion();
           console.log('[AlertaSwal] ✅ Datos guardados en BD correctamente');
 
           return { success: true, printed: true };
 
         } catch (errorGuardado: any) {
-          console.error('[AlertaSwal] ❌ Error al guardar en BD:', errorGuardado);
+          //console.error('[AlertaSwal] ❌ Error al guardar en BD:', errorGuardado);
 
           const errorMessage = errorGuardado?.message || errorGuardado?.toString() || 'Error desconocido';
           
@@ -351,7 +351,7 @@ export class DialogPieza {
           tcol: this.data.talla?.columnas
         });
       } else if (result.isDismissed || (result.isConfirmed && !result.value?.success)) {
-        console.log('[AlertaSwal] Proceso cancelado o falló, diálogo permanece abierto');
+        //console.log('[AlertaSwal] Proceso cancelado o falló, diálogo permanece abierto');
       }
     });
   }
