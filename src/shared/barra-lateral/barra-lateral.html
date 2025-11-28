@@ -57,12 +57,9 @@
         flex items-center justify-center gap-1
         rounded-[30px]
         border-4
-        border-[#1d1c1cd6]
-        bg-transparent
         transition-all duration-200
         cursor-pointer
         font-semibold
-        text-[#474747]
         text-center
         mx-auto
         w-26 h-12
@@ -72,13 +69,11 @@
         lg:w-52 lg:h-16 lg:text-[1.4rem]
         xl:w-64 xl:h-16 xl:text-[1.5rem]
         2xl:w-72 2xl:h-16 2xl:text-[1.6rem]
-        hover:bg-[#1d1c1cd6] hover:text-white hover:scale-105 hover:border-[#1d1c1cd6]
-        active:bg-[#1d1c1cd6] active:text-white
       "
-      [class.active]="machine === selectedMachine"
       [ngClass]="{
-        'bg-[#1d1c1cd6] text-white': machine === selectedMachine
-      }"
+      'bg-[#1d1c1cd6] text-white shadow-lg': machine === selectedMachine,
+      'bg-transparent text-[#474747] hover:bg-[#1d1c1cd6] hover:text-white hover:scale-105': machine !== selectedMachine
+    }"
       (click)="onClickMachine(machine)"
     >
       <span>{{ machine }}</span>
