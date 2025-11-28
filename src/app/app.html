@@ -1,15 +1,46 @@
-<app-header class="fixed top-0 left-0 right-0 z-50"></app-header>
+<app-header class="fixed top-0 left-0 right-0 z-50" (menuToggle)="onMenuToggle()"></app-header>
 
-<mat-sidenav-container class="layout-container">
-  <!-- SIDENAV -->
-  <mat-sidenav class="sidebar-container" [style.width.px]="width()" mode="side" opened>
+<mat-sidenav-container class="h-screen flex overflow-hidden">
+  
+  <!-- SIDENAV con Tailwind responsive completo -->
+ <mat-sidenav
+    #sidenav 
+    class="
+      flex flex-col h-full bg-white border-r border-gray-400
+      shadow-[12px_0_32px_0_rgba(71,71,71,0.7)]
+      transition-[width] duration-300 ease-in-out
+      w-[120px] min-w-[120px] max-w-[140px]
+      sm:w-[150px] sm:min-w-[150px] sm:max-w-[180px]
+      md:w-[180px] md:min-w-[180px] md:max-w-[220px]
+      lg:w-[220px] lg:min-w-[220px] lg:max-w-[280px]
+      xl:w-[250px] xl:min-w-[250px] xl:max-w-[320px]
+      2xl:w-[280px] 2xl:min-w-[280px] 2xl:max-w-[350px]
+      rounded-none
+    "
+    [style.width.px]="width()" 
+    mode="side" 
+    [opened]="sidenavOpened()"
+    >
     <app-barra-lateral (machineSelected)="onMachineSelected($event)"></app-barra-lateral>
-  </mat-sidenav>
+</mat-sidenav>
 
-  <!-- CONTENIDO -->
-  <mat-sidenav-content class="content-container">
-    <div class="body-wrapper">
-      <app-body [maquina]="selectedMachine" ></app-body>
+  <!-- CONTENIDO PRINCIPAL -->
+  <mat-sidenav-content class="
+    flex-1 
+    bg-white 
+    overflow-y-auto 
+    h-screen
+    p-0 m-0
+  ">
+    <div class="
+      ml-0 
+      pt-[65px] 
+      pb-0 px-0
+      h-full
+      overflow-y-auto
+    ">
+      <app-body [maquina]="selectedMachine"></app-body>
     </div>
   </mat-sidenav-content>
+  
 </mat-sidenav-container>

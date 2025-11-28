@@ -17,15 +17,15 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
   standalone: true,
   styleUrl: './header.css',
 })
+
 export class Header {
   @Output() onToggle = new EventEmitter<void>();
+  @Output() menuToggle = new EventEmitter<void>();
 
-  
-  //userAvatar = '';
   darkMode = false;
   menuOpened = false;
-
   userMenuOpen = false;
+  isMenuActive = false; // Estado del botón de menú
 
   toggleUserMenu() {
     this.userMenuOpen = !this.userMenuOpen;
@@ -41,5 +41,11 @@ export class Header {
 
   logout() {
     this.closeUserMenu();
+  }
+
+  toggleMenu() {
+    this.isMenuActive = !this.isMenuActive;
+    this.menuToggle.emit();
+    //console.log('[Header] Menú Estado:', this.isMenuActive);
   }
 }

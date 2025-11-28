@@ -112,6 +112,7 @@ export class DialogPieza {
     //console.log('Datos recibidos en el diálogo:', data, this.area);
   }
 
+  /*
   EnviarProduccion() {
     const url = `${environment.apiUrl}/production`;
     const body = {
@@ -153,6 +154,41 @@ export class DialogPieza {
         console.error('[EnviarProduccion] Error al enviar producción:', err);
       }
     });
+  }*/
+
+  async EnviarProduccion(): Promise<void> {
+    const url = `${environment.apiUrl}/production`;
+    const body = {
+      iddh: this.iddh,
+      idusr: this.idusr,
+      idmaq: this.idmaq,
+      turno: this.turno,
+      area: this.area,
+      operacion: this.pieza,
+      tvalor: this.tvalor,
+      cantidad: this.cantidad,
+      talla: this.talla,
+      arreglo: this.arreglo,
+      fallo: this.fallo,
+      fecha: this.fecha,
+      estado: "TEJIDO"
+    };
+
+    console.log('[guardarProduccion] 💾 Guardando en BD:', body);
+
+     try {
+      const response = await this.http.post(url, body).toPromise();
+      console.log('[EnviarProduccionPromise] Datos guardados exitosamente:', response);
+    } catch (err) {
+      console.error('[EnviarProduccionPromise] Error al guardar en BD:', err);
+      
+      // Manejar el error de forma segura
+      const errorMessage = err instanceof Error 
+        ? err.message 
+        : String(err);
+      
+      throw new Error(`Error al guardar en la base de datos: ${errorMessage}`);
+    }
   }
 
   preventSigns(event: KeyboardEvent) {
@@ -244,6 +280,217 @@ export class DialogPieza {
         cancelButton: 'btn-cancelar'
       },
       buttonsStyling: false,
+      showLoaderOnConfirm: true,
+      preConfirm: async () => {
+        let impresionExitosa = false;
+
+        try {
+          // 🔥 PASO 1: IMPRIMIR (PC y Tablet usan ngrok)
+          console.log('[AlertaSwal] 🖨️ Iniciando proceso de impresión vía ngrok...');
+          
+          await this.imprimirTablaPC(); // Ahora se usa para todos los dispositivos
+          
+          impresionExitosa = true;
+          console.log('[AlertaSwal] ✅ Impresión completada exitosamente');
+
+        } catch (errorImpresion: any) {
+          console.error('[AlertaSwal] ❌ Error en la impresión:', errorImpresion);
+
+          const errorMessage = errorImpresion?.message || errorImpresion?.toString() || 'Error desconocido';
+
+          Swal.showValidationMessage(
+            `❌ Error de impresión: ${errorMessage}`
+          );
+
+          // NO continuar con el guardado
+          return { success: false, printed: false };
+        }
+
+        // 🔥 PASO 2: SOLO SI LA IMPRESIÓN FUE EXITOSA, GUARDAR EN LA BD
+        if (!impresionExitosa) {
+          console.log('[AlertaSwal] ⚠️ Impresión no exitosa, no se guardará en BD');
+          return { success: false, printed: false };
+        }
+
+        try {
+          console.log('[AlertaSwal] 💾 Impresión exitosa, procediendo a guardar en BD...');
+          //await this.EnviarProduccion();
+          console.log('[AlertaSwal] ✅ Datos guardados en BD correctamente');
+
+          return { success: true, printed: true };
+
+        } catch (errorGuardado: any) {
+          console.error('[AlertaSwal] ❌ Error al guardar en BD:', errorGuardado);
+
+          const errorMessage = errorGuardado?.message || errorGuardado?.toString() || 'Error desconocido';
+          
+          Swal.showValidationMessage(
+            `⚠️ La impresión fue exitosa, pero hubo un error al guardar en la base de datos: ${errorMessage}`
+          );
+
+          return { success: false, printed: true }; // Impresión OK, guardado falló
+        }
+      },
+      allowOutsideClick: () => !Swal.isLoading()
+    }).then((result) => {
+      if (result.isConfirmed && result.value?.success) {
+        Swal.fire({
+          icon: 'success',
+          title: '¡Éxito!',
+          text: 'Impresión y registro completados correctamente',
+          timer: 2000,
+          showConfirmButton: false
+        });
+
+        this.dialogRef.close({
+          success: true,
+          recargarPiezas: true,
+          iddh: this.iddh,
+          idmod: this.data.prenda?.idmod,
+          tvalor: this.tvalor,
+          tcol: this.data.talla?.columnas
+        });
+      } else if (result.isDismissed || (result.isConfirmed && !result.value?.success)) {
+        console.log('[AlertaSwal] Proceso cancelado o falló, diálogo permanece abierto');
+      }
+    });
+  }
+
+  async imprimirTablaPC(): Promise<void> {
+    const tabla = document.querySelector('.swal-boleta-label') as HTMLElement;
+    if (!tabla) throw new Error('No se encontró la tabla para imprimir.');
+
+    console.log('[imprimirTablaPC] Generando imagen de la tabla...');
+
+    const canvas = await html2canvas(tabla, {
+      scale: 2,
+      backgroundColor: '#fff'
+    });
+
+    const imgBase64 = canvas.toDataURL('image/png');
+    console.log('[imprimirTablaPC] Imagen generada, enviando a servidor...');
+
+    const NGROK_URL = 'https://january-multisonic-joan.ngrok-free.dev/print';
+
+    try {
+      const response = await this.http.post(NGROK_URL, {
+        base64: imgBase64,
+        printer: "USB"
+      }, {
+        timeout: 10000 // Timeout de 10 segundos
+      }).toPromise();
+
+      console.log("[imprimirTablaPC] ✅ Respuesta del servidor:", response);
+      console.log("[imprimirTablaPC] ✅ Impresión enviada correctamente");
+
+    } catch (error: any) {
+      console.error("[imprimirTablaPC] ❌ Error al imprimir:", error);
+
+      if (error.status === 0) {
+        throw new Error('No se pudo conectar con el servidor de impresión. Verifica que:\n1. El backend de Node.js esté ejecutándose\n2. ngrok esté activo\n3. La URL de ngrok sea correcta');
+      } else if (error.status === 404) {
+        throw new Error('Endpoint de impresión no encontrado. Verifica la URL de ngrok.');
+      } else if (error.name === 'TimeoutError') {
+        throw new Error('Tiempo de espera agotado. El servidor no respondió.');
+      } else {
+        throw new Error(`Error del servidor de impresión: ${error.message || error.statusText || 'Error desconocido'}`);
+      }
+    }
+  }
+
+}
+
+
+
+/*
+  imprimirConRawBT(imgBase64: string) {
+    const raw = imgBase64.replace("data:image/png;base64,", "");
+
+    const url = "rawbt://print?base64=" + encodeURIComponent(raw);
+
+    const a = document.createElement("a");
+    a.href = url;
+    a.click();
+  }
+
+  async imprimirTablaAndroid(): Promise<void> {
+    const tabla = document.querySelector('.swal-boleta-label') as HTMLElement;
+
+    if (!tabla) throw new Error('No se encontró la tabla.');
+
+    const canvas = await html2canvas(tabla, {
+      scale: 2,
+      backgroundColor: '#fff'
+    });
+
+    const imgBase64 = canvas.toDataURL('image/png');
+
+    // Imprimir con RawBT
+    this.imprimirConRawBT(imgBase64);
+  }*/
+/*
+async imprimirTablaPC(): Promise<void> {
+    const tabla = document.querySelector('.swal-boleta-label') as HTMLElement;
+    if (!tabla) throw new Error('No se encontró la tabla.');
+
+    const canvas = await html2canvas(tabla, {
+      scale: 2,
+      backgroundColor: '#fff'
+    });
+
+    const imgBase64 = canvas.toDataURL('image/png');
+
+    // 🔥 Usar siempre ngrok porque las subredes son diferentes
+    const NGROK_URL = 'https://january-multisonic-joan.ngrok-free.dev/print';
+
+    try {
+      await this.http.post(NGROK_URL, {
+        base64: imgBase64,
+        printer: "USB"
+      }).toPromise();
+
+      console.log("✅ Impresión enviada correctamente");
+    } catch (error) {
+      console.error("❌ Error al conectar con el servidor de impresión:", error);
+      throw new Error("No se pudo conectar con el servidor de impresión");
+    }
+  }
+*/
+/*
+  AlertaSwal(): void {
+    const fechaImpresion = this.fecha.replace('T', '<br>');
+    Swal.fire({
+      title: '¿Deseas Imprimir datos?',
+      html: `
+      <div class="swal-boleta-label" style="margin-top:8px; padding:0; border-radius:6px; background:#fff; max-width: 420px; margin: 0 auto;">
+        <table style="width:100%; border-collapse:collapse; font-size:1.1em; font-family: Arial, sans-serif; table-layout: fixed; border:3px solid #000;">
+          <tr style="font-weight:bold;">
+            <td style=" border:1.5px solid #000; color: #000000ff; padding:6px 5px; text-align:center; width:20%;">${this.cliente}</td>
+            <td style=" border:1.5px solid #000; color: #000000ff; padding:6px 14px; text-align:center; width:16.66%;">${this.pieza}</td>
+            <td style=" border:1.5px solid #000; color: #000000ff; padding:6px 14px; text-align:center; width:16.66%;">${this.despacho}</td>
+          </tr>
+          <tr style="font-weight:bold;">
+            <td style="border:1.5px solid #000; color: #000000ff; padding:6px 0px; text-align:center; width:20%; letter-spacing: 2px;">${this.mod}</td>
+            <td style="border:1.5px solid #000; color: #000000ff; padding:6px 14px; text-align:center; width:16.66%;">${this.talla}</td>
+            <td style="border:1.5px solid #000; color: #000000ff; padding:6px 14px; text-align:center; width:16.66%;">${this.userName}</td>
+          </tr>
+          <tr style="font-weight:bold;">
+            <td style="border:1.5px solid #000; color: #000000ff; padding:6px 0px; text-align:center; width:20%; letter-spacing: 0.4px;">${this.color}</td>
+            <td style="border:1.5px solid #000; color: #000000ff; padding:6px 14px; text-align:center; width:16.66%;">${this.cantidad}</td>
+            <td style="border:1.5px solid #000; color: #000000ff; padding:6px 0px; text-align:center; width:16.66%; letter-spacing: 0.4px;">${fechaImpresion}</td>
+          </tr>
+        </table>
+      </div>
+    `,
+      showCancelButton: true,
+      confirmButtonText: 'Si, Imprimir!',
+      cancelButtonText: 'Cancelar',
+      customClass: {
+        popup: 'swal-popup',
+        confirmButton: 'btn-confirmar',
+        cancelButton: 'btn-cancelar'
+      },
+      buttonsStyling: false,
       preConfirm: async () => {
         try {
           //await this.EnviarProduccionPromise();
@@ -288,63 +535,7 @@ export class DialogPieza {
       }
     });
   }
-
-  async imprimirTablaPC(): Promise<void> {
-    const tabla = document.querySelector('.swal-boleta-label') as HTMLElement;
-    if (!tabla) throw new Error('No se encontró la tabla.');
-
-    const canvas = await html2canvas(tabla, {
-      scale: 2,
-      backgroundColor: '#fff'
-    });
-
-    const imgBase64 = canvas.toDataURL('image/png');
-
-    // 🔥 Usar siempre ngrok porque las subredes son diferentes
-    const NGROK_URL = 'https://january-multisonic-joan.ngrok-free.dev/print';
-
-    try {
-      await this.http.post(NGROK_URL, {
-        base64: imgBase64,
-        printer: "USB"
-      }).toPromise();
-
-      console.log("✅ Impresión enviada correctamente");
-    } catch (error) {
-      console.error("❌ Error al conectar con el servidor de impresión:", error);
-      throw new Error("No se pudo conectar con el servidor de impresión");
-    }
-}
-
-
-  imprimirConRawBT(imgBase64: string) {
-    const raw = imgBase64.replace("data:image/png;base64,", "");
-
-    const url = "rawbt://print?base64=" + encodeURIComponent(raw);
-
-    const a = document.createElement("a");
-    a.href = url;
-    a.click();
-  }
-
-  async imprimirTablaAndroid(): Promise<void> {
-    const tabla = document.querySelector('.swal-boleta-label') as HTMLElement;
-
-    if (!tabla) throw new Error('No se encontró la tabla.');
-
-    const canvas = await html2canvas(tabla, {
-      scale: 2,
-      backgroundColor: '#fff'
-    });
-
-    const imgBase64 = canvas.toDataURL('image/png');
-
-    // Imprimir con RawBT
-    this.imprimirConRawBT(imgBase64);
-  }
-}
-
-
+  */
 /*
 async imprimirTablaQZ(): Promise<void> {
   const tabla = document.querySelector('.swal-boleta-label') as HTMLElement;
@@ -405,7 +596,6 @@ async imprimirTablaQZ(): Promise<void> {
     throw error;
   }
 }*/
-
 /*
   async imprimirTablaWebUsb() {
     if (document.querySelector('meta[http-equiv="Content-Security-Policy"]')) {
@@ -482,7 +672,6 @@ async imprimirTablaQZ(): Promise<void> {
       try { await this.webusbService.closeDevice(); } catch {  }
     }
   }*/
-
 /*
   async imprimirTablaQZ(dialogRef?: MatDialogRef<DialogPieza>) {
     const tabla = document.querySelector('.swal-boleta-label') as HTMLElement;
@@ -524,7 +713,6 @@ async imprimirTablaQZ(): Promise<void> {
       console.error("[imprimirTabla] Error:", err);
     }
   }*/
-
 /*
   async imprimirTablaWebUsb() {
     if (document.querySelector('meta[http-equiv="Content-Security-Policy"]')) {
@@ -602,7 +790,6 @@ async imprimirTablaQZ(): Promise<void> {
     }
   }
   */
-
 /*
 generarCodigoBarras(prenda: any) {
   if (!prenda) {
@@ -670,7 +857,6 @@ generarCodigoBarras(prenda: any) {
 
   }, 100);
 }*/
-
 /*
 async imprimirTablaWebUsb() {
   const tabla = document.querySelector('.swal-boleta-label') as HTMLElement;

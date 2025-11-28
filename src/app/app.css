@@ -1,152 +1,31 @@
+/* ========================================== */
+/* ESTILOS ESENCIALES - NO ELIMINAR */
+/* ========================================== */
+
+/* Overflow control para Material Sidenav (necesario para que funcione correctamente) */
 mat-sidenav-container,
 mat-sidenav-content,
 mat-sidenav {
   overflow: hidden;
+  border-radius: 0 !important;
+  box-shadow: 0 0 8px rgb(223, 222, 222);
 }
 
-/* Sidebar responsivo */
-mat-sidenav {
-  position: relative;
-  top: 0;
-  bottom: 0;
-  height: 100dvh;
-  width: 25vw;
-  max-width: 330px;
-  min-width: 250px;
-  box-shadow: 2px 0 12px rgb(167, 165, 165);
-  background-color: #ffffff;
-  justify-content: center;
-  align-items: center; 
-  border-radius: 0;
-  transition: width 0.3s ease;
-
-}
-
-/* Contenido principal */
-mat-sidenav-content {
-  margin-right: 0;
-  overflow: auto;
-  background-color: #ffffff;
-}
-
-mat-sidenav-container {
-  background-color: #ffffff;
-}
-
-.sidebar-container {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-
-mat-sidenav-content {
-  overflow-y: auto;
-  height: 100dvh;
-}
-
+/* Layout base para Material (necesario) */
 mat-sidenav-container {
   height: 100dvh;
   display: flex;
   flex-direction: row;
-  /* el sidenav y el contenido van lado a lado */
-}
-
-mat-sidenav {
   background-color: #ffffff;
-  box-shadow: 2px 0 6px rgba(136, 136, 136, 0.1);
 }
 
 mat-sidenav-content {
   flex: 1;
   overflow: auto;
   background-color: #ffffff;
-  margin-top: 0rem;
   height: 100dvh;
 }
 
-.content-area {
-  height: 100%;
-  display: flex;
-  flex-direction: row;
-}
-
-/* ============================================= */
-
-.layout-container {
-  height: 100dvh;
-  display: flex;
-  overflow: hidden;
-}
-
-/* Sidenav fijo */
-.sidebar-container {
-  width: 350px;
-  background-color: #ffffff;
-  border-right: 1px solid #ddd;
-}
-
-/* Área del contenido */
-.content-container {
-  flex: 1;
-  background-color: #ffffff;
-  overflow-y: auto;
-  padding-left: 0 !important;
-  margin-left: 0 !important;
-
-}
-
-/* Asegura que el body se pegue al sidenav */
-.body-wrapper {
-  margin-left: 0 !important;
-  padding: 65px 0px 0px 0px;
-  /* espacio solo arriba para el header */
-}
-
-/* ========================================================================================================= */
-
-
-
-/* ============================================= */
-/* 📱 Pantallas pequeñas (hasta 900px) */
-
-@media (max-width: 900px) {
-  mat-sidenav {
-    width: 18vw;
-    max-width: 180px;
-    min-width: 140px;
-  }
-}
-
-/* ============================================= */
-/* 💻 Pantallas medianas (hasta 1200px) */
-
-@media (max-width: 1200px) {
-  mat-sidenav {
-    width: 20vw;
-    max-width: 220px;
-    min-width: 160px;
-  }
-}
-
-/* ============================================= */
-/* 💻 Pantallas intermedias (hasta 1320px) */
-
-@media (max-width: 1320px) {
-  mat-sidenav {
-    width: 22vw;
-    max-width: 260px;
-    min-width: 180px;
-  }
-}
-
-/* ============================================= */
-/* 🖥️ Pantallas grandes (más de 1400px) */
-
-@media (min-width: 1400px) {
-  mat-sidenav {
-    width: 24vw;
-    max-width: 320px;
-    min-width: 250px;
-  }
-
-}
+/* ========================================== */
+/* FIN - El resto está en Tailwind (app.html) */
+/* ========================================== */
