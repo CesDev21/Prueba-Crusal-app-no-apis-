@@ -1,119 +1,19 @@
-<ul
-  class="
-    flex flex-col justify-center items-center
-    h-[100dvh] w-full
-    p-4
-    gap-5
-    sm:gap-5
-    md:gap-4
-    lg:gap-3
-    xl:gap-4
-    2xl:gap-4
-    bg-white
-    min-w-[70px] max-w-[350px]
-    select-none
-    overflow-y-hidden
-    box-border
-    transition
-    shadow-[2px_0_12px_rgba(71,71,71,0.9)]
-  "
->
- <div
-  class="
-    flex justify-center items-center
-    w-full
-    pt-28 mt-6 mb-8
-    bg-transparent
-    overflow-visible
-    h-[calc(6rem+10vw)]
-    sm:pt-20 sm:mt-4 sm:mb-10
-    md:pt-16 md:mt-2 md:mb-15
-    lg:pt-12 lg:mt-0 lg:mb-16
-    xl:pt-10 xl:mt-0 xl:mb-20
-    2xl:pt-8 2xl:mt-0 2xl:mb-17
-  "
->
-    <img
-    src="/User-circle.svg"
-    alt="Usuario"
-    class="
-      block
-      mx-auto
-      text-[#474747]
-      w-[6rem] h-[6rem] mt-0
-      sm:w-[8rem] sm:h-[8rem]
-      md:w-[8rem] md:h-[8rem] md:mt-10
-      lg:w-[8rem] lg:h-[8rem] lg:mt-15
-      xl:w-[8rem] xl:h-[8rem] xl:mt-15
-      2xl:w-[8rem] 2xl:h-[8rem] 2xl:mt-15
-      transition-all
-    "
-  />
+<ul class="sidenav-list transition">
+  <div class="user-icon-container">
+    <mat-icon class="user-icon">account_circle</mat-icon>
   </div>
+
+  <!-- Lista de máquinas -->
   <li *ngFor="let machine of machines">
-    <button
-      type="button"
-      class="
-        flex items-center justify-center gap-1
-        rounded-[30px]
-        border-4
-        transition-all duration-200
-        cursor-pointer
-        font-semibold
-        text-center
-        mx-auto
-        w-26 h-12
-        text-[1.1rem]
-        sm:w-35 sm:h-14 sm:text-[1.2rem]
-        md:w-42 md:h-16 md:text-[1.3rem] 
-        lg:w-52 lg:h-16 lg:text-[1.4rem]
-        xl:w-64 xl:h-16 xl:text-[1.5rem]
-        2xl:w-72 2xl:h-16 2xl:text-[1.6rem]
-      "
-      [ngClass]="{
-      'bg-[#1d1c1cd6] text-white shadow-lg': machine === selectedMachine,
-      'bg-transparent text-[#474747] hover:bg-[#1d1c1cd6] hover:text-white hover:scale-105': machine !== selectedMachine
-    }"
-      (click)="onClickMachine(machine)"
-    >
+    <button type="button" class="nav-button hover:bg-black/15 transition-all duration-200"
+      [class.active]="machine === selectedMachine" (click)="onClickMachine(machine)">
       <span>{{ machine }}</span>
     </button>
   </li>
 
-  <div
-    class="
-      mt-auto text-center py-4
-      bg-white
-      relative bottom-0 z-10
-      select-none
-    "
-  >
-    <img
-      class="
-        w-4/5 max-w-[350px] h-auto mx-auto mb-2
-        sm:w-[140px]
-        md:w-[180px]
-        lg:w-[210px]
-        xl:w-[210px]
-        2xl:w-[210px]
-      "
-      src="cms+530.png"
-      alt="cms530-image"
-    />
-    <p
-      class="
-        capitalize font-['Roboto'] font-medium text-[#474747]
-        py-4 bg-white
-        text-base
-        sm:text-lg
-        md:text-xl
-        lg:text-xl
-        xl:text-xl
-        2xl:text-2xl
-      "
-    >
-      {{ userName | titlecase }}
-    </p>
+  <div class="Img-message-container">
+    <img class="logo-imagen" src="cms+530.png" alt="cms530-image" />
+    <p class="user-message">Bienvenido {{ userName | titlecase }}</p>
   </div>
 </ul>
 
