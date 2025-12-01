@@ -1,38 +1,9 @@
-<mat-toolbar class="fixed top-0 left-0 w-full z-[1000] bg-white flex items-center justify-between px-6 h-[3.7rem] shadow-[2px_0_12px_rgba(0,0,0,0.1)] select-none">
+<mat-toolbar class="header-toolbar">
   <!-- Botones a la izquierda -->
-  <div class="flex items-center gap-1">
-    <!-- Botón hamburguesa (visible solo en móviles < 640px) -->
-    <button 
-      mat-icon-button 
-      class="menu-toggle"
-      [class.active]="isMenuActive"
-      (click)="toggleMenu()"
-    >
-      <mat-icon>menu</mat-icon>
-    </button>
-
-    <!-- Logo responsive: Logo.png en móvil, Horizontal.png en escritorio -->
-    <img 
-      src="Logo.png" 
-      alt="Logo" 
-      class="block sm:hidden h-[45px] w-auto object-contain" 
-    />
-    <img 
-      src="Horizontal.png" 
-      alt="Logo" 
-      class="hidden sm:block h-[50px] w-auto object-contain my-2.5 mx-5" 
-    />
-
-    <!-- Texto "By CrusalCorp" (oculto en móviles) -->
-     <span class="font-['Roboto'] font-medium text-[15px] text-[#3c3c3c] ml-0">
-      By CrusalCorp
-    </span>
+  <div class="left-buttons">
+    <img src="Horizontal.png" alt="Logo" class="logo" />
+    <span class="toolbar-title">By CrusalCorp</span>
   </div>
-  
-  <!-- Texto a la derecha (responsive) -->
-  <span class="font-['Roboto'] font-semibold text-[#4b4b4b] mr-4
-    text-base sm:text-[25px] lg:text-[25px]">
-    <span class="sm:hidden">PROD. STOLL</span>
-    <span class="hidden sm:inline">PRODUCCION STOLL</span>
-  </span>
+  <!-- Texto a la derecha -->
+  <span class="welcome-text">PRODUCCION STOLL</span>
 </mat-toolbar>
