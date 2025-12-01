@@ -1,49 +1,52 @@
-@layer components {
-  /* Botón hamburguesa - estilos base */
-  button[mat-icon-button].menu-toggle {
-    width: 40px;
-    height: 40px;
-    border: 2px solid #474747;
-    border-radius: 1rem;
-    background-color: transparent;
-    transition: all 0.2s ease;
-    padding: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
+:host {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
 
-  /* Estado normal del ícono */
-  button[mat-icon-button].menu-toggle mat-icon {
-    color: #474747;
-    transition: color 0.2s ease;
-  }
+/* ===== Barra principal ===== */
+.header-toolbar {
+  background-color: rgb(255, 255, 255);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  height: 3.7rem;
+  box-shadow: 2px 0 12px rgba(0, 0, 0, 0.1);
+  user-select: none;
+}
 
-  /* Estado activo del botón */
-  button[mat-icon-button].menu-toggle.active {
-    background-color: #474747;
-    border-color: #474747;
-  }
+/* ===== Lado izquierdo ===== */
+.left-buttons {
+  display: flex;
+  align-items: center;
+  gap: 16px; /* separación general entre los elementos */
+}
 
-  /* Estado activo del ícono */
-  button[mat-icon-button].menu-toggle.active mat-icon {
-    color: #ffffff;
-  }
+/* ===== Logo ===== */
+.logo {
+  height: 50px; /* ajusta el tamaño del logo */
+  width: auto;
+  object-fit: contain;
+  margin: 10px 20px; /* agrega espacio arriba/abajo y separa del texto */
+}
 
-  /* Hover effect */
-  button[mat-icon-button].menu-toggle:hover {
-    opacity: 0.8;
-  }
+/* ===== Texto "By CrusalCorp" ===== */
+.toolbar-title {
+  font-family: 'Roboto', sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  color: #3c3c3c;
+  margin-left: 10px; /* espacio entre logo y texto */
+}
 
-  /* Mostrar solo en móviles (< 640px) */
-  button[mat-icon-button].menu-toggle {
-    display: flex;
-  }
-
-  /* Ocultar en pantallas >= 640px */
-  @media (min-width: 640px) {
-    button[mat-icon-button].menu-toggle {
-      display: none !important;
-    }
-  }
+/* ===== Texto "PRODUCCIÓN STOLL" ===== */
+.welcome-text {
+  font-family: 'Roboto', sans-serif;
+  font-weight: 600;
+  font-size: 25px;
+  color: #4b4b4b;
+  margin-right: 1rem;
 }
