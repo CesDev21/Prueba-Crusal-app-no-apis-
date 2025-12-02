@@ -357,63 +357,62 @@ export class DialogPieza {
   }
 
   async imprimirTablaPC(): Promise<void> {
-  const tabla = document.querySelector('.swal-boleta-label') as HTMLElement;
-  if (!tabla) throw new Error('No se encontró la tabla para imprimir.');
+    const tabla = document.querySelector('.swal-boleta-label') as HTMLElement;
+    if (!tabla) throw new Error('No se encontró la tabla para imprimir.');
 
-  console.log('[imprimirTablaPC] Generando imagen de la tabla...');
+    console.log('[imprimirTablaPC] Generando imagen de la tabla...');
 
-  const canvas = await html2canvas(tabla, {
-    scale: 2,
-    backgroundColor: '#fff'
-  });
+    const canvas = await html2canvas(tabla, {
+      scale: 2,
+      backgroundColor: '#fff'
+    });
 
-  const imgBase64 = canvas.toDataURL('image/png');
-  console.log('[imprimirTablaPC] Imagen generada, enviando a servidor...');
+    const imgBase64 = canvas.toDataURL('image/png');
+    console.log('[imprimirTablaPC] Imagen generada, enviando a servidor...');
 
-  // 🔥 ACTUALIZA ESTA URL CON TU ngrok ACTUAL
-  const NGROK_URL = 'https://january-multisonic-joan.ngrok-free.dev/print';
-  
-  console.log('[imprimirTablaPC] Intentando conectar a:', NGROK_URL);
+    // 🔥 ACTUALIZA ESTA URL CON TU ngrok ACTUAL
+    const NGROK_URL = 'https://january-multisonic-joan.ngrok-free.dev/print';
 
-  try {
-    const response = await this.http.post(NGROK_URL, {
-      base64: imgBase64,
-      printer: "USB"
-    }, {
-      timeout: 15000, // Aumentado a 15 segundos
-      headers: {
-        'ngrok-skip-browser-warning': 'true' // 🔥 Evita advertencia de ngrok
+    console.log('[imprimirTablaPC] Intentando conectar a:', NGROK_URL);
+
+    try {
+      const response = await this.http.post(NGROK_URL, {
+        base64: imgBase64,
+        printer: "USB"
+      }, {
+        timeout: 15000, // Aumentado a 15 segundos
+        headers: {
+          'ngrok-skip-browser-warning': 'true' // 🔥 Evita advertencia de ngrok
+        }
+      }).toPromise();
+
+      console.log("[imprimirTablaPC] ✅ Respuesta del servidor:", response);
+
+    } catch (error: any) {
+      console.error("[imprimirTablaPC] ❌ Error completo:", error);
+
+      let errorMsg = 'Error desconocido de conexión';
+
+      if (error.status === 0) {
+        errorMsg = 'No se pudo conectar con el servidor.\n\n' +
+          '✅ Verifica:\n' +
+          '1. Backend Node.js está corriendo\n' +
+          '2. ngrok está activo\n' +
+          '3. La URL de ngrok es correcta\n' +
+          '4. Tu tablet y PC están conectados a internet';
+      } else if (error.status === 404) {
+        errorMsg = 'Endpoint /print no encontrado. Verifica la ruta en el backend.';
+      } else if (error.status === 403) {
+        errorMsg = 'ngrok bloqueó la conexión. Usa el header "ngrok-skip-browser-warning".';
+      } else if (error.name === 'TimeoutError') {
+        errorMsg = 'El servidor no respondió en 15 segundos.';
+      } else {
+        errorMsg = `Error ${error.status}: ${error.message || error.statusText}`;
       }
-    }).toPromise();
 
-    console.log("[imprimirTablaPC] ✅ Respuesta del servidor:", response);
-
-  } catch (error: any) {
-    console.error("[imprimirTablaPC] ❌ Error completo:", error);
-
-    let errorMsg = 'Error desconocido de conexión';
-
-    if (error.status === 0) {
-      errorMsg = 'No se pudo conectar con el servidor.\n\n' +
-                 '✅ Verifica:\n' +
-                 '1. Backend Node.js está corriendo\n' +
-                 '2. ngrok está activo\n' +
-                 '3. La URL de ngrok es correcta\n' +
-                 '4. Tu tablet y PC están conectados a internet';
-    } else if (error.status === 404) {
-      errorMsg = 'Endpoint /print no encontrado. Verifica la ruta en el backend.';
-    } else if (error.status === 403) {
-      errorMsg = 'ngrok bloqueó la conexión. Usa el header "ngrok-skip-browser-warning".';
-    } else if (error.name === 'TimeoutError') {
-      errorMsg = 'El servidor no respondió en 15 segundos.';
-    } else {
-      errorMsg = `Error ${error.status}: ${error.message || error.statusText}`;
+      throw new Error(errorMsg);
     }
-
-    throw new Error(errorMsg);
   }
-}
-
 }
 
 
