@@ -357,62 +357,83 @@ export class DialogPieza {
   }
 
   async imprimirTablaPC(): Promise<void> {
-    const tabla = document.querySelector('.swal-boleta-label') as HTMLElement;
-    if (!tabla) throw new Error('No se encontró la tabla para imprimir.');
+  const tabla = document.querySelector('.swal-boleta-label') as HTMLElement;
+  if (!tabla) throw new Error('No se encontró la tabla para imprimir.');
 
-    console.log('[imprimirTablaPC] Generando imagen de la tabla...');
+  console.log('[imprimirTablaPC] Generando imagen de la tabla...');
 
-    const canvas = await html2canvas(tabla, {
-      scale: 2,
-      backgroundColor: '#fff'
-    });
+  const canvas = await html2canvas(tabla, {
+    scale: 2,
+    backgroundColor: '#fff'
+  });
 
-    const imgBase64 = canvas.toDataURL('image/png');
-    console.log('[imprimirTablaPC] Imagen generada, enviando a servidor...');
+  const imgBase64 = canvas.toDataURL('image/png');
+  console.log('[imprimirTablaPC] Imagen generada, enviando a servidor...');
 
-    // 🔥 ACTUALIZA ESTA URL CON TU ngrok ACTUAL
-    const NGROK_URL = 'https://january-multisonic-joan.ngrok-free.dev/print';
+  const NGROK_URL = 'https://january-multisonic-joan.ngrok-free.dev/print';
+  
+  console.log('[imprimirTablaPC] Intentando conectar a:', NGROK_URL);
 
-    console.log('[imprimirTablaPC] Intentando conectar a:', NGROK_URL);
+  try {
+    const response: any = await this.http.post(NGROK_URL, {
+      base64: imgBase64,
+      printer: "USB"
+    }, {
+      headers: {
+        'ngrok-skip-browser-warning': 'true',
+        'Content-Type': 'application/json'
+      },
+      observe: 'response', // 🔥 Observar respuesta completa
+      responseType: 'json' // 🔥 Esperar JSON
+    }).toPromise();
 
-    try {
-      const response = await this.http.post(NGROK_URL, {
-        base64: imgBase64,
-        printer: "USB"
-      }, {
-        timeout: 15000, // Aumentado a 15 segundos
-        headers: {
-          'ngrok-skip-browser-warning': 'true' // 🔥 Evita advertencia de ngrok
-        }
-      }).toPromise();
+    console.log("[imprimirTablaPC] ✅ Status:", response.status);
+    console.log("[imprimirTablaPC] ✅ Body:", response.body);
 
-      console.log("[imprimirTablaPC] ✅ Respuesta del servidor:", response);
-
-    } catch (error: any) {
-      console.error("[imprimirTablaPC] ❌ Error completo:", error);
-
-      let errorMsg = 'Error desconocido de conexión';
-
-      if (error.status === 0) {
-        errorMsg = 'No se pudo conectar con el servidor.\n\n' +
-          '✅ Verifica:\n' +
-          '1. Backend Node.js está corriendo\n' +
-          '2. ngrok está activo\n' +
-          '3. La URL de ngrok es correcta\n' +
-          '4. Tu tablet y PC están conectados a internet';
-      } else if (error.status === 404) {
-        errorMsg = 'Endpoint /print no encontrado. Verifica la ruta en el backend.';
-      } else if (error.status === 403) {
-        errorMsg = 'ngrok bloqueó la conexión. Usa el header "ngrok-skip-browser-warning".';
-      } else if (error.name === 'TimeoutError') {
-        errorMsg = 'El servidor no respondió en 15 segundos.';
-      } else {
-        errorMsg = `Error ${error.status}: ${error.message || error.statusText}`;
+    // Validar respuesta exitosa
+    if (response.status === 200 || response.status === 204) {
+      if (response.body?.success === false) {
+        throw new Error(response.body?.message || response.body?.error || 'Error del servidor');
       }
-
-      throw new Error(errorMsg);
+      console.log("[imprimirTablaPC] ✅ Impresión completada exitosamente");
+      return;
+    } else {
+      throw new Error(`Status inesperado: ${response.status}`);
     }
+
+  } catch (error: any) {
+    console.error("[imprimirTablaPC] ❌ Error completo:", error);
+    console.error("[imprimirTablaPC] ❌ Status:", error.status);
+    console.error("[imprimirTablaPC] ❌ StatusText:", error.statusText);
+    console.error("[imprimirTablaPC] ❌ Message:", error.message);
+    console.error("[imprimirTablaPC] ❌ Error body:", error.error);
+
+    let errorMsg = 'Error desconocido de conexión';
+
+    // Si el status es 0 o null, hay problema de red/CORS
+    if (error.status === 0 || error.status === null) {
+      errorMsg = 'No se pudo conectar con el servidor de impresión.\n\n' +
+                 '✅ Verifica:\n' +
+                 '1. Backend Node.js corriendo en puerto 8000\n' +
+                 '2. ngrok activo apuntando al puerto 8000\n' +
+                 '3. URL de ngrok correcta\n' +
+                 '4. Conexión a internet estable\n\n' +
+                 `URL intentada: ${NGROK_URL}`;
+    } else if (error.status === 404) {
+      errorMsg = 'Endpoint /print no encontrado en el servidor.';
+    } else if (error.status === 403) {
+      errorMsg = 'Acceso denegado. Verifica permisos CORS.';
+    } else if (error.status === 500) {
+      errorMsg = `Error del servidor: ${error.error?.error || error.message}`;
+    } else if (error.name === 'TimeoutError') {
+      errorMsg = 'El servidor no respondió en 15 segundos.';
+    } else {
+      errorMsg = `Error ${error.status}: ${error.error?.message || error.message || error.statusText}`;
+    }
+
+    throw new Error(errorMsg);
   }
+}
 }
 
 
